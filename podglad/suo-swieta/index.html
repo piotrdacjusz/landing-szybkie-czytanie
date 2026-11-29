@@ -627,39 +627,32 @@ const WROG={
 };
 // nagrody: co zyskuje dziecko (szkic do przepisania przez Piotra)
 const ZYSK={
- ko:'Telefon zostaje w drugim pokoju, a lekcje robią się w godzinę, a nie przez cały wieczór z przerwami na powiadomienia.',
- mo:'Jedna duża sprawa, trzy średnie, pięć drobnych. Dziecko wie, od czego zacząć, i nie zostawia wszystkiego na niedzielę wieczorem.',
- no:'Kilka słów i rysunków zamiast strony przepisywania. Notatka, do której chce się wrócić przed sprawdzianem.',
- st:'Wydech dłuższy niż wdech. Przed klasówką ręce przestają się trząść, a głowa przypomina sobie, co umie.',
- sc:'Oko łapie kilka słów naraz. Lektura na jutro przestaje brzmieć jak wyrok.',
- ja:'Słowa podobne w obu językach. Słówek do wkucia robi się nagle mniej.'
+ ko:'Telefon idzie do budki, budka na kłódkę. Lekcje kończą się przed kolacją, a dziecko pyta, co się robi z wolnym wieczorem. W domu nikt już tego nie pamięta.',
+ mo:'Jedna duża sprawa, trzy średnie, pięć drobnych. Dziecko wie, od czego zacząć, a referat przestaje powstawać w niedzielę o 23:58.',
+ no:'Strona przepisywania zamienia się w kilka słów i rysunków. Zeszyt przestaje wyglądać jak protokół z rozprawy, a przed sprawdzianem da się do niego zajrzeć bez płaczu.',
+ st:'Wydech dłuższy niż wdech. Przed klasówką ręce przestają się trząść, a głowa przypomina sobie, co umie. Działa też na rodzica na wywiadówce.',
+ sc:'Oko łapie kilka słów naraz. Lektura na jutro kończy się przed jutrem, a streszczenia z internetu tracą najwierniejszego klienta.',
+ ja:'Słowa podobne w obu językach. Nagle wychodzi, że sporo słówek do kartkówki dziecko już zna, a resztę zgaduje z miną eksperta.'
 };
 function Liany(){
   const LX=[66,142,218,294], PY=H-120, SP=['quad','konsola','ciuchy','zabawka','perkusja','trabka'];
   let s=20261224; const los=()=>{s=(s*16807)%2147483647; return s/2147483647};
   const losL=()=>Math.floor(los()*4);
-  const ob=[]; // d = wysokość w świecie
-  // rytm: co ODST px jedno zdarzenie z pauzą (nowy przeciwnik albo prezent z sensem), żeby opisy nie wpadały jeden po drugim
-  const kolejnosc=['konsola','ciuchy','perkusja','kolejka','quad','zabawka','karton','trabka'], ODST=450;
-  const RYTM=['w','w','n','w','n','w','n','w','n','w','n','w','w','n']; // w = nowy wróg, n = nagroda
-  const wejscie={}; let ki=0, ni=0; const nag=[];
-  RYTM.forEach((r,j)=>{ const E=420+j*ODST; // dist, przy którym pada pauza
-    if(r==='w'){ const typ=kolejnosc[ki++]; const d=E+(typ==='kolejka'||typ==='karton'?430:610); wejscie[typ]=d;
-      if(typ==='kolejka') ob.push({t:'kolejka',a:0,b:1,d,str:-1}); else if(typ==='karton') ob.push({t:'karton',l:losL(),d}); else ob.push({t:'spad',k:typ,l:losL(),d,y0:null}) }
-    else nag.push(E+22) });
-  for(let d=520; d<12000; d+=190+los()*80){
-    if(ob.some(o=>Math.abs(o.d-d)<150)) continue;
-    const znane=kolejnosc.filter(k=>wejscie[k]!=null&&wejscie[k]<d-60); if(!znane.length) continue;
-    const typ=znane[Math.floor(los()*znane.length)];
-    if(typ==='kolejka'){ const k=1+Math.floor(los()*2); if(los()<.5) ob.push({t:'kolejka',a:0,b:k,d,str:-1}); else ob.push({t:'kolejka',a:3-k,b:3,d,str:1}) }
-    else if(typ==='karton') ob.push({t:'karton',l:losL(),d});
-    else ob.push({t:'spad',k:typ,l:losL(),d,y0:null}) }
-  const wolnaLiana=d=>{ const w=[0,1,2,3].filter(l=>!ob.some(o=>!o.zj&&o.t!=='nagroda'&&Math.abs(o.d-d)<110&&(o.l===l||(o.t==='kolejka'&&l>=o.a&&l<=o.b)))); return w.length?w[Math.floor(los()*w.length)]:losL() };
-  F.forEach((f,k)=>{ const d=nag[k]; ob.push({t:'nagroda',l:wolnaLiana(d),d,f:k}) });
+  // rytm: na ekranie zawsze jedna rzecz naraz; następna wpada dopiero, gdy poprzednia zniknie z ekranu
+  const TYPY=['konsola','quad','ciuchy','zabawka','perkusja'];
+  const PLAN=['w','n','w','n','w','n','w','n','w','n']; // pierwsze 5 przeciwników przeplatane prezentami z sensem, potem losowo
+  const ob=F.map((f,k)=>({t:'nagroda',f:k,d:null,l:0})); // nagrody czekają poza ekranem (d=null)
+  let pi=0, aktywny=null, przerwa=.8;
+  const losInna=l=>{ const w=[0,1,2,3].filter(x=>x!==l); return w[Math.floor(los()*w.length)] };
+  function nastepny(){ const czeka=ob.filter(o=>o.t==='nagroda'&&!o.zj&&o.d==null);
+    let r=PLAN[pi++]; if(!r) r=(czeka.length&&los()<.45)?'n':'w'; if(r==='n'&&!czeka.length) r='w';
+    if(r==='n'){ const o=czeka[Math.floor(los()*czeka.length)]; o.d=dist+PY+40; o.y0=0; o.l=losInna(lane); aktywny=o; return }
+    const nowe=TYPY.filter(k=>!widziane.has(k)); const k=nowe.length?nowe[0]:TYPY[Math.floor(los()*TYPY.length)];
+    aktywny={t:'spad',k,l:los()<.6?lane:losL(),d:dist+PY+110,y0:null}; ob.push(aktywny) }
   const widziane=new Set();
   let dist=0, v=88, lane=1, px=LX[1], t=0, zebrane=0, nietyk=0, wstrz=0, stan='gra', konT=0, sejfD=null, bab=null; const czast=[];
   const zmien=k=>{ if(stan!=='gra')return; lane=Math.max(0,Math.min(3,lane+k)) };
-  const sy=o=>PY-(o.d-dist)+(o.t==='spad'&&o.y0!=null?o.y0:0);
+  const sy=o=>PY-(o.d-dist)+(o.y0!=null?o.y0:0);
   function obrazek(n,styl){ return jest(LI[n])?'<img src="liany/'+n+'.webp" alt="" style="'+(styl||'')+'">':'' }
   function klucz(ile,styl){ const p=Math.round(ile/6*100);
     return '<div class="gk" style="'+(styl||'')+'"><img src="liany/klucz.webp" alt="" class="gk-sz"><img src="liany/klucz.webp" alt="" class="gk-zl" style="clip-path:inset(0 '+(100-p)+'% 0 0)"></div>' }
@@ -668,14 +661,14 @@ function Liany(){
     pauza('<div class="gp"><p class="gp-tag">Omijaj</p>'+obrazek(k,'width:132px;height:132px;object-fit:contain;display:block;margin:0 auto 6px')+'<h2>'+w.n+'</h2><p>'+w.d+'</p></div>') }
   function nagroda(o){ o.zj=1; zebrane++; const f=F[o.f];
     pauza('<div class="gp"><p class="gp-tag zl">Prezent z sensem · '+f.n+'</p>'+obrazek('n-'+f.m,'width:124px;height:124px;object-fit:contain;display:block;margin:0 auto 6px')+'<h2>'+f.t+'</h2><p>'+ZYSK[f.m]+'</p>'+klucz(zebrane)+'<p class="gp-kl">Klucz do sejfu: '+zebrane+' z 6'+(zebrane===6?'. Komplet, sejf czeka na szczycie.':'')+'</p></div>');
-    if(zebrane===6){ sejfD=dist+460; ob.forEach(q=>{ if(q.d>sejfD-170) q.zj=1 }) } }
+    if(zebrane===6){ sejfD=dist+460 } }
   function trafiony(o){ if(nietyk>0)return; hp--; serca(); nietyk=1.5; wstrz=.35; bab={tx:WROG[o.k||o.t].h,T:1.8};
     for(let k=0;k<10;k++)czast.push({x:px,y:PY-30,vx:(los()-.5)*160,vy:-60-los()*120,z:1,kol:'#3b8f4f'});
     if(hp<=0){stan='x'; setTimeout(()=>porazka('Prezent kupiony. Niestety ten zły.',()=>graj(0)),500)} }
   function sprite(n,x,y,w,h,flip){ const i=LI[n]; if(!jest(i))return false; ctx.save(); ctx.translate(x,y); if(flip)ctx.scale(-1,1); ctx.drawImage(i,-w/2,-h/2,w,h); ctx.restore(); return true }
   function zastepczy(x,y,r,kol,txt){ ctx.fillStyle=kol; kolo(x,y,r); tekst(txt,x,y,11,'#fff') }
   return {
-    nazwa:'Wyprawa po prezent', dbg:()=>({dist,lane,stan,zebrane,ob:ob.filter(o=>!o.zj).map(o=>({t:o.t,k:o.k,l:o.l,a:o.a,b:o.b,y:sy(o)}))}),
+    nazwa:'Wyprawa po prezent', dbg:()=>({dist,lane,stan,zebrane,ob:ob.filter(o=>!o.zj&&o.d!=null).map(o=>({t:o.t,k:o.k,l:o.l,a:o.a,b:o.b,y:sy(o)}))}),
     start(){ karta('<div><b>Cel: 6 prezentów z sensem</b>Pasek u góry pokazuje, których jeszcze brakuje. Bez kompletu sejf się nie otworzy.</div>',3.4) },
     tap(x){ zmien(x<px?-1:1) }, swipe(k){ if(k==='l')zmien(-1); if(k==='p')zmien(1) }, key(k){ if(k==='l')zmien(-1); if(k==='p')zmien(1) },
     update(dt){ t+=dt; if(nietyk>0)nietyk-=dt; if(wstrz>0)wstrz-=dt; if(bab){bab.T-=dt; if(bab.T<=0)bab=null}
@@ -684,11 +677,15 @@ function Liany(){
       if(stan==='sejf'){ konT-=dt; if(konT<=0){stan='x'; meta()} return }
       if(stan!=='gra')return;
       v=88+Math.min(40,dist/120); dist+=v*dt;
-      for(const o of ob){ if(o.zj)continue; const y=sy(o);
-        if(o.t==='spad'){ if(y>-170&&!widziane.has(o.k)){ przedstaw(o.k); return } if(o.y0==null&&y>-40) o.y0=0; if(o.y0!=null) o.y0+=dt*130 }
+      if(!aktywny&&sejfD==null){ przerwa-=dt; if(przerwa<=0) nastepny() }
+      if(aktywny&&(aktywny.zj||sy(aktywny)>H-30)){ if(aktywny.t==='nagroda'&&!aktywny.zj){ aktywny.d=null; aktywny.y0=null } przerwa=aktywny.t==='nagroda'&&aktywny.zj?1.1:.35; aktywny=null }
+      for(const o of ob){ if(o.zj||o.d==null)continue; const y=sy(o);
+        if(o.t==='spad'&&y>H+80){ o.zj=1; continue }
+        if(o.t==='spad'){ if(y>-170&&!widziane.has(o.k)){ przedstaw(o.k); return } if(o.y0==null&&y>-40) o.y0=0; if(o.y0!=null) o.y0+=dt*170 }
+        if(o.t==='nagroda'&&o.y0!=null) o.y0+=dt*80;
         if((o.t==='kolejka'||o.t==='karton')&&y>10&&!widziane.has(o.t)){ przedstaw(o.t); return }
         const naLianie=o.l!=null&&Math.abs(px-LX[o.l])<24;
-        if(o.t==='nagroda'){ if(naLianie&&Math.abs(y-PY+22)<26){ nagroda(o); return } if(y>H+50){ o.d=dist+420+los()*120; o.l=wolnaLiana(o.d) } }
+        if(o.t==='nagroda'&&naLianie&&Math.abs(y-PY+22)<26){ nagroda(o); return }
         if(o.t==='spad'&&naLianie&&Math.abs(y-PY+26)<20){ o.zj=1; trafiony(o) }
         if(o.t==='karton'&&naLianie&&Math.abs(y-PY+20)<24){ o.zj=1; trafiony(o) }
         if(o.t==='kolejka'&&lane>=o.a&&lane<=o.b&&Math.abs(px-LX[lane])<30&&Math.abs(y-PY+36)<14){ o.zj=1; trafiony(o) }
@@ -702,7 +699,7 @@ function Liany(){
         ctx.fillStyle='#2f7a45'; for(let k=0;k<12;k++) kolo(k*34,yk+4+(k%2)*6,24); ctx.fillStyle='#3b8f4f'; for(let k=0;k<12;k++) kolo(k*34+17,yk-6+(k%3)*4,16);
         const otw=stan==='sejf'||stan==='x'; sprite(otw&&jest(LI['sejf-otwarty'])?'sejf-otwarty':'sejf',W/2,yk-40,120,120) || zastepczy(W/2,yk-40,40,'#404759','SEJF');
         if(otw){ ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.fillStyle='rgba(255,198,118,.18)'; kolo(W/2,yk-40,90+Math.sin(t*8)*6); ctx.restore() } } }
-      for(const o of ob){ if(o.zj)continue; const y=sy(o); if(y<-180||y>H+70)continue;
+      for(const o of ob){ if(o.zj||o.d==null)continue; const y=sy(o); if(y<-180||y>H+70)continue;
         if(o.t==='kolejka'){ const x0=o.str<0?-6:W+6, xk=o.str<0?LX[o.b]+28:LX[o.a]-28, w=Math.abs(xk-x0), h=w/3; sprite('kolejka',(x0+xk)/2,y-h*.38,w,h,o.str>0) || (ctx.fillStyle='#5b4630',ctx.fillRect(Math.min(x0,xk),y-6,w,12)) }
         else if(o.t==='karton'){ sprite('karton',LX[o.l],y,50,50) || zastepczy(LX[o.l],y,20,'#8a5a1c','pusto') }
         else if(o.t==='nagroda'){ const bo=Math.sin(t*2.4+o.f)*3; ctx.save(); ctx.globalCompositeOperation='lighter'; ctx.fillStyle='rgba(255,198,118,.22)'; kolo(LX[o.l],y+bo,30+Math.sin(t*5)*3); ctx.restore();
