@@ -7,7 +7,7 @@
 <title>SUO pod choinkę · Samodzielny Uczeń Online | Fundacja Pięć Plus</title>
 <meta name="description" content="Prezent dla ucznia od 7 klasy do matury. Sześć kursów o tym, jak się uczyć. Zamiast czytać, możesz zagrać.">
 <meta name="theme-color" content="#1f2336">
-<!-- Landing świąteczny SUO, wersja 1 do akceptu Piotra (29.11.2026). Bekowy, z trybem gry „Zamiast czytać, wolę zagrać”.
+<!-- Landing świąteczny SUO, wersja 2 (gra 3 poziomy: liany, struś, labirynt; v1 z 6 mini-grami w v1.html). Wersja 1 do akceptu Piotra (29.11.2026). Bekowy, z trybem gry „Zamiast czytać, wolę zagrać”.
      Znaczniki .todo = fakty do decyzji Piotra (cena świąteczna, sposób wydania vouchera). Bez piksela i Clarity do akceptu. -->
 <style>
 @font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(../suo/assets/fonts/AlegreyaSans-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
@@ -126,70 +126,41 @@ details.q p{font-size:17px;line-height:26px}
 .closing p{color:#dfe1ea}
 footer{background:var(--navy);color:#9a9eb3;font-size:14px;padding:18px 0 calc(18px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
 
-/* ===== GRA ===== */
-#gra{position:fixed;inset:0;z-index:50;background:#16192a;color:#fff;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* ===== GRA: Wyprawa po zniżkę (3 poziomy) ===== */
+#gra{position:fixed;inset:0;z-index:50;background:#120f24;color:#fff;display:flex;flex-direction:column;align-items:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #gra[hidden]{display:none!important}
 body.graj{overflow:hidden}
-.g-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;flex:none}
-.g-top button{all:unset;cursor:pointer;font:700 15px/20px var(--sans);color:#c9ccda;padding:10px 4px}
-.stamps{display:flex;gap:5px}
-.stamps i{width:20px;height:20px;border-radius:50%;border:2px solid #4a4f6a;display:block}
-.stamps i.on{background:var(--gold);border-color:var(--gold)}
-.g-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
-.g-title{font-family:var(--serif);font-size:22px;line-height:29px;margin:6px 0 4px}
-.g-txt{font-size:17px;line-height:25px;color:#dfe1ea;margin:0 0 12px}
+.g-top{width:100%;max-width:480px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;flex:none}
+.g-top button{all:unset;cursor:pointer;font:700 15px/20px var(--sans);color:#c9ccda;padding:8px 2px}
+.g-lv{font:700 14px/18px var(--sans);color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.g-hp{display:flex;gap:4px}
+.g-hp i{width:16px;height:14px;display:block;background:#e2465a;clip-path:path('M8 14 L1 6.5 A3.6 3.6 0 0 1 8 2.6 A3.6 3.6 0 0 1 15 6.5 Z')}
+.g-hp i.off{background:#3a3555}
+.g-stage{position:relative;width:100%;max-width:480px;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#cv{display:block;border-radius:12px;box-shadow:0 0 0 3px #2d2850,0 0 0 6px #120f24,0 10px 40px rgba(0,0,0,.6);touch-action:none}
+.g-card{position:absolute;left:8px;right:8px;top:8px;background:rgba(255,255,255,.96);color:var(--navy);border-radius:12px;padding:10px 12px;font:400 16px/22px var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center}
+.g-card[hidden]{display:none}
+.g-card img{width:40px;height:40px;flex:none;border-radius:50%;background:var(--paper);padding:4px}
+.g-card b{font-family:var(--serif);display:block;font-size:15px}
+.g-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:18px;background:rgba(18,15,36,.93);border-radius:12px;overflow-y:auto}
+.g-panel[hidden]{display:none}
+.g-panel h2{color:var(--gold);font-size:24px;line-height:31px;margin-bottom:10px}
+.g-panel p{font-size:17px;line-height:25px;color:#e4e3f0;margin:0 0 10px}
+.g-panel .lek{border-left:3px solid var(--gold);padding-left:12px;color:#c9c6e0;font-size:16px;line-height:23px}
 .g-btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;background:var(--gold);color:var(--navy);font:700 18px/24px var(--sans);padding:14px;border-radius:12px;margin-top:10px;min-height:52px}
-.g-btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #4a4f6a}
+.g-btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #4a4570}
 .g-btn:active{scale:.97}
-/* mapa */
-.mapa{position:relative;flex:1;min-height:420px;margin:4px 0 0}
-.mapa svg{position:absolute;inset:0;width:100%;height:100%}
-.st{position:absolute;transform:translate(-50%,-50%);all:unset;cursor:pointer}
-.stn{position:absolute;transform:translate(-50%,-50%);width:76px;text-align:center;cursor:pointer;background:none;border:0;color:#fff;font:700 13px/16px var(--sans);padding:0}
-.stn .dot{position:relative;width:58px;height:58px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
-.stn .dot img{width:38px;height:38px}
-.stn.done .dot{border-color:var(--gold)}
-.stn.done .dot::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gold);top:-4px;right:-6px;box-shadow:0 0 0 2px #16192a}
-#zenek{position:absolute;width:34px;height:44px;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2}
-.dymek{position:relative;margin-top:8px;flex:none;background:#fff;color:var(--navy);border-radius:12px;padding:10px 14px;font-size:16px;line-height:22px;z-index:3}
-.dymek b{font-family:var(--serif)}
-/* plansze mini-gier */
-.pole{flex:1;display:flex;flex-direction:column;min-height:0}
-.hud{display:flex;justify-content:space-between;font:700 16px/22px var(--sans);color:var(--gold);margin-bottom:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
-.grid3 button{all:unset;cursor:pointer;aspect-ratio:1;background:#fff;color:var(--navy);border-radius:12px;display:grid;place-items:center;font:700 32px var(--serif)}
-.grid3 button.ok{background:#2f7a4c;color:#fff}
-.notif{position:absolute;left:4%;right:4%;background:#fff;color:#111;border-radius:14px;padding:10px 12px;font-size:15px;line-height:20px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:4;cursor:pointer;animation:wjazd .25s ease-out}
-.notif b{display:block;font-size:13px;color:#666}
-@keyframes wjazd{from{transform:translateY(-12px);opacity:0}}
-.karty{display:grid;gap:8px}
-.karta{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;color:var(--navy);border-radius:10px;padding:10px 12px;font-size:16px;line-height:21px;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}
-.karta.sel{box-shadow:0 0 0 3px var(--gold)}
-.karta em{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}
-.kosze{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.kosz{all:unset;box-sizing:border-box;cursor:pointer;border:2px dashed #6b7090;border-radius:12px;padding:8px 6px;min-height:76px;text-align:center;font:700 15px/19px var(--sans);color:#dfe1ea}
-.kosz small{display:block;font-weight:400;font-size:13px;color:var(--gold)}
-.kosz.blad{border-color:var(--bad);background:rgba(163,49,42,.25)}
-.mm{position:relative;height:300px;margin:6px 0}
-.mm .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:var(--navy);border-radius:999px;padding:10px 16px;font:700 20px var(--serif)}
-.mm .gal{all:unset;box-sizing:border-box;position:absolute;transform:translate(-50%,-50%);width:44%;cursor:pointer;background:var(--m-no);border:2px solid #7fc3cb;border-radius:12px;padding:6px 8px;text-align:center;font:700 14px/18px var(--sans);min-height:56px}
-.mm .gal span{display:block;font-weight:400;color:#fff;font-size:14px}
-.mm svg{position:absolute;inset:0;width:100%;height:100%}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{all:unset;cursor:pointer;background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font:700 15px var(--sans)}
-.chip.sel{box-shadow:0 0 0 3px var(--gold)}
-.oddech{flex:1;display:grid;place-items:center;min-height:300px;user-select:none;-webkit-user-select:none}
-.kolo{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8aa0d6,#404759);display:grid;place-items:center;font:700 17px var(--sans);transition:width linear,height linear;box-shadow:0 0 0 8px rgba(255,255,255,.06)}
-.trzymaj{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;background:#2a2f47;border-radius:14px;padding:18px;font:700 18px var(--sans);user-select:none;-webkit-user-select:none;touch-action:none}
-.trzymaj.on{background:var(--gold);color:var(--navy)}
-.flesz{height:120px;display:grid;place-items:center;background:#fff;color:var(--navy);border-radius:12px;font:700 26px var(--serif);margin-bottom:12px;text-align:center;padding:0 10px}
-.opcje{display:grid;gap:8px}
-.opcje button{all:unset;box-sizing:border-box;cursor:pointer;background:#2a2f47;border-radius:12px;padding:13px 14px;font:700 17px var(--sans);min-height:50px}
-.opcje button.ok{background:#2f7a4c}.opcje button.zle{background:var(--bad)}
-.wynik{background:#fff;color:var(--navy);border-radius:14px;padding:18px;margin-top:6px}
-.wynik h3{margin-bottom:8px}
-.wynik p{font-size:17px;line-height:25px;margin-bottom:10px}
-.wynik .lek{border-left:3px solid var(--gold-dark);padding-left:12px;color:var(--dim);font-size:16px}
+.g-opts{display:grid;gap:8px;margin-top:6px}
+.g-opts button{all:unset;box-sizing:border-box;cursor:pointer;background:#2d2850;border-radius:12px;padding:12px 14px;font:700 17px/22px var(--sans);min-height:48px}
+.g-opts button.ok{background:#2f7a4c}.g-opts button.zle{background:#a3312a}
+.g-ctrl{width:100%;max-width:480px;flex:none;display:grid;gap:8px;margin-top:8px}
+.g-ctrl[hidden]{display:none}
+.g-ctrl button{all:unset;box-sizing:border-box;cursor:pointer;background:#2d2850;border-radius:14px;text-align:center;font:700 18px/22px var(--sans);padding:14px 8px;min-height:56px;box-shadow:0 4px 0 #0b0918}
+.g-ctrl button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b0918}
+.g-ctrl.two{grid-template-columns:1fr 1fr}
+.g-ctrl.pad{grid-template-columns:repeat(3,64px);justify-content:center;grid-template-rows:52px 52px}
+.g-ctrl.pad button{padding:0;min-height:52px;font-size:22px}
+.kod{font:700 28px/36px ui-monospace,Menlo,monospace;letter-spacing:.12em;background:#fff;color:var(--navy);border-radius:10px;text-align:center;padding:10px;margin:6px 0 12px}
 </style>
 </head>
 <body>
@@ -198,7 +169,7 @@ body.graj{overflow:hidden}
 
 <section class="hero" id="top">
   <div class="wrap">
-    <p class="kicker">PREZENT POD CHOINKĘ · UCZEŃ OD 7 KLASY DO MATURY</p>
+    <p class="kicker">DLA RODZICÓW, KTÓRZY KIEDYŚ DZWONILI DO TELEWIZJI, ŻEBY POGRAĆ</p>
     <h1>PS5 czy kurs o tym, jak się uczyć?</h1>
     <p class="sub">Wiemy, co wybierze dziecko. Dlatego ta strona jest dla dorosłych, którzy płacą.</p>
     <div class="vs" aria-hidden="true">
@@ -209,7 +180,7 @@ body.graj{overflow:hidden}
     <p class="nw">Zostań wujkiem, o którym mówi się przy Wigilii. Dobrze.</p>
     <div class="ctas">
       <a class="cta" data-cta="hero" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent<small>voucher do wydruku od ręki · 30 dni na zwrot</small></a>
-      <button class="cta play" type="button" data-graj>Zamiast czytać, wolę zagrać<small>6 mini-gier, razem ok. 4 minuty</small></button>
+      <button class="cta play" type="button" data-graj>Zamiast czytać, wolę zagrać<small>liany, struś i labirynt · na mecie zniżka</small></button>
     </div>
     <p class="trust"><b>13 lat doświadczenia Fundacji Pięć Plus.</b> Nauczyliśmy metod efektywnej nauki 100 000 osób.</p>
   </div>
@@ -320,161 +291,226 @@ body.graj{overflow:hidden}
     <p>Mogłeś już zagrać. Albo kupić i mieć prezent z głowy.</p>
     <div class="ctas">
       <a class="cta" data-cta="koniec" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent<small>voucher do wydruku od ręki · 30 dni na zwrot</small></a>
-      <button class="cta play" type="button" data-graj>Dobra, gram<small>6 mini-gier, razem ok. 4 minuty</small></button>
+      <button class="cta play" type="button" data-graj>Dobra, gram<small>liany, struś i labirynt · na mecie zniżka</small></button>
     </div>
   </div>
 </section>
 <footer><div class="wrap">Fundacja Pięć Plus · Samodzielny Uczeń Online</div></footer>
 
-<!-- ===== tryb gry ===== -->
-<div id="gra" hidden role="dialog" aria-label="Gra: Wyspa Samodzielnego Ucznia">
-  <div class="g-top"><button type="button" id="g-mapa">Mapa</button><div class="stamps" id="stamps"></div><button type="button" id="g-wyjdz">Wolę jednak czytać ×</button></div>
-  <div class="g-body" id="g-body"></div>
+<!-- ===== tryb gry: Wyprawa po zniżkę ===== -->
+<div id="gra" hidden role="dialog" aria-label="Gra: Wyprawa po zniżkę">
+  <div class="g-top"><button type="button" id="g-wyjdz">× Wolę czytać</button><span class="g-lv" id="g-lv">Wyprawa po zniżkę</span><span class="g-hp" id="g-hp"></span></div>
+  <div class="g-stage" id="g-stage"><div class="g-box" id="g-box" style="position:relative">
+    <canvas id="cv" width="360" height="440"></canvas>
+    <div class="g-card" id="g-card" hidden></div>
+    <div class="g-panel" id="g-panel" hidden></div>
+  </div></div>
+  <div class="g-ctrl" id="g-ctrl" hidden></div>
 </div>
 
 <script>
 (function(){
-var $=function(s,el){return (el||document).querySelector(s)}, $$=function(s,el){return [].slice.call((el||document).querySelectorAll(s))};
-var gra=$('#gra'), body=$('#g-body');
-var IKONY={ko:'modul-1-koncentracja',mo:'modul-2-motywacja',no:'modul-3-notatki',st:'modul-4-stres',sc:'modul-5-czytanie',ja:'modul-6-jezyki'};
-var STACJE=[
- {id:'ko',n:'Koncentracja',kol:'#073462',x:22,y:80},
- {id:'mo',n:'Motywacja',kol:'#124429',x:72,y:68},
- {id:'no',n:'Notatki',kol:'#11525a',x:28,y:54},
- {id:'st',n:'Stres',kol:'#404759',x:74,y:40},
- {id:'sc',n:'Szybkie czytanie',kol:'#451e3e',x:26,y:26},
- {id:'ja',n:'Języki',kol:'#34306b',x:70,y:12}
+'use strict';
+const $=(s,el)=>(el||document).querySelector(s), $$=(s,el)=>[...(el||document).querySelectorAll(s)];
+const KUP='https://kursy.piecplus.pl/s/samodzielnyuczen.html';
+const gra=$('#gra'), cv=$('#cv'), ctx=cv.getContext('2d'), card=$('#g-card'), panel=$('#g-panel'), ctrl=$('#g-ctrl'), box=$('#g-box');
+const W=360, H=440; let skala=1;
+const IK={ko:'modul-1-koncentracja',mo:'modul-2-motywacja',no:'modul-3-notatki',st:'modul-4-stres',sc:'modul-5-czytanie',ja:'modul-6-jezyki'};
+const IMG={}; Object.keys(IK).forEach(k=>{const i=new Image(); i.src='../suo/assets/'+IK[k]+'.webp'; IMG[k]=i});
+const F=[
+ {m:'ko',n:'Koncentracja',t:'Budka telefoniczna',d:'telefon idzie do drugiego pokoju'},
+ {m:'mo',n:'Motywacja',t:'Metoda 1-3-5',d:'jedna duża sprawa, trzy średnie, pięć drobnych'},
+ {m:'no',n:'Notatki',t:'Mapa myśli',d:'kilka słów zamiast strony przepisywania'},
+ {m:'st',n:'Stres',t:'Oddech',d:'wydech dłuższy niż wdech'},
+ {m:'sc',n:'Szybkie czytanie',t:'Pole widzenia',d:'oko łapie kilka słów naraz'},
+ {m:'ja',n:'Języki',t:'Kognaty',d:'słowa podobne w obu językach'}
 ];
-var zrobione={}; try{zrobione=JSON.parse(localStorage.getItem('suo-gra')||'{}')}catch(e){}
-function zapisz(){try{localStorage.setItem('suo-gra',JSON.stringify(zrobione))}catch(e){}}
-var timery=[]; function t(f,ms){var id=setTimeout(f,ms);timery.push(id);return id} function stopT(){timery.forEach(clearTimeout);timery=[];if(window._iv){clearInterval(window._iv);window._iv=null}}
-function stempel(){$('#stamps').innerHTML=STACJE.map(function(s){return '<i class="'+(zrobione[s.id]?'on':'')+'" title="'+s.n+'"></i>'}).join('')}
-var gdzie={x:50,y:97};
-function otworz(id){gra.hidden=false;document.body.classList.add('graj');stempel();if(id)start(id);else mapa()}
-function zamknij(){stopT();gra.hidden=true;document.body.classList.remove('graj')}
-$$('[data-graj]').forEach(function(b){b.addEventListener('click',function(){otworz(b.getAttribute('data-graj'))})});
-$('#g-wyjdz').onclick=zamknij; $('#g-mapa').onclick=function(){stopT();mapa()};
+const mieszaj=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-var ZENEK='<svg id="zenek" viewBox="0 0 34 44"><ellipse cx="17" cy="42" rx="11" ry="2.5" fill="rgba(0,0,0,.35)"/><rect x="5" y="17" width="9" height="15" rx="3" fill="#8a5a1c"/><rect x="9" y="16" width="16" height="20" rx="6" fill="#ffc676"/><circle cx="17" cy="10" r="8" fill="#f2d0b0"/><path d="M9 9c1-7 15-7 16 0-4-2-12-2-16 0z" fill="#3b2a1a"/><circle cx="14" cy="11" r="1.2" fill="#1f2336"/><circle cx="20" cy="11" r="1.2" fill="#1f2336"/><rect x="11" y="35" width="4" height="7" rx="2" fill="#1f2336"/><rect x="19" y="35" width="4" height="7" rx="2" fill="#1f2336"/></svg>';
-function mapa(msg){
-  stopT(); stempel();
-  var ile=STACJE.filter(function(s){return zrobione[s.id]}).length;
-  var pts=STACJE.map(function(s){return s.x+','+s.y}).join(' ');
-  body.innerHTML='<p class="g-title">Wyspa Samodzielnego Ucznia</p><p class="g-txt">To jest Zenek. Zenek nie umie się uczyć i to nie jest jego wina. Kliknij przystanek, Zenek tam pobiegnie.</p>'+
-   '<div class="mapa" id="mapa"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 96 C 2 60, 10 20, 40 4 C 70 -4, 98 20, 96 60 C 95 85, 70 99, 40 99 Z" fill="#1f3a2c"/><path d="M12 92 C 8 60, 16 26, 42 10 C 68 2, 92 24, 90 58 C 89 80, 68 93, 42 94 Z" fill="#24452f"/><polyline points="50,96 '+pts+'" fill="none" stroke="#ffc676" stroke-width=".8" stroke-dasharray="2 2" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>'+
-   STACJE.map(function(s){return '<button class="stn'+(zrobione[s.id]?' done':'')+'" style="left:'+s.x+'%;top:'+s.y+'%" data-st="'+s.id+'"><div class="dot" style="background:'+s.kol+'"><img src="../suo/assets/'+IKONY[s.id]+'.webp" alt=""></div>'+s.n+'</button>'}).join('')+
-   ZENEK+'</div><div class="dymek">'+(msg||(ile===6?'<b>Komplet. 6 z 6.</b> Zenek jest gotowy. A Ty? <button class="g-btn" id="g-kup">Kupuję prezent</button>':'<b>'+ile+' z 6</b> przystanków. '+(ile?'Dobrze Ci idzie.':'Zacznij od dowolnego.')))+'</div>';
-  var z=$('#zenek'); z.style.left=gdzie.x+'%'; z.style.top=gdzie.y+'%';
-  $$('.stn',body).forEach(function(b){b.onclick=function(){var s=STACJE.filter(function(x){return x.id===b.dataset.st})[0];z.style.top=(s.y-4)+'%';z.style.left=s.x+'%';gdzie={x:s.x,y:s.y-4};t(function(){start(s.id)},950)}});
-  var k=$('#g-kup'); if(k) k.onclick=function(){location.href='https://kursy.piecplus.pl/s/samodzielnyuczen.html'};
-}
-function intro(id,tytul,opis,dalej){
-  body.innerHTML='<p class="g-title">'+tytul+'</p><p class="g-txt">'+opis+'</p><button class="g-btn" id="g-start">Start</button>';
-  $('#g-start').onclick=dalej;
-}
-function koniec(id,tytul,tekst,lekcja){
-  zrobione[id]=1; zapisz(); stempel();
-  var ile=STACJE.filter(function(s){return zrobione[s.id]}).length;
-  body.innerHTML='<div class="wynik"><h3>'+tytul+'</h3><p>'+tekst+'</p><p class="lek">'+lekcja+'</p></div>'+
-   '<button class="g-btn" id="g-dalej">'+(ile===6?'Zobacz mapę: komplet':'Wracam na mapę ('+ile+' z 6)')+'</button><a class="g-btn ghost" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html" style="text-decoration:none">Dość, kupuję prezent</a>';
-  $('#g-dalej').onclick=function(){mapa()};
-}
-function start(id){stopT();({ko:gKo,mo:gMo,no:gNo,st:gSt,sc:gSc,ja:gJa})[id]()}
-function mieszaj(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+/* ---------- rama ---------- */
+let scena=null, ost=0, stoi=true, hp=3, bledyRazem=0, kartaT=0;
+function dopasuj(){const st=$('#g-stage'); const dpr=Math.min(2,window.devicePixelRatio||1);
+  skala=Math.min(st.clientWidth/W, st.clientHeight/H); const w=Math.floor(W*skala), h=Math.floor(H*skala);
+  cv.style.width=w+'px'; cv.style.height=h+'px'; box.style.width=w+'px'; box.style.height=h+'px';
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); ctx.setTransform(w*dpr/W,0,0,h*dpr/H,0,0)}
+window.addEventListener('resize',()=>{if(!gra.hidden)dopasuj()});
+function petla(ts){const dt=Math.min(.05,((ts-ost)/1000)||0); ost=ts;
+  if(scena){ if(!stoi) scena.update(dt); scena.draw(); }
+  if(kartaT>0){kartaT-=dt; if(kartaT<=0) card.hidden=true}
+  if(!gra.hidden) requestAnimationFrame(petla)}
+function serca(){$('#g-hp').innerHTML=[0,1,2].map(i=>'<i class="'+(i<hp?'':'off')+'"></i>').join('')}
+function karta(html,ile){card.innerHTML=html; card.hidden=false; kartaT=ile||2.6}
+function plansza(html,przyciski){panel.innerHTML=html+przyciski.map((p,i)=>'<button class="g-btn'+(p.ghost?' ghost':'')+'" data-i="'+i+'">'+p.t+'</button>').join(''); panel.hidden=false; stoi=true;
+  $$('.g-btn',panel).forEach(b=>b.onclick=()=>{panel.hidden=true; przyciski[+b.dataset.i].f()})}
+function sterowanie(typ,lista){ if(!typ){ctrl.hidden=true;ctrl.innerHTML='';dopasuj();return}
+  ctrl.className='g-ctrl '+typ; ctrl.innerHTML=lista.map((p,i)=>'<button type="button" data-i="'+i+'" style="'+(p.s||'')+'">'+p.t+'</button>').join(''); ctrl.hidden=false; dopasuj();
+  $$('button',ctrl).forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault(); if(!stoi) lista[+b.dataset.i].f()}))}
+cv.addEventListener('pointerdown',e=>{if(stoi||!scena||!scena.tap)return; const r=cv.getBoundingClientRect(); scena.tap((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)});
+let sx=0,sy=0; cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+cv.addEventListener('touchend',e=>{if(stoi||!scena||!scena.swipe)return;const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.max(Math.abs(dx),Math.abs(dy))<24)return; scena.swipe(Math.abs(dx)>Math.abs(dy)?(dx>0?'p':'l'):(dy>0?'d':'g'))});
+document.addEventListener('keydown',e=>{if(gra.hidden||stoi||!scena)return; const k={ArrowUp:'g',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'p',' ':'spacja'}[e.key]; if(!k)return; e.preventDefault(); if(scena.key)scena.key(k)});
 
-/* 1. KONCENTRACJA: klikaj 1–9, telefon przeszkadza; potem budka telefoniczna */
-function gKo(){
-  intro('ko','Koncentracja: budka telefoniczna','Klikaj liczby od 1 do 9 po kolei. Telefon Zenka leży obok i będzie się odzywał. Nie daj się złapać.',function(){runda(1)});
-  var czasy=[];
-  var POW=['Kasia: widziałeś to??','Grupa 7b: 48 nowych wiadomości','TikTok: ktoś polubił Twój film','Mama: kup chleb','Gra: odbierz darmową skrzynkę!','Bartek: wbijasz na mecz?'];
-  function runda(nr){
-    var nast=1, t0=Date.now(), kary=0;
-    body.innerHTML='<div class="pole"><div class="hud"><span>Runda '+nr+' z 2'+(nr===2?': telefon w drugim pokoju':'')+'</span><span id="cz">0,0 s</span></div><div class="grid3" id="g3">'+mieszaj([1,2,3,4,5,6,7,8,9]).map(function(n){return '<button data-n="'+n+'">'+n+'</button>'}).join('')+'</div><p class="g-txt" id="info" style="margin-top:12px">Szukaj 1.</p></div>';
-    window._iv=setInterval(function(){var c=$('#cz');if(c)c.textContent=((Date.now()-t0)/1000+kary).toFixed(1).replace('.',',')+' s'},100);
-    if(nr===1){(function pow(i){t(function(){var g=$('#g3');if(!g)return;var n=document.createElement('div');n.className='notif';n.style.top=(10+Math.random()*60)+'%';n.innerHTML='<b>teraz</b>'+POW[i%POW.length];n.onclick=function(){kary+=2;n.remove();$('#info').textContent='Złapał Cię. +2 sekundy.'};g.appendChild(n);t(function(){n.remove()},1600);pow(i+1)},900+Math.random()*700)})(0)}
-    $$('#g3 button').forEach(function(b){b.onclick=function(){if(+b.dataset.n!==nast){$('#info').textContent='To nie '+nast+'. Szukaj dalej.';return}b.classList.add('ok');nast++;$('#info').textContent=nast<=9?'Szukaj '+nast+'.':'';
-      if(nast>9){clearInterval(window._iv);var wyn=(Date.now()-t0)/1000+kary;czasy.push(wyn);stopT();
-        if(nr===1){body.innerHTML='<div class="wynik"><h3>'+wyn.toFixed(1).replace('.',',')+' s</h3><p>A teraz Zenek robi to, czego uczymy w module: telefon wynosi do drugiego pokoju. Ta sama plansza, bez powiadomień.</p></div><button class="g-btn" id="r2">Runda 2</button>';$('#r2').onclick=function(){runda(2)}}
-        else{var r=czasy[0]-czasy[1];koniec('ko','Bez telefonu: '+czasy[1].toFixed(1).replace('.',',')+' s',(r>0?'Szybciej o '+r.toFixed(1).replace('.',',')+' s. Na planszy z dziewięcioma liczbami.':'Tym razem bez różnicy. Pomyśl o godzinie nad matmą, nie o 10 sekundach.')+' Teraz pomnóż to przez godzinę nauki.','W module Koncentracja: Budka telefoniczna, smartfon czarno-biały, Pomodoro i muzyka do nauki.')}}
-    }});
+/* ---------- rysunki ---------- */
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);ctx.fill()}
+function kolo(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function dzieciak(x,y,s,rece,siedzi){ // x,y = stopy; „Ty w 1997”: dres i fryzura na garnek
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  if(!siedzi){ctx.fillStyle='#2b2a6e';ctx.fillRect(-7,-16,5,15);ctx.fillRect(2,-16,5,15);ctx.fillStyle='#fff';ctx.fillRect(-8,-3,7,3);ctx.fillRect(2,-3,7,3)}
+  else{ctx.fillStyle='#2b2a6e';ctx.fillRect(-9,-18,18,6);ctx.fillRect(4,-14,5,12)}
+  ctx.fillStyle='#7a3fc0';rr(-9,-37,18,22,5);ctx.fillStyle='#19b3a5';ctx.fillRect(-9,-29,18,5);ctx.fillStyle='#fff';ctx.fillRect(-9,-37,2,22);ctx.fillRect(7,-37,2,22);
+  ctx.strokeStyle='#7a3fc0';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();
+  if(rece==='gora'){ctx.moveTo(-6,-34);ctx.lineTo(-2,-54);ctx.moveTo(6,-34);ctx.lineTo(2,-54)}else{ctx.moveTo(-8,-33);ctx.lineTo(-13,-20);ctx.moveTo(8,-33);ctx.lineTo(13,-20)}ctx.stroke();
+  ctx.fillStyle='#f2d0b0';kolo(0,-45,9);ctx.fillStyle='#5a3418';ctx.beginPath();ctx.arc(0,-47,10.5,Math.PI,0);ctx.lineTo(10.5,-43);ctx.lineTo(-10.5,-43);ctx.fill();
+  ctx.fillStyle='#1f2336';kolo(-3.5,-43,1.3);kolo(3.5,-43,1.3);ctx.fillRect(-3,-39,6,1.5);
+  ctx.restore()}
+function tekst(t,x,y,roz,kol,wyr){ctx.fillStyle=kol||'#fff';ctx.font='700 '+(roz||14)+'px "Alegreya Sans",system-ui,sans-serif';ctx.textAlign=wyr||'center';ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+
+/* ---------- POZIOM 1: liany (skojarzenie: obrazek + hasło) ---------- */
+function Liany(){
+  const A=0.85, om=2.2, L=150, ODST=118, N=7, AY=16;
+  let i=0, ph=0, t=0, stan='bujanie', skok=null, spad=null, kam=0, koniecT=0;
+  const kot=k=>({x:60+k*ODST,y:AY});
+  const kat=()=>A*Math.sin(om*t+ph);
+  const reka=(k,th)=>{const a=kot(k);return{x:a.x+L*Math.sin(th),y:a.y+L*Math.cos(th)}};
+  const ustawFaze=th=>{ph=Math.asin(Math.max(-1,Math.min(1,th/A)))-om*t};
+  ustawFaze(-0.3);
+  function puscic(){ if(stan!=='bujanie')return; const th=kat(), v=Math.cos(om*t+ph);
+    const z=reka(i,th);
+    if(th>A*0.42 && i<N-1){ const cel=reka(i+1,-0.45); skok={z,cel,u:0}; stan='skok'; }
+    else { spad={x:z.x,y:z.y,vx:(v>0?60:-40),vy:-40}; stan='spad'; } }
+  return {
+    nazwa:'Poziom 1 · Liany',
+    start(){sterowanie('two',[{t:'Skacz!',s:'grid-column:1/3;background:#ffc676;color:#1f2336',f:puscic}]);},
+    tap(){puscic()}, key(k){if(k==='spacja'||k==='p'||k==='g')puscic()},
+    update(dt){ t+=dt;
+      if(stan==='skok'){skok.u+=dt/0.55; if(skok.u>=1){i++; stan='bujanie'; ustawFaze(-0.45); const f=F[i-1];
+          karta('<img src="../suo/assets/'+IK[f.m]+'.webp" alt=""><div><b>'+f.n+': '+f.t+'</b>'+f.d+'</div>',3);
+          if(i===N-1){stan='meta'; koniecT=3.2}}}
+      if(stan==='spad'){spad.vy+=520*dt; spad.x+=spad.vx*dt; spad.y+=spad.vy*dt; if(spad.y>H+60){hp--;serca(); if(hp<=0){porazka('Krokodyle były szybsze.',()=>graj(0))} else {stan='bujanie'; ustawFaze(-0.45)}}}
+      if(stan==='meta'){koniecT-=dt; if(koniecT<=0){stan='x'; poziomZaliczony(0)}}
+      const cel=kot(i).x-120; kam+=(cel-kam)*Math.min(1,dt*3);
+    },
+    draw(){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#2a1a5e'); g.addColorStop(.6,'#c4507a'); g.addColorStop(1,'#f3a65a'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#ffd27a'; kolo(280,250,34);
+      ctx.save(); ctx.translate(-kam*.3,0); ctx.fillStyle='#3d2a6b'; for(let k=-1;k<12;k++){ctx.beginPath();ctx.moveTo(k*90,330);ctx.lineTo(k*90+45,250+(k%3)*18);ctx.lineTo(k*90+90,330);ctx.fill()} ctx.restore();
+      ctx.save(); ctx.translate(-kam,0);
+      ctx.fillStyle='#164a33'; ctx.fillRect(kam-10,0,W+20,AY+6); for(let k=0;k<30;k++){kolo(kam-20+k*16,AY+4+(k%2)*5,12)}
+      ctx.fillStyle='#1b6b8a'; ctx.fillRect(kam-10,395,W+20,50); ctx.fillStyle='#2b8bb0'; for(let k=0;k<14;k++)ctx.fillRect(kam+k*30+((t*20)%30),402,14,3);
+      ctx.fillStyle='#3e7a3a'; for(let k=0;k<4;k++){const cx=120+k*190+Math.sin(t+k)*20; ctx.beginPath();ctx.moveTo(cx,398);ctx.lineTo(cx+46,398);ctx.lineTo(cx+40,388);ctx.lineTo(cx+6,388);ctx.fill(); ctx.fillStyle='#fff';for(let z=0;z<5;z++){ctx.beginPath();ctx.moveTo(cx+10+z*7,388);ctx.lineTo(cx+13+z*7,383);ctx.lineTo(cx+16+z*7,388);ctx.fill()} ctx.fillStyle='#3e7a3a'}
+      ctx.fillStyle='#4b3a2a'; ctx.fillRect(-40,260,80,200); ctx.fillRect(kot(N-1).x+60,260,200,200); ctx.fillStyle='#2f7a4c'; ctx.fillRect(-40,252,80,10); ctx.fillRect(kot(N-1).x+60,252,200,10);
+      tekst('META',kot(N-1).x+110,236,16,'#ffc676');
+      for(let k=0;k<N;k++){const a=kot(k); const th=(k===i&&stan!=='skok'&&stan!=='spad')?kat():Math.sin(t*1.3+k)*.08; const r=reka(k,th);
+        ctx.strokeStyle='#5c3d1e'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(r.x,r.y); ctx.stroke();
+        ctx.fillStyle='#2f7a4c'; for(let l=1;l<5;l++){kolo(a.x+(r.x-a.x)*l/5+3,a.y+(r.y-a.y)*l/5,3)}
+        if(k>0&&k<=6){ctx.fillStyle=k<=i?'#ffc676':'rgba(255,255,255,.85)'; kolo(a.x,a.y+10,13); if(IMG[F[k-1].m].complete)ctx.drawImage(IMG[F[k-1].m],a.x-10,a.y,20,20)}}
+      let p; if(stan==='skok'){const u=skok.u; p={x:skok.z.x+(skok.cel.x-skok.z.x)*u, y:skok.z.y+(skok.cel.y-skok.z.y)*u-Math.sin(u*Math.PI)*50}}
+      else if(stan==='spad'){p={x:spad.x,y:spad.y}} else p=reka(i,kat());
+      dzieciak(p.x,p.y+52*.8,.8,'gora');
+      ctx.restore();
+      if(stan==='bujanie'&&i===0) tekst('Skacz, kiedy lecisz do przodu',W/2,H-60,15,'#fff');
+    }
   }
 }
 
-/* 2. MOTYWACJA: metoda 1-3-5 */
-function gMo(){
-  var Z=[['Projekt z historii','1'],['Zadanie z matmy','3'],['Słówka na kartkówkę','3'],['Rozdział z biologii','3'],['Spakować plecak','5'],['Odpisać na maila','5'],['Podpisać zgodę','5'],['Naładować kalkulator','5'],['Wydrukować skrypt','5']];
-  intro('mo','Motywacja: metoda 1-3-5','Zenek ma dziewięć rzeczy do zrobienia i ochotę na zero. Ułóż mu dzień: jedna duża sprawa, trzy średnie, pięć drobnych. Kliknij kartkę, potem pudełko.',function(){
-    var sel=null, licz={1:0,3:0,5:0}, bledy=0, ile=0;
-    body.innerHTML='<div class="pole"><div class="kosze"><button class="kosz" data-k="1">1 duża<small id="k1">0 z 1</small></button><button class="kosz" data-k="3">3 średnie<small id="k3">0 z 3</small></button><button class="kosz" data-k="5">5 drobnych<small id="k5">0 z 5</small></button></div><div class="karty" id="kar">'+mieszaj(Z).map(function(z){return '<button class="karta" data-w="'+z[1]+'">'+z[0]+'<em>dotknij</em></button>'}).join('')+'</div></div>';
-    $$('.karta',body).forEach(function(k){k.onclick=function(){$$('.karta',body).forEach(function(x){x.classList.remove('sel')});k.classList.add('sel');sel=k}});
-    $$('.kosz',body).forEach(function(b){b.onclick=function(){if(!sel)return;if(sel.dataset.w!==b.dataset.k){bledy++;b.classList.add('blad');t(function(){b.classList.remove('blad')},500);return}
-      licz[b.dataset.k]++;$('#k'+b.dataset.k).textContent=licz[b.dataset.k]+' z '+b.dataset.k;sel.remove();sel=null;ile++;
-      if(ile===9)t(function(){koniec('mo','Plan na dzień gotowy',(bledy?'Pomyłek: '+bledy+'. ':'Bez pomyłek. ')+'A teraz najważniejsze: zacznij od najmniejszej rzeczy. Spakowany plecak rozpędza lepiej niż kawa.','W module Motywacja: metoda 1-3-5, Starter, 90 sekund i Dziennik sukcesów.')},300)}});
-  });
-}
-
-/* 3. NOTATKI: mapa myśli */
-function gNo(){
-  var G=[['Kto?','Cezar'],['Gdzie?','Italia'],['Co zbudowali?','akwedukty'],['Czym walczyli?','legiony']];
-  var POZ=[[25,16],[75,16],[25,84],[75,84]];
-  intro('no','Notatki: mapa myśli','Pani od historii dyktuje stronę o starożytnym Rzymie. Zenek zamiast przepisywać robi mapę myśli. Kliknij słowo, potem gałąź, do której pasuje.',function(){
-    var sel=null, ile=0, bledy=0;
-    body.innerHTML='<div class="pole"><div class="mm"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'+POZ.map(function(p){return '<line x1="50" y1="50" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#7fc3cb" stroke-width="3" vector-effect="non-scaling-stroke"/>'}).join('')+'</svg><div class="c">Rzym</div>'+G.map(function(g,i){return '<button class="gal" data-g="'+g[1]+'" style="left:'+POZ[i][0]+'%;top:'+POZ[i][1]+'%">'+g[0]+'<span></span></button>'}).join('')+'</div><div class="chips">'+mieszaj(G.map(function(g){return g[1]})).map(function(s){return '<button class="chip">'+s+'</button>'}).join('')+'</div><p class="g-txt" id="info" style="margin-top:10px"></p></div>';
-    $$('.chip',body).forEach(function(c){c.onclick=function(){$$('.chip',body).forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');sel=c}});
-    $$('.gal',body).forEach(function(g){g.onclick=function(){if(!sel||$('span',g).textContent)return;if(sel.textContent!==g.dataset.g){bledy++;$('#info').textContent='Nie ta gałąź. Spróbuj inną.';return}$('span',g).textContent=sel.textContent;sel.remove();sel=null;ile++;$('#info').textContent='';
-      if(ile===4)t(function(){koniec('no','Mapa gotowa','Cztery słowa zamiast strony przepisywania z tablicy. Przed kartkówką Zenek powtarza ją w dwie minuty, a reszta klasy wtedy dopiero szuka zeszytu.','W module Notatki: mapy myśli, skojarzenia, notatki Cornella i Feynmana.')},400)}});
-  });
-}
-
-/* 4. STRES: oddech */
-function gSt(){
-  intro('st','Stres: oddech przed sprawdzianem','Za 5 minut sprawdzian. Zenkowi trzęsą się ręce. Trzymaj palec na przycisku, kiedy koło rośnie (wdech), i puść, kiedy maleje (wydech). Trzy oddechy.',function(){
-    var cykl=0, faza='wdech', trzyma=false, dobre=0, proby=0;
-    body.innerHTML='<div class="pole"><div class="hud"><span id="ile">Oddech 1 z 3</span><span id="syn"></span></div><div class="oddech"><div class="kolo" id="kolo">gotowy</div></div><button class="trzymaj" id="trz">Trzymaj tutaj</button></div>';
-    var kolo=$('#kolo'), trz=$('#trz');
-    function on(e){e.preventDefault();trzyma=true;trz.classList.add('on')} function off(){trzyma=false;trz.classList.remove('on')}
-    trz.addEventListener('pointerdown',on);trz.addEventListener('pointerup',off);trz.addEventListener('pointerleave',off);trz.addEventListener('pointercancel',off);
-    window._iv=setInterval(function(){proby++;if((faza==='wdech')===trzyma)dobre++;var s=Math.round(dobre/proby*100);$('#syn').textContent='w rytmie: '+s+'%'},200);
-    function krok(){
-      if(cykl===3){clearInterval(window._iv);var s=Math.round(dobre/Math.max(1,proby)*100);koniec('st','W rytmie: '+s+'%','Dłuższy wydech niż wdech. Tyle wystarczy, żeby przed sprawdzianem wrócić do siebie. W kursie jest tego więcej, a ćwiczenie zajmuje minutę.','W module Stres: ćwiczenia oddechowe, Wyrzutnia, planowanie i trening Jacobsona.');return}
-      $('#ile').textContent='Oddech '+(cykl+1)+' z 3';
-      faza='wdech';kolo.textContent='wdech';kolo.style.transition='width 4s linear,height 4s linear';kolo.style.width=kolo.style.height='240px';
-      t(function(){faza='wydech';kolo.textContent='wydech';kolo.style.transition='width 6s linear,height 6s linear';kolo.style.width=kolo.style.height='120px';t(function(){cykl++;krok()},6000)},4000);
+/* ---------- POZIOM 2: struś (przypominanie z pamięci) ---------- */
+function Strus(){
+  let kolejka=mieszaj([0,1,2,3,4,5]), brama=null, tor=1, y=400, t=0, przerwa=0.8, kam=0, wynik=0, pomylki=0, potk=0;
+  const TOR=[232,400], OTW=[[128,236],[300,404]];
+  function nowa(){ if(!kolejka.length){stoi=true; setTimeout(()=>poziomZaliczony(1,pomylki),700); brama=null; return}
+    const f=F[kolejka[0]]; const inny=mieszaj(F.filter(x=>x.m!==f.m))[0]; const gora=Math.random()<.5;
+    brama={x:W+30,fi:kolejka[0],dobry:gora?0:1,et:gora?[f.n,inny.n]:[inny.n,f.n],spr:false};
+    karta('<div><b>Z którego modułu jest „'+f.t+'”?</b>Wybierz bramę: górą albo dołem.</div>',99); }
+  const gora=()=>{tor=0}, dol=()=>{tor=1};
+  return {
+    nazwa:'Poziom 2 · Struś',
+    start(){sterowanie('two',[{t:'↑ Górą',f:gora},{t:'↓ Dołem',f:dol}]); tor=1;},
+    tap(x,yy){ if(yy<H/2) gora(); else dol(); }, key(k){if(k==='g')gora(); if(k==='d')dol()},
+    update(dt){ t+=dt; kam+=dt*(brama?78:140); y+=(TOR[tor]-y)*Math.min(1,dt*7); if(potk>0)potk-=dt;
+      if(!brama){przerwa-=dt; if(przerwa<=0&&!stoi) nowa(); return}
+      brama.x-=dt*78;
+      if(!brama.spr && brama.x<100){ brama.spr=true;
+        if(tor===brama.dobry){wynik++; kolejka.shift(); karta('<div><b>Dobrze!</b>'+F[brama.fi].t+' to '+F[brama.fi].n.toLowerCase()+'.</div>',1.6)}
+        else {pomylki++; bledyRazem++; potk=.8; hp--; serca(); kolejka.push(kolejka.shift()); karta('<div><b>Bum.</b>'+F[brama.fi].t+' to '+F[brama.fi].n.toLowerCase()+'. To pytanie jeszcze wróci.</div>',2.4);
+          if(hp<=0){porazka('Struś się obraził.',()=>graj(1)); return}} }
+      if(brama.x<-40){brama=null; przerwa=.7}
+    },
+    draw(){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#f6b35b'); g.addColorStop(.7,'#f7d48b'); g.addColorStop(1,'#e9b86a'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#fff3c9'; kolo(70,80,30);
+      ctx.fillStyle='#d9924a'; for(let k=-1;k<6;k++){const x=k*110-((kam*.25)%110); ctx.beginPath(); ctx.moveTo(x,330); ctx.quadraticCurveTo(x+55,270,x+110,330); ctx.fill()}
+      ctx.fillStyle='#b9773a'; ctx.fillRect(0,405,W,40); ctx.fillStyle='#a1652f'; for(let k=0;k<14;k++)ctx.fillRect(k*32-(kam%32),415,16,4);
+      ctx.fillStyle='#5f8f3a'; for(let k=0;k<4;k++){const x=k*130-((kam*.6)%130)+40; ctx.fillRect(x,360,6,45); kolo(x+3,352,16)}
+      if(brama){const bx=brama.x; ctx.fillStyle='#6b3f1e';
+        ctx.fillRect(bx-11,0,22,OTW[0][0]); ctx.fillRect(bx-11,OTW[0][1],22,OTW[1][0]-OTW[0][1]); ctx.fillRect(bx-11,OTW[1][1],22,H-OTW[1][1]);
+        [0,1].forEach(k=>{const sy=k===0?OTW[0][0]-16:OTW[1][0]-16; ctx.fillStyle='#fff'; rr(bx-62,sy-13,124,26,6); tekst(brama.et[k],bx,sy,13,'#1f2336')});
+        ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(bx-11,OTW[0][0],22,OTW[0][1]-OTW[0][0]); ctx.fillRect(bx-11,OTW[1][0],22,OTW[1][1]-OTW[1][0]); }
+      const x=88+(potk>0?Math.sin(t*40)*4:0), bieg=Math.sin(t*16);
+      ctx.save(); ctx.translate(x,y);
+      ctx.strokeStyle='#e8a06a'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-4,-34); ctx.lineTo(-6+bieg*8,-2); ctx.moveTo(4,-34); ctx.lineTo(6-bieg*8,-2); ctx.stroke();
+      ctx.fillStyle='#2d2a33'; ctx.beginPath(); ctx.ellipse(0,-44,26,16,0,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(-24,-48,9,7,-.4,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#e8bfa0'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(18,-50); ctx.quadraticCurveTo(30,-70,26,-88); ctx.stroke(); ctx.fillStyle='#e8bfa0'; kolo(27,-90,7); ctx.fillStyle='#f0a13a'; ctx.beginPath(); ctx.moveTo(33,-92); ctx.lineTo(42,-88); ctx.lineTo(33,-86); ctx.fill(); ctx.fillStyle='#1f2336'; kolo(29,-92,1.5);
+      ctx.restore();
+      dzieciak(x-2,y-46,.62,'dol',true);
+      if(!brama&&kolejka.length===6&&t<3) tekst('Dotknij góry albo dołu ekranu',W/2,190,15,'#5a3418');
     }
-    t(krok,800);
-  });
+  }
 }
 
-/* 5. SZYBKIE CZYTANIE: pole widzenia */
-function gSc(){
-  var R=[['las',['las','lis','los']],['ciepła zupa',['ciepła zupa','cicha zupa','ciepła szuba']],['kot śpi na kanapie',['kot śpi na kanapie','kot siedzi na kanapie','koc śpi na kanapie']],['mama piecze duże ciasto',['mama piecze duże ciasto','mama kupuje duże ciasto','mama piecze małe ciasto']]];
-  intro('sc','Szybkie czytanie: pole widzenia','Słowa migną na ułamek sekundy. Za każdym razem jest ich więcej. Wybierz, co widzisz. Uwaga, patrz na środek.',function(){
-    var i=0, ok=0;
-    function runda(){
-      if(i===R.length){koniec('sc','Trafione: '+ok+' z '+R.length,'Ostatnie zdanie miało cztery słowa, a widziałeś je przez pół sekundy. Oko łapie kilka słów naraz. W kursie uczymy krok po kroku, jak to wykorzystać przy lekturach.','W module Szybkie czytanie: wskaźnik, pole widzenia, tablice Schulza i Klik.');return}
-      body.innerHTML='<div class="pole"><div class="hud"><span>Plansza '+(i+1)+' z '+R.length+'</span><span>'+(R[i][0].split(' ').length)+' słowa</span></div><div class="flesz" id="fl">+</div><div class="opcje" id="op"></div></div>';
-      t(function(){$('#fl').textContent=R[i][0];t(function(){$('#fl').textContent='?';$('#op').innerHTML=mieszaj(R[i][1]).map(function(o){return '<button>'+o+'</button>'}).join('');
-        $$('#op button').forEach(function(b){b.onclick=function(){var dob=b.textContent===R[i][0];if(dob)ok++;b.classList.add(dob?'ok':'zle');$$('#op button').forEach(function(x){x.onclick=null;if(x.textContent===R[i][0])x.classList.add('ok')});t(function(){i++;runda()},700)}})},500)},900);
+/* ---------- POZIOM 3: labirynt (powtórka od drugiej strony) ---------- */
+function Labirynt(){
+  const C=9, R=11, K=36, OX=(W-C*K)/2, OY=(H-R*K)/2;
+  let s=1234567; const los=()=>{s=(s*16807)%2147483647; return s/2147483647};
+  const sc=[]; for(let y=0;y<R;y++){sc.push([]); for(let x=0;x<C;x++) sc[y].push({n:1,e:1,s:1,w:1,v:0})}
+  (function kop(){const st=[[0,0]]; sc[0][0].v=1; while(st.length){const [x,y]=st[st.length-1]; const sas=[[0,-1,'n','s'],[1,0,'e','w'],[0,1,'s','n'],[-1,0,'w','e']].filter(([dx,dy])=>{const nx=x+dx,ny=y+dy; return nx>=0&&ny>=0&&nx<C&&ny<R&&!sc[ny][nx].v});
+    if(!sas.length){st.pop();continue} const [dx,dy,a,b]=sas[Math.floor(los()*sas.length)]; sc[y][x][a]=0; sc[y+dy][x+dx][b]=0; sc[y+dy][x+dx].v=1; st.push([x+dx,y+dy])}})();
+  const slepe=[]; for(let y=0;y<R;y++)for(let x=0;x<C;x++){const c=sc[y][x]; if(c.n+c.e+c.s+c.w===3&&!(x===0&&y===0)&&!(x===C-1&&y===R-1)) slepe.push([x,y])}
+  const wybor=slepe.sort(()=>los()-.5).slice(0,6); while(wybor.length<6){const p=[Math.floor(los()*C),Math.floor(los()*R)]; if(!wybor.some(q=>q[0]===p[0]&&q[1]===p[1])&&!(p[0]===0&&p[1]===0)) wybor.push(p)}
+  const zet=wybor.map((p,k)=>({x:p[0],y:p[1],f:k,jest:1}));
+  let gx=0, gy=0, px=0, py=0, zebrane=0, t=0;
+  function ruch(d){ const c=sc[gy][gx]; const m={g:['n',0,-1],d:['s',0,1],l:['w',-1,0],p:['e',1,0]}[d]; if(c[m[0]])return; gx+=m[1]; gy+=m[2];
+    const z=zet.find(q=>q.jest&&q.x===gx&&q.y===gy); if(z) pytanie(z);
+    if(gx===C-1&&gy===R-1){ if(zebrane===6){stoi=true; setTimeout(meta,500)} else karta('<div><b>Brama zamknięta.</b>Zbierz wszystkie 6 znaczków. Masz '+zebrane+'.</div>',2.4)} }
+  function pytanie(z){ stoi=true; const f=F[z.f]; const opcje=mieszaj([f.t].concat(mieszaj(F.filter(x=>x.m!==f.m)).slice(0,2).map(x=>x.t)));
+    panel.innerHTML='<p style="display:flex;gap:10px;align-items:center"><img src="../suo/assets/'+IK[f.m]+'.webp" alt="" style="width:48px;height:48px;background:#fbf8f3;border-radius:50%;padding:5px"><b style="font-family:var(--serif);font-size:20px;color:#ffc676">'+f.n+'</b></p><p>Co ćwiczy się w tym module?</p><div class="g-opts">'+opcje.map(o=>'<button>'+o+'</button>').join('')+'</div>'; panel.hidden=false;
+    $$('.g-opts button',panel).forEach(b=>b.onclick=()=>{ const ok=b.textContent===f.t; b.classList.add(ok?'ok':'zle'); $$('.g-opts button',panel).forEach(x=>{x.onclick=null; if(x.textContent===f.t)x.classList.add('ok')});
+      setTimeout(()=>{panel.hidden=true; stoi=false; if(ok){z.jest=0; zebrane++; karta('<div><b>'+zebrane+' z 6</b>'+(zebrane===6?'Komplet. Biegnij do złotej bramy w prawym dolnym rogu.':'Szukaj dalej.')+'</div>',2)} else {bledyRazem++; karta('<div><b>Nie tym razem.</b>Znaczek zostaje. Wrócisz po niego, kiedy odpocznie Ci głowa.</div>',2.6)}},900)}); }
+  return {
+    nazwa:'Poziom 3 · Labirynt',
+    start(){sterowanie('pad',[{t:'↑',s:'grid-column:2',f:()=>ruch('g')},{t:'←',s:'grid-column:1;grid-row:2',f:()=>ruch('l')},{t:'↓',s:'grid-column:2;grid-row:2',f:()=>ruch('d')},{t:'→',s:'grid-column:3;grid-row:2',f:()=>ruch('p')}]);},
+    swipe:ruch, key(k){if('gdlp'.includes(k))ruch(k)},
+    tap(x,y){const cx=OX+px*K+K/2, cy=OY+py*K+K/2, dx=x-cx, dy=y-cy; if(Math.max(Math.abs(dx),Math.abs(dy))<14)return; ruch(Math.abs(dx)>Math.abs(dy)?(dx>0?'p':'l'):(dy>0?'d':'g'))},
+    update(dt){t+=dt; px+=(gx-px)*Math.min(1,dt*14); py+=(gy-py)*Math.min(1,dt*14)},
+    draw(){ ctx.fillStyle='#1c3b2a'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#24492f'; ctx.fillRect(OX,OY,C*K,R*K);
+      ctx.fillStyle=zebrane===6?'#ffc676':'#6b6585'; ctx.fillRect(OX+(C-1)*K+4,OY+(R-1)*K+4,K-8,K-8); tekst(zebrane===6?'META':'×',OX+(C-.5)*K,OY+(R-.5)*K,zebrane===6?11:18,'#1f2336');
+      zet.forEach(z=>{ if(!z.jest)return; const x=OX+z.x*K+K/2, y=OY+z.y*K+K/2+Math.sin(t*3+z.f)*2; ctx.fillStyle='#fbf8f3'; kolo(x,y,13); const im=IMG[F[z.f].m]; if(im.complete)ctx.drawImage(im,x-10,y-10,20,20) });
+      ctx.strokeStyle='#5fb36e'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath();
+      for(let y=0;y<R;y++)for(let x=0;x<C;x++){const c=sc[y][x], X=OX+x*K, Y=OY+y*K; if(c.n){ctx.moveTo(X,Y);ctx.lineTo(X+K,Y)} if(c.w){ctx.moveTo(X,Y);ctx.lineTo(X,Y+K)} if(y===R-1&&c.s){ctx.moveTo(X,Y+K);ctx.lineTo(X+K,Y+K)} if(x===C-1&&c.e){ctx.moveTo(X+K,Y);ctx.lineTo(X+K,Y+K)}}
+      ctx.stroke();
+      dzieciak(OX+px*K+K/2,OY+py*K+K-3,.5,'dol');
+      tekst('Znaczki: '+zebrane+' z 6',W/2,OY-10,14,'#ffc676');
     }
-    runda();
-  });
+  }
 }
 
-/* 6. JĘZYKI: kognaty */
-function gJa(){
-  var P=[['problem',['problem','trouble','issue']],['telefon',['telephone','call','mobile']],['muzyka',['music','song','tune']],['informacja',['information','news','notice']],['historia',['history','story','past']],['banan',['banana','plantain','fruit']]];
-  intro('ja','Języki: kognaty','Zenek twierdzi, że nie zna angielskiego. Sprawdźmy. Wybierz angielskie słowo, które najbardziej przypomina polskie. Masz 3 sekundy na każde.',function(){
-    var i=0, ok=0;
-    function runda(){
-      if(i===P.length){koniec('ja','Znasz '+ok+' z '+P.length,'Te słowa w obu językach brzmią prawie tak samo. To kognaty i są ich setki. Zenek zna już kawałek angielskiego, tylko jeszcze o tym nie wie.','W module Języki: kognaty, metoda „na papugę”, fiszki i krzywa zapominania.');return}
-      var po=false;
-      body.innerHTML='<div class="pole"><div class="hud"><span>Słowo '+(i+1)+' z '+P.length+'</span><span id="lt">3</span></div><div class="flesz">'+P[i][0]+'</div><div class="opcje">'+mieszaj(P[i][1]).map(function(o){return '<button>'+o+'</button>'}).join('')+'</div></div>';
-      var s=3; window._iv=setInterval(function(){s--;var l=$('#lt');if(l)l.textContent=Math.max(0,s);if(s<=0){clearInterval(window._iv);if(!po){po=true;$$('.opcje button').forEach(function(x){if(x.textContent===P[i][1][0])x.classList.add('ok')});t(function(){i++;runda()},700)}}},1000);
-      $$('.opcje button').forEach(function(b){b.onclick=function(){if(po)return;po=true;clearInterval(window._iv);var d=b.textContent===P[i][1][0];if(d)ok++;b.classList.add(d?'ok':'zle');$$('.opcje button').forEach(function(x){if(x.textContent===P[i][1][0])x.classList.add('ok')});t(function(){i++;runda()},700)}});
-    }
-    runda();
-  });
-}
+/* ---------- przebieg ---------- */
+const POZ=[Liany,Strus,Labirynt];
+function graj(n){ hp=3; serca(); card.hidden=true; scena=POZ[n](); $('#g-lv').textContent=scena.nazwa; scena.start(); stoi=false; }
+function porazka(txt,znowu){ stoi=true; sterowanie(null); plansza('<h2>'+txt+'</h2><p>Spokojnie, w latach 90. też nikt nie przechodził tego za pierwszym razem.</p>',[{t:'Jeszcze raz',f:znowu}]) }
+const PO=[
+ {h:'Poziom 1 zaliczony', p:'Każda liana miała obrazek i hasło. Tak w kursie zapamiętuje się nowe rzeczy: skojarzenie zamiast wkuwania.', l:'Teraz sprawdzimy, ile zostało w głowie. Przypominanie z pamięci uczy mocniej niż ponowne czytanie, dlatego w kursie po każdej lekcji jest ćwiczenie.', n:'Poziom 2: struś'},
+ {h:'Poziom 2 zaliczony', p:'', l:'Ostatni poziom: te same sześć technik, ale pytania idą od drugiej strony. Odwracanie i mieszanie pytań to kolejny trik dobrej nauki.', n:'Poziom 3: labirynt'}
+];
+function poziomZaliczony(n,pom){ stoi=true; sterowanie(null); card.hidden=true; const d=PO[n];
+  const p=n===1?(pom?'Pomyłek: '+pom+'. Każde pytanie, przy którym się pomyliłeś, wróciło po chwili. To powtórka w odstępach, w kursie robimy ją na krzywej zapominania.':'Bez pomyłek. Struś jest pod wrażeniem.'):d.p;
+  plansza('<h2>'+d.h+'</h2><p>'+p+'</p><p class="lek">'+d.l+'</p>',[{t:d.n,f:()=>graj(n+1)}]) }
+function meta(){ stoi=true; sterowanie(null); card.hidden=true; $('#g-lv').textContent='Meta';
+  plansza('<h2>Meta! Zniżka jest Twoja</h2><p>W kilka minut zapamiętałeś sześć technik z kursu: obrazkiem, przypominaniem i powtórką. Dokładnie tak uczy się w Samodzielnym Uczniu Online.</p><p><b style="color:#fff">Skoro zadziałało na Tobie, zadziała na Twoim dziecku.</b></p><p style="margin:4px 0 0">Twój kod na prezent:</p><div class="kod"><span class="todo">KOD: decyzja Piotra</span></div>',
+   [{t:'Kupuję prezent ze zniżką',f:()=>{location.href=KUP}},{t:'Zagram jeszcze raz',ghost:1,f:()=>graj(0)}]) }
+function otworz(){ gra.hidden=false; document.body.classList.add('graj'); dopasuj(); hp=3; serca(); scena=Liany(); scena.draw(); $('#g-lv').textContent='Wyprawa po zniżkę'; sterowanie(null);
+  plansza('<h2>Wyprawa po zniżkę</h2><p>Pamiętasz, jak w podstawówce dzwoniło się do telewizji, żeby pograć? Dziś wystarczy kciuk.</p><p>Trzy poziomy: liany, struś i labirynt. Po drodze nauczysz się sześciu technik z kursu, w ten sam sposób, w jaki uczy się w kursie. Na mecie czeka zniżka na prezent dla dziecka.</p>',[{t:'Start',f:()=>graj(0)}]);
+  ost=performance.now(); requestAnimationFrame(petla) }
+function zamknij(){ gra.hidden=true; document.body.classList.remove('graj'); stoi=true; scena=null }
+$$('[data-graj]').forEach(b=>b.addEventListener('click',otworz)); $('#g-wyjdz').onclick=zamknij;
+window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa})};
 })();
 </script>
 </body>

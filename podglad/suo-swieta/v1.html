@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SUO pod choinkę · Samodzielny Uczeń Online | Fundacja Pięć Plus</title>
+<meta name="description" content="Prezent dla ucznia od 7 klasy do matury. Sześć kursów o tym, jak się uczyć. Zamiast czytać, możesz zagrać.">
+<meta name="theme-color" content="#1f2336">
+<!-- Landing świąteczny SUO, wersja 1 do akceptu Piotra (29.11.2026). Bekowy, z trybem gry „Zamiast czytać, wolę zagrać”.
+     Znaczniki .todo = fakty do decyzji Piotra (cena świąteczna, sposób wydania vouchera). Bez piksela i Clarity do akceptu. -->
+<style>
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(../suo/assets/fonts/AlegreyaSans-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(../suo/assets/fonts/AlegreyaSans-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(../suo/assets/fonts/AlegreyaSans-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(../suo/assets/fonts/AlegreyaSans-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Merriweather;font-weight:700;font-display:swap;src:url(../suo/assets/fonts/Merriweather-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Merriweather;font-weight:700;font-display:swap;src:url(../suo/assets/fonts/Merriweather-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{
+  --navy:#1f2336;--navy-2:#2a2f47;--gold:#ffc676;--gold-soft:#ffd191;--gold-dark:#8a5a1c;
+  --paper:#fbf8f3;--paper-2:#f3eee5;--line:#e4ddd1;--ink:#1f2336;--dim:#585c70;
+  --m-ko:#073462;--m-mo:#124429;--m-no:#11525a;--m-st:#404759;--m-sc:#451e3e;--m-ja:#34306b;
+  --ok:#2f7a4c;--bad:#a3312a;
+  --serif:Merriweather,Georgia,serif;--sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper-2);color:var(--ink);font:400 18px/28px var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section.alt{background:#fff}
+h1,h2,h3{font-family:var(--serif);margin:0 0 14px;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(30px,7.4vw,42px);line-height:1.18}
+h2{font-size:clamp(24px,5.6vw,30px);line-height:1.3}
+h3{font-size:19px;line-height:27px}
+p{margin:0 0 14px;text-wrap:pretty}
+.todo{display:inline-block;background:#fff3c4;color:#6b4a00;border:1px dashed #c89b2c;border-radius:6px;padding:0 6px;font:700 14px/22px var(--sans)}
+/* przyciski */
+.cta{display:block;width:100%;max-width:380px;min-height:56px;background:var(--gold);color:var(--navy);text-decoration:none;font:700 19px/26px var(--sans);padding:14px 16px;border-radius:12px;text-align:center;border:2px solid var(--gold);cursor:pointer}
+.cta small{display:block;font-weight:400;font-size:15px;line-height:20px;margin-top:2px;color:#4a3a1c}
+.cta.play{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.cta.play small{color:#c9ccda}
+.cta.play.dark{color:var(--navy);border-color:var(--navy)}
+.cta.play.dark small{color:var(--dim)}
+.cta:active{scale:.97}
+.ctas{display:grid;gap:10px;margin:22px 0 0}
+/* góra */
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;height:50px;font-family:var(--serif);font-weight:700;font-size:15px}
+.top b{width:28px;height:28px;border-radius:6px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:13px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:26px 0 34px;border:0}
+.kicker{font-size:16px;line-height:22px;font-weight:700;color:var(--gold);margin:0 0 12px;letter-spacing:.02em}
+.hero .sub{color:#dfe1ea;font-size:20px;line-height:29px}
+.nw{font-family:var(--serif);font-weight:700;font-size:21px;line-height:30px;color:var(--gold);margin:6px 0 0}
+.trust{margin:18px 0 0;font-size:16px;line-height:24px;color:#c9ccda}
+.trust b{color:#fff}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:22px 0 6px}
+.vs .box{background:var(--navy-2);border-radius:12px;padding:14px 10px;text-align:center;font-weight:700;font-size:16px;line-height:21px}
+.vs .box span{display:block;font-family:var(--serif);font-size:22px;line-height:28px;color:#fff}
+.vs .box.suo{background:var(--gold);color:var(--navy)}
+.vs .box.suo span{color:var(--navy)}
+.vs .x{font-family:var(--serif);font-size:20px;color:var(--gold)}
+/* porównanie */
+.cmp{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:16px;line-height:22px}
+.cmp th,.cmp td{padding:11px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;background:var(--navy);color:#fff;font-family:var(--serif);font-size:15px}
+.cmp thead th:last-child{color:var(--gold)}
+.cmp td:first-child{font-weight:700;width:34%}
+.cmp td.w{background:#eef6f0}
+.verdict{font-family:var(--serif);font-weight:700;font-size:20px;line-height:28px;margin:18px 0 0}
+/* opinie */
+.ops{display:grid;gap:12px;margin-top:18px}
+.op{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.op p{margin:0 0 8px;font-size:18px;line-height:27px}
+.op .who{font-size:15px;line-height:20px;color:var(--dim);margin:0}
+.op.fake{background:var(--paper);border-style:dashed}
+.op .tag{display:inline-block;font:700 13px/18px var(--sans);letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.op.fake .tag{background:var(--paper-2);color:var(--dim)}
+.op.real .tag{background:#e4f1e8;color:var(--ok)}
+/* wujek */
+.band{background:var(--navy);color:#fff;border-radius:14px;padding:22px 20px 8px;margin-top:6px}
+.band h3{color:var(--gold)}
+.band p{color:#dfe1ea}
+.ages{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0 16px}
+.ages span{background:var(--gold);color:var(--navy);border-radius:6px;text-align:center;font-weight:700;font-size:15px;padding:8px 0}
+/* vouchery */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
+.v{aspect-ratio:3/2;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:17px;overflow:hidden;position:relative}
+.v b{font-family:var(--serif);font-size:16px;line-height:20px;display:block}
+.v i{font-style:normal;font-size:12px;opacity:.8}
+.v1{background:var(--navy);color:#fff;border:3px double var(--gold)}
+.v1 b{color:var(--gold)}
+.v2{background:#0d3b26;color:#d9f5e3;font-family:ui-monospace,Menlo,monospace}
+.v2 b{font-family:ui-monospace,Menlo,monospace;color:#8df0b2}
+.v3{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.v3 b{padding-right:22px}.v3::after{content:"";position:absolute;right:-22px;top:-22px;width:44px;height:44px;background:var(--gold);transform:rotate(45deg)}
+.v4{background:var(--m-sc);color:#fff}
+.v4 b{color:var(--gold)}
+.vnote{font-size:15px;line-height:22px;color:var(--dim)}
+/* moduły */
+.mods{display:grid;gap:8px;margin:18px 0}
+details.m{border-radius:12px;color:#fff;overflow:hidden}
+details.m summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr 22px;gap:12px;align-items:center;padding:10px 14px;min-height:60px}
+details.m summary::-webkit-details-marker{display:none}
+details.m summary img{width:48px;height:48px;border-radius:50%;background:var(--paper);padding:6px}
+details.m summary b{font-family:var(--serif);font-size:17px;line-height:23px;display:block}
+details.m summary span{font-size:15px;line-height:20px;color:rgba(255,255,255,.85)}
+details.m summary::after{content:"+";font-size:26px;color:var(--gold)}
+details.m[open] summary::after{content:"−"}
+details.m .mb{padding:0 16px 14px 74px;font-size:16px;line-height:24px;color:rgba(255,255,255,.92)}
+details.m .mb button{all:unset;cursor:pointer;color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:6px;display:inline-block;padding:4px 0}
+@media(max-width:420px){details.m .mb{padding-left:16px}}
+.k-ko{background:var(--m-ko)}.k-mo{background:var(--m-mo)}.k-no{background:var(--m-no)}.k-st{background:var(--m-st)}.k-sc{background:var(--m-sc)}.k-ja{background:var(--m-ja)}
+.facts{margin:6px 0 0;padding-left:20px;font-size:17px;line-height:26px}
+.facts li{margin-bottom:4px}
+/* cena */
+.offer{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:0 8px 24px rgba(31,35,54,.07)}
+.price{font-family:var(--serif);font-size:34px;line-height:40px;font-weight:700;margin:4px 0 6px}
+.guar{border-left:3px solid var(--gold-dark);padding-left:14px;margin:18px 0 0}
+details.q{border-top:1px solid var(--line);padding:4px 0}
+details.q summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;font-size:18px}
+details.q p{font-size:17px;line-height:26px}
+.closing{background:var(--navy);color:#fff;border:0;text-align:left}
+.closing p{color:#dfe1ea}
+footer{background:var(--navy);color:#9a9eb3;font-size:14px;padding:18px 0 calc(18px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
+
+/* ===== GRA ===== */
+#gra{position:fixed;inset:0;z-index:50;background:#16192a;color:#fff;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#gra[hidden]{display:none!important}
+body.graj{overflow:hidden}
+.g-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;flex:none}
+.g-top button{all:unset;cursor:pointer;font:700 15px/20px var(--sans);color:#c9ccda;padding:10px 4px}
+.stamps{display:flex;gap:5px}
+.stamps i{width:20px;height:20px;border-radius:50%;border:2px solid #4a4f6a;display:block}
+.stamps i.on{background:var(--gold);border-color:var(--gold)}
+.g-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+.g-title{font-family:var(--serif);font-size:22px;line-height:29px;margin:6px 0 4px}
+.g-txt{font-size:17px;line-height:25px;color:#dfe1ea;margin:0 0 12px}
+.g-btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;background:var(--gold);color:var(--navy);font:700 18px/24px var(--sans);padding:14px;border-radius:12px;margin-top:10px;min-height:52px}
+.g-btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #4a4f6a}
+.g-btn:active{scale:.97}
+/* mapa */
+.mapa{position:relative;flex:1;min-height:420px;margin:4px 0 0}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;transform:translate(-50%,-50%);all:unset;cursor:pointer}
+.stn{position:absolute;transform:translate(-50%,-50%);width:76px;text-align:center;cursor:pointer;background:none;border:0;color:#fff;font:700 13px/16px var(--sans);padding:0}
+.stn .dot{position:relative;width:58px;height:58px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.stn .dot img{width:38px;height:38px}
+.stn.done .dot{border-color:var(--gold)}
+.stn.done .dot::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gold);top:-4px;right:-6px;box-shadow:0 0 0 2px #16192a}
+#zenek{position:absolute;width:34px;height:44px;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2}
+.dymek{position:relative;margin-top:8px;flex:none;background:#fff;color:var(--navy);border-radius:12px;padding:10px 14px;font-size:16px;line-height:22px;z-index:3}
+.dymek b{font-family:var(--serif)}
+/* plansze mini-gier */
+.pole{flex:1;display:flex;flex-direction:column;min-height:0}
+.hud{display:flex;justify-content:space-between;font:700 16px/22px var(--sans);color:var(--gold);margin-bottom:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.grid3 button{all:unset;cursor:pointer;aspect-ratio:1;background:#fff;color:var(--navy);border-radius:12px;display:grid;place-items:center;font:700 32px var(--serif)}
+.grid3 button.ok{background:#2f7a4c;color:#fff}
+.notif{position:absolute;left:4%;right:4%;background:#fff;color:#111;border-radius:14px;padding:10px 12px;font-size:15px;line-height:20px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:4;cursor:pointer;animation:wjazd .25s ease-out}
+.notif b{display:block;font-size:13px;color:#666}
+@keyframes wjazd{from{transform:translateY(-12px);opacity:0}}
+.karty{display:grid;gap:8px}
+.karta{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;color:var(--navy);border-radius:10px;padding:10px 12px;font-size:16px;line-height:21px;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}
+.karta.sel{box-shadow:0 0 0 3px var(--gold)}
+.karta em{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}
+.kosze{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kosz{all:unset;box-sizing:border-box;cursor:pointer;border:2px dashed #6b7090;border-radius:12px;padding:8px 6px;min-height:76px;text-align:center;font:700 15px/19px var(--sans);color:#dfe1ea}
+.kosz small{display:block;font-weight:400;font-size:13px;color:var(--gold)}
+.kosz.blad{border-color:var(--bad);background:rgba(163,49,42,.25)}
+.mm{position:relative;height:300px;margin:6px 0}
+.mm .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:var(--navy);border-radius:999px;padding:10px 16px;font:700 20px var(--serif)}
+.mm .gal{all:unset;box-sizing:border-box;position:absolute;transform:translate(-50%,-50%);width:44%;cursor:pointer;background:var(--m-no);border:2px solid #7fc3cb;border-radius:12px;padding:6px 8px;text-align:center;font:700 14px/18px var(--sans);min-height:56px}
+.mm .gal span{display:block;font-weight:400;color:#fff;font-size:14px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font:700 15px var(--sans)}
+.chip.sel{box-shadow:0 0 0 3px var(--gold)}
+.oddech{flex:1;display:grid;place-items:center;min-height:300px;user-select:none;-webkit-user-select:none}
+.kolo{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8aa0d6,#404759);display:grid;place-items:center;font:700 17px var(--sans);transition:width linear,height linear;box-shadow:0 0 0 8px rgba(255,255,255,.06)}
+.trzymaj{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;background:#2a2f47;border-radius:14px;padding:18px;font:700 18px var(--sans);user-select:none;-webkit-user-select:none;touch-action:none}
+.trzymaj.on{background:var(--gold);color:var(--navy)}
+.flesz{height:120px;display:grid;place-items:center;background:#fff;color:var(--navy);border-radius:12px;font:700 26px var(--serif);margin-bottom:12px;text-align:center;padding:0 10px}
+.opcje{display:grid;gap:8px}
+.opcje button{all:unset;box-sizing:border-box;cursor:pointer;background:#2a2f47;border-radius:12px;padding:13px 14px;font:700 17px var(--sans);min-height:50px}
+.opcje button.ok{background:#2f7a4c}.opcje button.zle{background:var(--bad)}
+.wynik{background:#fff;color:var(--navy);border-radius:14px;padding:18px;margin-top:6px}
+.wynik h3{margin-bottom:8px}
+.wynik p{font-size:17px;line-height:25px;margin-bottom:10px}
+.wynik .lek{border-left:3px solid var(--gold-dark);padding-left:12px;color:var(--dim);font-size:16px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><b>5+</b> Fundacja Pięć Plus</div></header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">PREZENT POD CHOINKĘ · UCZEŃ OD 7 KLASY DO MATURY</p>
+    <h1>PS5 czy kurs o tym, jak się uczyć?</h1>
+    <p class="sub">Wiemy, co wybierze dziecko. Dlatego ta strona jest dla dorosłych, którzy płacą.</p>
+    <div class="vs" aria-hidden="true">
+      <div class="box">PS5<span>radość do sylwestra</span></div>
+      <div class="x">vs</div>
+      <div class="box suo">SUO<span>spokój do matury</span></div>
+    </div>
+    <p class="nw">Zostań wujkiem, o którym mówi się przy Wigilii. Dobrze.</p>
+    <div class="ctas">
+      <a class="cta" data-cta="hero" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent<small>voucher do wydruku od ręki · 30 dni na zwrot</small></a>
+      <button class="cta play" type="button" data-graj>Zamiast czytać, wolę zagrać<small>6 mini-gier, razem ok. 4 minuty</small></button>
+    </div>
+    <p class="trust"><b>13 lat doświadczenia Fundacji Pięć Plus.</b> Nauczyliśmy metod efektywnej nauki 100 000 osób.</p>
+  </div>
+</section>
+
+<section class="alt" id="porownanie">
+  <div class="wrap">
+    <h2>Uczciwe porównanie. Liczyliśmy sami</h2>
+    <div style="overflow-x:auto">
+    <table class="cmp">
+      <thead><tr><th></th><th>PS5</th><th>SUO</th></tr></thead>
+      <tbody>
+        <tr><td>Radość dziecka 24 grudnia</td><td class="w">10/10</td><td>3/10, bądźmy szczerzy</td></tr>
+        <tr><td>Radość rodzica w czerwcu, przy świadectwie</td><td>bez zmian</td><td class="w">tu zaczynamy wygrywać</td></tr>
+        <tr><td>Ile czasu dziennie</td><td>„jeszcze jedna runda”</td><td class="w">ok. 10 minut</td></tr>
+        <tr><td>Przyda się na maturze</td><td>tylko jeśli będzie pytanie o FIFĘ</td><td class="w">o to chodzi</td></tr>
+        <tr><td>Kable</td><td>tak</td><td class="w">kartka i długopis, skrypt do druku</td></tr>
+        <tr><td>Da się zawinąć w papier</td><td class="w">tak</td><td>voucher, więc też tak</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="verdict">Wynik 4:2 dla nas. Sędzią byliśmy my, ale uczciwie oddaliśmy PS5 dwa punkty.</p>
+  </div>
+</section>
+
+<section id="opinie">
+  <div class="wrap">
+    <h2>Co mówią ludzie. I co mogliby powiedzieć</h2>
+    <p>Prawdziwe opinie mają zieloną plakietkę. Resztę wymyśliliśmy, bo nikt jeszcze nie odważył się tego napisać.</p>
+    <div class="ops">
+      <div class="op fake"><span class="tag">wymyślona</span><p>„Najgorszy prezent, jaki dostałem. Uczę się teraz pół godziny i nie mam już wymówki, żeby nie wyjść z psem.”</p><p class="who">Zenek, 15 lat, postać fikcyjna</p></div>
+      <div class="op real"><span class="tag">prawdziwa</span><p>„Przy okazji chciałabym pochwalić sposób przekazywania wiedzy - spokojnie i czytelnie, w odpowiednich nie za dużych dawkach.”</p><p class="who">mama 16-latki, mail do Fundacji, wrzesień 2026</p></div>
+      <div class="op fake"><span class="tag">wymyślona</span><p>„Świetne dla dziecka, które się nie uczy. Dalej się nie uczy, ale teraz wie jak, i to go strasznie denerwuje.”</p><p class="who">ciocia, która chce pozostać anonimowa</p></div>
+      <div class="op real"><span class="tag">prawdziwa</span><p>„(…) wrócił właśnie z kursu i od razu usiadł do nauki. Rysuje sobie coś kolorami i czyta z patyczkiem. Pierwszy raz go widzę w sobotę nad książką.”</p><p class="who">mama ucznia, SMS po naszym kursie stacjonarnym, z którego powstał SUO</p></div>
+      <div class="op fake"><span class="tag">wymyślona</span><p>„Wujek dał mi kurs, babcia skarpetki. Skarpetek używam częściej. Na razie.”</p><p class="who">siostrzenica, 7 klasa</p></div>
+      <div class="op real"><span class="tag">prawdziwa</span><p>„Nie trzeba było nigdzie go wozić, tylko sobie to w domu zrobił.”</p><p class="who">mama ucznia po 8 klasie, który dostał SUO w prezencie, rozmowa z Piotrem, maj 2025</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="wujek">
+  <div class="wrap">
+    <h2>Nie wiesz, w której klasie jest dziecko znajomych?</h2>
+    <p>My też nie. Dlatego kurs pasuje od 7 klasy do matury. Masz sześć lat marginesu błędu.</p>
+    <div class="ages" aria-label="Pasuje do klas"><span>7</span><span>8</span><span>I</span><span>II</span><span>III</span><span>IV</span></div>
+    <div class="band">
+      <h3>Zamiast książki, z której wyrósł dwa lata temu</h3>
+      <p>Daj coś, co rozwiązuje problem ze szkołą. Sześć kursów o tym, jak się uczyć: koncentracja, motywacja, notatki, stres, szybkie czytanie i języki.</p>
+      <p>Wydrukujesz od ręki. Zdążysz nawet w Wigilię o 15:00, a my nikomu nie powiemy.</p>
+    </div>
+    <h3 style="margin-top:26px">Cztery vouchery do wyboru</h3>
+    <div class="vgrid">
+      <div class="v v1"><b>Samodzielny Uczeń Online</b><span>Roczny dostęp do sześciu kursów</span><i>Wesołych Świąt · Fundacja Pięć Plus</i></div>
+      <div class="v v2"><b>LEVEL UP: NAUKA</b><span>Odblokowano 6 umiejętności</span><i>&gt; wciśnij START</i></div>
+      <div class="v v3"><b>Od wujka, który wie lepiej</b><span>Ale tym razem naprawdę</span><i>Samodzielny Uczeń Online</i></div>
+      <div class="v v4"><b>Kupione w ostatniej chwili</b><span>Za to z sercem i z gwarancją</span><i>Samodzielny Uczeń Online</i></div>
+    </div>
+    <p class="vnote">Voucher drukujesz na zwykłej kartce A4 albo wysyłasz jako PDF. <span class="todo">do potwierdzenia: jak voucher trafia do kupującego</span></p>
+  </div>
+</section>
+
+<section id="co">
+  <div class="wrap">
+    <h2>Co jest w środku</h2>
+    <p>Sześć kursów wideo. Lekcje po 5–15 minut, w stylu filmików na YouTubie, do tego skrypt z ćwiczeniami do druku.</p>
+    <div class="mods">
+      <details class="m k-ko"><summary><img src="../suo/assets/modul-1-koncentracja.webp" alt=""><div><b>Koncentracja</b><span>uczenie się bez rozpraszaczy</span></div></summary><div class="mb">Budka telefoniczna, smartfon czarno-biały, Pomodoro i muzyka do nauki.<br><button type="button" data-graj="ko">Zagraj zamiast czytać</button></div></details>
+      <details class="m k-mo"><summary><img src="../suo/assets/modul-2-motywacja.webp" alt=""><div><b>Motywacja</b><span>jak zacząć, kiedy się nie chce</span></div></summary><div class="mb">Metoda 1-3-5, Starter, 90 sekund i Dziennik sukcesów.<br><button type="button" data-graj="mo">Zagraj zamiast czytać</button></div></details>
+      <details class="m k-no"><summary><img src="../suo/assets/modul-3-notatki.webp" alt=""><div><b>Notatki</b><span>koniec przepisywania z tablicy</span></div></summary><div class="mb">Mapy myśli, skojarzenia, notatki Cornella i Feynmana.<br><button type="button" data-graj="no">Zagraj zamiast czytać</button></div></details>
+      <details class="m k-st"><summary><img src="../suo/assets/modul-4-stres.webp" alt=""><div><b>Stres</b><span>spokój przed sprawdzianem</span></div></summary><div class="mb">Ćwiczenia oddechowe, Wyrzutnia, planowanie i trening Jacobsona.<br><button type="button" data-graj="st">Zagraj zamiast czytać</button></div></details>
+      <details class="m k-sc"><summary><img src="../suo/assets/modul-5-czytanie.webp" alt=""><div><b>Szybkie czytanie</b><span>lektura w jeden wieczór</span></div></summary><div class="mb">Wskaźnik, pole widzenia, tablice Schulza i Klik.<br><button type="button" data-graj="sc">Zagraj zamiast czytać</button></div></details>
+      <details class="m k-ja"><summary><img src="../suo/assets/modul-6-jezyki.webp" alt=""><div><b>Języki</b><span>ucz się jak filolog</span></div></summary><div class="mb">Kognaty, metoda „na papugę”, fiszki i krzywa zapominania.<br><button type="button" data-graj="ja">Zagraj zamiast czytać</button></div></details>
+    </div>
+    <ul class="facts">
+      <li>Zielone lekcje to 88 lifehacków na start. Słabszy uczeń może przejść tylko je.</li>
+      <li>Skrypt ma 177 stron i ćwiczenie do każdej lekcji.</li>
+      <li>Roczny dostęp, potem przedłużenie za 50 zł na rok, bez automatycznej subskrypcji.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="cena">
+  <div class="wrap">
+    <h2>Ile to kosztuje</h2>
+    <div class="offer">
+      <p style="margin:0;font-weight:700">Samodzielny Uczeń Online · sześć kursów · roczny dostęp</p>
+      <p class="price"><span class="todo">cena świąteczna: decyzja Piotra</span></p>
+      <p>Blik, przelew, karta. Wystawiamy faktury.</p>
+      <a class="cta" data-cta="cena" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent<small>voucher do wydruku od ręki</small></a>
+      <p class="guar">Żelazna gwarancja 30 dni na zwrot. Wystarczy wysłać do nas maila, informację o rezygnacji, a oddamy całą kwotę.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pytania">
+  <div class="wrap">
+    <h2>Pytania</h2>
+    <details class="q"><summary>Dziecko i tak wybierze PS5.</summary><p>Wiemy. Kurs zajmuje mniej więcej 10 minut dziennie, PS5 resztę dnia. Zmieszczą się obok siebie.</p></details>
+    <details class="q"><summary>Kiedy dostanę voucher?</summary><p><span class="todo">do potwierdzenia: sposób i czas wydania vouchera</span></p></details>
+    <details class="q"><summary>A jak kurs nie przypadnie mu do gustu?</summary><p>Masz 30 dni. Piszesz maila, oddajemy całą kwotę, bez zbędnych pytań.</p></details>
+    <details class="q"><summary>Do kiedy zdążę przed świętami?</summary><p>Voucher drukujesz sam, więc do samej Wigilii.</p></details>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2 style="color:#fff">Jeszcze to czytasz?</h2>
+    <p>Mogłeś już zagrać. Albo kupić i mieć prezent z głowy.</p>
+    <div class="ctas">
+      <a class="cta" data-cta="koniec" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent<small>voucher do wydruku od ręki · 30 dni na zwrot</small></a>
+      <button class="cta play" type="button" data-graj>Dobra, gram<small>6 mini-gier, razem ok. 4 minuty</small></button>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Fundacja Pięć Plus · Samodzielny Uczeń Online</div></footer>
+
+<!-- ===== tryb gry ===== -->
+<div id="gra" hidden role="dialog" aria-label="Gra: Wyspa Samodzielnego Ucznia">
+  <div class="g-top"><button type="button" id="g-mapa">Mapa</button><div class="stamps" id="stamps"></div><button type="button" id="g-wyjdz">Wolę jednak czytać ×</button></div>
+  <div class="g-body" id="g-body"></div>
+</div>
+
+<script>
+(function(){
+var $=function(s,el){return (el||document).querySelector(s)}, $$=function(s,el){return [].slice.call((el||document).querySelectorAll(s))};
+var gra=$('#gra'), body=$('#g-body');
+var IKONY={ko:'modul-1-koncentracja',mo:'modul-2-motywacja',no:'modul-3-notatki',st:'modul-4-stres',sc:'modul-5-czytanie',ja:'modul-6-jezyki'};
+var STACJE=[
+ {id:'ko',n:'Koncentracja',kol:'#073462',x:22,y:80},
+ {id:'mo',n:'Motywacja',kol:'#124429',x:72,y:68},
+ {id:'no',n:'Notatki',kol:'#11525a',x:28,y:54},
+ {id:'st',n:'Stres',kol:'#404759',x:74,y:40},
+ {id:'sc',n:'Szybkie czytanie',kol:'#451e3e',x:26,y:26},
+ {id:'ja',n:'Języki',kol:'#34306b',x:70,y:12}
+];
+var zrobione={}; try{zrobione=JSON.parse(localStorage.getItem('suo-gra')||'{}')}catch(e){}
+function zapisz(){try{localStorage.setItem('suo-gra',JSON.stringify(zrobione))}catch(e){}}
+var timery=[]; function t(f,ms){var id=setTimeout(f,ms);timery.push(id);return id} function stopT(){timery.forEach(clearTimeout);timery=[];if(window._iv){clearInterval(window._iv);window._iv=null}}
+function stempel(){$('#stamps').innerHTML=STACJE.map(function(s){return '<i class="'+(zrobione[s.id]?'on':'')+'" title="'+s.n+'"></i>'}).join('')}
+var gdzie={x:50,y:97};
+function otworz(id){gra.hidden=false;document.body.classList.add('graj');stempel();if(id)start(id);else mapa()}
+function zamknij(){stopT();gra.hidden=true;document.body.classList.remove('graj')}
+$$('[data-graj]').forEach(function(b){b.addEventListener('click',function(){otworz(b.getAttribute('data-graj'))})});
+$('#g-wyjdz').onclick=zamknij; $('#g-mapa').onclick=function(){stopT();mapa()};
+
+var ZENEK='<svg id="zenek" viewBox="0 0 34 44"><ellipse cx="17" cy="42" rx="11" ry="2.5" fill="rgba(0,0,0,.35)"/><rect x="5" y="17" width="9" height="15" rx="3" fill="#8a5a1c"/><rect x="9" y="16" width="16" height="20" rx="6" fill="#ffc676"/><circle cx="17" cy="10" r="8" fill="#f2d0b0"/><path d="M9 9c1-7 15-7 16 0-4-2-12-2-16 0z" fill="#3b2a1a"/><circle cx="14" cy="11" r="1.2" fill="#1f2336"/><circle cx="20" cy="11" r="1.2" fill="#1f2336"/><rect x="11" y="35" width="4" height="7" rx="2" fill="#1f2336"/><rect x="19" y="35" width="4" height="7" rx="2" fill="#1f2336"/></svg>';
+function mapa(msg){
+  stopT(); stempel();
+  var ile=STACJE.filter(function(s){return zrobione[s.id]}).length;
+  var pts=STACJE.map(function(s){return s.x+','+s.y}).join(' ');
+  body.innerHTML='<p class="g-title">Wyspa Samodzielnego Ucznia</p><p class="g-txt">To jest Zenek. Zenek nie umie się uczyć i to nie jest jego wina. Kliknij przystanek, Zenek tam pobiegnie.</p>'+
+   '<div class="mapa" id="mapa"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 96 C 2 60, 10 20, 40 4 C 70 -4, 98 20, 96 60 C 95 85, 70 99, 40 99 Z" fill="#1f3a2c"/><path d="M12 92 C 8 60, 16 26, 42 10 C 68 2, 92 24, 90 58 C 89 80, 68 93, 42 94 Z" fill="#24452f"/><polyline points="50,96 '+pts+'" fill="none" stroke="#ffc676" stroke-width=".8" stroke-dasharray="2 2" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>'+
+   STACJE.map(function(s){return '<button class="stn'+(zrobione[s.id]?' done':'')+'" style="left:'+s.x+'%;top:'+s.y+'%" data-st="'+s.id+'"><div class="dot" style="background:'+s.kol+'"><img src="../suo/assets/'+IKONY[s.id]+'.webp" alt=""></div>'+s.n+'</button>'}).join('')+
+   ZENEK+'</div><div class="dymek">'+(msg||(ile===6?'<b>Komplet. 6 z 6.</b> Zenek jest gotowy. A Ty? <button class="g-btn" id="g-kup">Kupuję prezent</button>':'<b>'+ile+' z 6</b> przystanków. '+(ile?'Dobrze Ci idzie.':'Zacznij od dowolnego.')))+'</div>';
+  var z=$('#zenek'); z.style.left=gdzie.x+'%'; z.style.top=gdzie.y+'%';
+  $$('.stn',body).forEach(function(b){b.onclick=function(){var s=STACJE.filter(function(x){return x.id===b.dataset.st})[0];z.style.top=(s.y-4)+'%';z.style.left=s.x+'%';gdzie={x:s.x,y:s.y-4};t(function(){start(s.id)},950)}});
+  var k=$('#g-kup'); if(k) k.onclick=function(){location.href='https://kursy.piecplus.pl/s/samodzielnyuczen.html'};
+}
+function intro(id,tytul,opis,dalej){
+  body.innerHTML='<p class="g-title">'+tytul+'</p><p class="g-txt">'+opis+'</p><button class="g-btn" id="g-start">Start</button>';
+  $('#g-start').onclick=dalej;
+}
+function koniec(id,tytul,tekst,lekcja){
+  zrobione[id]=1; zapisz(); stempel();
+  var ile=STACJE.filter(function(s){return zrobione[s.id]}).length;
+  body.innerHTML='<div class="wynik"><h3>'+tytul+'</h3><p>'+tekst+'</p><p class="lek">'+lekcja+'</p></div>'+
+   '<button class="g-btn" id="g-dalej">'+(ile===6?'Zobacz mapę: komplet':'Wracam na mapę ('+ile+' z 6)')+'</button><a class="g-btn ghost" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html" style="text-decoration:none">Dość, kupuję prezent</a>';
+  $('#g-dalej').onclick=function(){mapa()};
+}
+function start(id){stopT();({ko:gKo,mo:gMo,no:gNo,st:gSt,sc:gSc,ja:gJa})[id]()}
+function mieszaj(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+
+/* 1. KONCENTRACJA: klikaj 1–9, telefon przeszkadza; potem budka telefoniczna */
+function gKo(){
+  intro('ko','Koncentracja: budka telefoniczna','Klikaj liczby od 1 do 9 po kolei. Telefon Zenka leży obok i będzie się odzywał. Nie daj się złapać.',function(){runda(1)});
+  var czasy=[];
+  var POW=['Kasia: widziałeś to??','Grupa 7b: 48 nowych wiadomości','TikTok: ktoś polubił Twój film','Mama: kup chleb','Gra: odbierz darmową skrzynkę!','Bartek: wbijasz na mecz?'];
+  function runda(nr){
+    var nast=1, t0=Date.now(), kary=0;
+    body.innerHTML='<div class="pole"><div class="hud"><span>Runda '+nr+' z 2'+(nr===2?': telefon w drugim pokoju':'')+'</span><span id="cz">0,0 s</span></div><div class="grid3" id="g3">'+mieszaj([1,2,3,4,5,6,7,8,9]).map(function(n){return '<button data-n="'+n+'">'+n+'</button>'}).join('')+'</div><p class="g-txt" id="info" style="margin-top:12px">Szukaj 1.</p></div>';
+    window._iv=setInterval(function(){var c=$('#cz');if(c)c.textContent=((Date.now()-t0)/1000+kary).toFixed(1).replace('.',',')+' s'},100);
+    if(nr===1){(function pow(i){t(function(){var g=$('#g3');if(!g)return;var n=document.createElement('div');n.className='notif';n.style.top=(10+Math.random()*60)+'%';n.innerHTML='<b>teraz</b>'+POW[i%POW.length];n.onclick=function(){kary+=2;n.remove();$('#info').textContent='Złapał Cię. +2 sekundy.'};g.appendChild(n);t(function(){n.remove()},1600);pow(i+1)},900+Math.random()*700)})(0)}
+    $$('#g3 button').forEach(function(b){b.onclick=function(){if(+b.dataset.n!==nast){$('#info').textContent='To nie '+nast+'. Szukaj dalej.';return}b.classList.add('ok');nast++;$('#info').textContent=nast<=9?'Szukaj '+nast+'.':'';
+      if(nast>9){clearInterval(window._iv);var wyn=(Date.now()-t0)/1000+kary;czasy.push(wyn);stopT();
+        if(nr===1){body.innerHTML='<div class="wynik"><h3>'+wyn.toFixed(1).replace('.',',')+' s</h3><p>A teraz Zenek robi to, czego uczymy w module: telefon wynosi do drugiego pokoju. Ta sama plansza, bez powiadomień.</p></div><button class="g-btn" id="r2">Runda 2</button>';$('#r2').onclick=function(){runda(2)}}
+        else{var r=czasy[0]-czasy[1];koniec('ko','Bez telefonu: '+czasy[1].toFixed(1).replace('.',',')+' s',(r>0?'Szybciej o '+r.toFixed(1).replace('.',',')+' s. Na planszy z dziewięcioma liczbami.':'Tym razem bez różnicy. Pomyśl o godzinie nad matmą, nie o 10 sekundach.')+' Teraz pomnóż to przez godzinę nauki.','W module Koncentracja: Budka telefoniczna, smartfon czarno-biały, Pomodoro i muzyka do nauki.')}}
+    }});
+  }
+}
+
+/* 2. MOTYWACJA: metoda 1-3-5 */
+function gMo(){
+  var Z=[['Projekt z historii','1'],['Zadanie z matmy','3'],['Słówka na kartkówkę','3'],['Rozdział z biologii','3'],['Spakować plecak','5'],['Odpisać na maila','5'],['Podpisać zgodę','5'],['Naładować kalkulator','5'],['Wydrukować skrypt','5']];
+  intro('mo','Motywacja: metoda 1-3-5','Zenek ma dziewięć rzeczy do zrobienia i ochotę na zero. Ułóż mu dzień: jedna duża sprawa, trzy średnie, pięć drobnych. Kliknij kartkę, potem pudełko.',function(){
+    var sel=null, licz={1:0,3:0,5:0}, bledy=0, ile=0;
+    body.innerHTML='<div class="pole"><div class="kosze"><button class="kosz" data-k="1">1 duża<small id="k1">0 z 1</small></button><button class="kosz" data-k="3">3 średnie<small id="k3">0 z 3</small></button><button class="kosz" data-k="5">5 drobnych<small id="k5">0 z 5</small></button></div><div class="karty" id="kar">'+mieszaj(Z).map(function(z){return '<button class="karta" data-w="'+z[1]+'">'+z[0]+'<em>dotknij</em></button>'}).join('')+'</div></div>';
+    $$('.karta',body).forEach(function(k){k.onclick=function(){$$('.karta',body).forEach(function(x){x.classList.remove('sel')});k.classList.add('sel');sel=k}});
+    $$('.kosz',body).forEach(function(b){b.onclick=function(){if(!sel)return;if(sel.dataset.w!==b.dataset.k){bledy++;b.classList.add('blad');t(function(){b.classList.remove('blad')},500);return}
+      licz[b.dataset.k]++;$('#k'+b.dataset.k).textContent=licz[b.dataset.k]+' z '+b.dataset.k;sel.remove();sel=null;ile++;
+      if(ile===9)t(function(){koniec('mo','Plan na dzień gotowy',(bledy?'Pomyłek: '+bledy+'. ':'Bez pomyłek. ')+'A teraz najważniejsze: zacznij od najmniejszej rzeczy. Spakowany plecak rozpędza lepiej niż kawa.','W module Motywacja: metoda 1-3-5, Starter, 90 sekund i Dziennik sukcesów.')},300)}});
+  });
+}
+
+/* 3. NOTATKI: mapa myśli */
+function gNo(){
+  var G=[['Kto?','Cezar'],['Gdzie?','Italia'],['Co zbudowali?','akwedukty'],['Czym walczyli?','legiony']];
+  var POZ=[[25,16],[75,16],[25,84],[75,84]];
+  intro('no','Notatki: mapa myśli','Pani od historii dyktuje stronę o starożytnym Rzymie. Zenek zamiast przepisywać robi mapę myśli. Kliknij słowo, potem gałąź, do której pasuje.',function(){
+    var sel=null, ile=0, bledy=0;
+    body.innerHTML='<div class="pole"><div class="mm"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'+POZ.map(function(p){return '<line x1="50" y1="50" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#7fc3cb" stroke-width="3" vector-effect="non-scaling-stroke"/>'}).join('')+'</svg><div class="c">Rzym</div>'+G.map(function(g,i){return '<button class="gal" data-g="'+g[1]+'" style="left:'+POZ[i][0]+'%;top:'+POZ[i][1]+'%">'+g[0]+'<span></span></button>'}).join('')+'</div><div class="chips">'+mieszaj(G.map(function(g){return g[1]})).map(function(s){return '<button class="chip">'+s+'</button>'}).join('')+'</div><p class="g-txt" id="info" style="margin-top:10px"></p></div>';
+    $$('.chip',body).forEach(function(c){c.onclick=function(){$$('.chip',body).forEach(function(x){x.classList.remove('sel')});c.classList.add('sel');sel=c}});
+    $$('.gal',body).forEach(function(g){g.onclick=function(){if(!sel||$('span',g).textContent)return;if(sel.textContent!==g.dataset.g){bledy++;$('#info').textContent='Nie ta gałąź. Spróbuj inną.';return}$('span',g).textContent=sel.textContent;sel.remove();sel=null;ile++;$('#info').textContent='';
+      if(ile===4)t(function(){koniec('no','Mapa gotowa','Cztery słowa zamiast strony przepisywania z tablicy. Przed kartkówką Zenek powtarza ją w dwie minuty, a reszta klasy wtedy dopiero szuka zeszytu.','W module Notatki: mapy myśli, skojarzenia, notatki Cornella i Feynmana.')},400)}});
+  });
+}
+
+/* 4. STRES: oddech */
+function gSt(){
+  intro('st','Stres: oddech przed sprawdzianem','Za 5 minut sprawdzian. Zenkowi trzęsą się ręce. Trzymaj palec na przycisku, kiedy koło rośnie (wdech), i puść, kiedy maleje (wydech). Trzy oddechy.',function(){
+    var cykl=0, faza='wdech', trzyma=false, dobre=0, proby=0;
+    body.innerHTML='<div class="pole"><div class="hud"><span id="ile">Oddech 1 z 3</span><span id="syn"></span></div><div class="oddech"><div class="kolo" id="kolo">gotowy</div></div><button class="trzymaj" id="trz">Trzymaj tutaj</button></div>';
+    var kolo=$('#kolo'), trz=$('#trz');
+    function on(e){e.preventDefault();trzyma=true;trz.classList.add('on')} function off(){trzyma=false;trz.classList.remove('on')}
+    trz.addEventListener('pointerdown',on);trz.addEventListener('pointerup',off);trz.addEventListener('pointerleave',off);trz.addEventListener('pointercancel',off);
+    window._iv=setInterval(function(){proby++;if((faza==='wdech')===trzyma)dobre++;var s=Math.round(dobre/proby*100);$('#syn').textContent='w rytmie: '+s+'%'},200);
+    function krok(){
+      if(cykl===3){clearInterval(window._iv);var s=Math.round(dobre/Math.max(1,proby)*100);koniec('st','W rytmie: '+s+'%','Dłuższy wydech niż wdech. Tyle wystarczy, żeby przed sprawdzianem wrócić do siebie. W kursie jest tego więcej, a ćwiczenie zajmuje minutę.','W module Stres: ćwiczenia oddechowe, Wyrzutnia, planowanie i trening Jacobsona.');return}
+      $('#ile').textContent='Oddech '+(cykl+1)+' z 3';
+      faza='wdech';kolo.textContent='wdech';kolo.style.transition='width 4s linear,height 4s linear';kolo.style.width=kolo.style.height='240px';
+      t(function(){faza='wydech';kolo.textContent='wydech';kolo.style.transition='width 6s linear,height 6s linear';kolo.style.width=kolo.style.height='120px';t(function(){cykl++;krok()},6000)},4000);
+    }
+    t(krok,800);
+  });
+}
+
+/* 5. SZYBKIE CZYTANIE: pole widzenia */
+function gSc(){
+  var R=[['las',['las','lis','los']],['ciepła zupa',['ciepła zupa','cicha zupa','ciepła szuba']],['kot śpi na kanapie',['kot śpi na kanapie','kot siedzi na kanapie','koc śpi na kanapie']],['mama piecze duże ciasto',['mama piecze duże ciasto','mama kupuje duże ciasto','mama piecze małe ciasto']]];
+  intro('sc','Szybkie czytanie: pole widzenia','Słowa migną na ułamek sekundy. Za każdym razem jest ich więcej. Wybierz, co widzisz. Uwaga, patrz na środek.',function(){
+    var i=0, ok=0;
+    function runda(){
+      if(i===R.length){koniec('sc','Trafione: '+ok+' z '+R.length,'Ostatnie zdanie miało cztery słowa, a widziałeś je przez pół sekundy. Oko łapie kilka słów naraz. W kursie uczymy krok po kroku, jak to wykorzystać przy lekturach.','W module Szybkie czytanie: wskaźnik, pole widzenia, tablice Schulza i Klik.');return}
+      body.innerHTML='<div class="pole"><div class="hud"><span>Plansza '+(i+1)+' z '+R.length+'</span><span>'+(R[i][0].split(' ').length)+' słowa</span></div><div class="flesz" id="fl">+</div><div class="opcje" id="op"></div></div>';
+      t(function(){$('#fl').textContent=R[i][0];t(function(){$('#fl').textContent='?';$('#op').innerHTML=mieszaj(R[i][1]).map(function(o){return '<button>'+o+'</button>'}).join('');
+        $$('#op button').forEach(function(b){b.onclick=function(){var dob=b.textContent===R[i][0];if(dob)ok++;b.classList.add(dob?'ok':'zle');$$('#op button').forEach(function(x){x.onclick=null;if(x.textContent===R[i][0])x.classList.add('ok')});t(function(){i++;runda()},700)}})},500)},900);
+    }
+    runda();
+  });
+}
+
+/* 6. JĘZYKI: kognaty */
+function gJa(){
+  var P=[['problem',['problem','trouble','issue']],['telefon',['telephone','call','mobile']],['muzyka',['music','song','tune']],['informacja',['information','news','notice']],['historia',['history','story','past']],['banan',['banana','plantain','fruit']]];
+  intro('ja','Języki: kognaty','Zenek twierdzi, że nie zna angielskiego. Sprawdźmy. Wybierz angielskie słowo, które najbardziej przypomina polskie. Masz 3 sekundy na każde.',function(){
+    var i=0, ok=0;
+    function runda(){
+      if(i===P.length){koniec('ja','Znasz '+ok+' z '+P.length,'Te słowa w obu językach brzmią prawie tak samo. To kognaty i są ich setki. Zenek zna już kawałek angielskiego, tylko jeszcze o tym nie wie.','W module Języki: kognaty, metoda „na papugę”, fiszki i krzywa zapominania.');return}
+      var po=false;
+      body.innerHTML='<div class="pole"><div class="hud"><span>Słowo '+(i+1)+' z '+P.length+'</span><span id="lt">3</span></div><div class="flesz">'+P[i][0]+'</div><div class="opcje">'+mieszaj(P[i][1]).map(function(o){return '<button>'+o+'</button>'}).join('')+'</div></div>';
+      var s=3; window._iv=setInterval(function(){s--;var l=$('#lt');if(l)l.textContent=Math.max(0,s);if(s<=0){clearInterval(window._iv);if(!po){po=true;$$('.opcje button').forEach(function(x){if(x.textContent===P[i][1][0])x.classList.add('ok')});t(function(){i++;runda()},700)}}},1000);
+      $$('.opcje button').forEach(function(b){b.onclick=function(){if(po)return;po=true;clearInterval(window._iv);var d=b.textContent===P[i][1][0];if(d)ok++;b.classList.add(d?'ok':'zle');$$('.opcje button').forEach(function(x){if(x.textContent===P[i][1][0])x.classList.add('ok')});t(function(){i++;runda()},700)}});
+    }
+    runda();
+  });
+}
+})();
+</script>
+</body>
+</html>
