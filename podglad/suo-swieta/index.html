@@ -493,7 +493,7 @@ function Labirynt(){
 
 /* ---------- przebieg ---------- */
 const POZ=[Liany,Strus,Labirynt];
-function graj(n){ hp=3; serca(); card.hidden=true; scena=POZ[n](); $('#g-lv').textContent=scena.nazwa; scena.start(); stoi=false; }
+function graj(n){ hp=3; serca(); card.hidden=true; panel.hidden=true; scena=POZ[n](); $('#g-lv').textContent=scena.nazwa; scena.start(); stoi=false; }
 function porazka(txt,znowu){ stoi=true; sterowanie(null); plansza('<h2>'+txt+'</h2><p>Spokojnie, w latach 90. też nikt nie przechodził tego za pierwszym razem.</p>',[{t:'Jeszcze raz',f:znowu}]) }
 const PO=[
  {h:'Poziom 1 zaliczony', p:'Każda liana miała obrazek i hasło. Tak w kursie zapamiętuje się nowe rzeczy: skojarzenie zamiast wkuwania.', l:'Teraz sprawdzimy, ile zostało w głowie. Przypominanie z pamięci uczy mocniej niż ponowne czytanie, dlatego w kursie po każdej lekcji jest ćwiczenie.', n:'Poziom 2: struś'},
