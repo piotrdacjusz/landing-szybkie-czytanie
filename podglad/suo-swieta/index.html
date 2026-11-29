@@ -126,6 +126,108 @@ details.q p{font-size:17px;line-height:26px}
 .closing p{color:#dfe1ea}
 footer{background:var(--navy);color:#9a9eb3;font-size:14px;padding:18px 0 calc(18px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
 
+/* vouchery: galeria parodii */
+.vlicz{font-weight:700;color:var(--dim);font-size:15px;margin:0}
+.vrail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px max(18px,env(safe-area-inset-left)) 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vrail::-webkit-scrollbar{display:none}
+.vc{flex:0 0 min(86vw,360px);scroll-snap-align:center;min-height:300px;border-radius:14px;padding:20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(31,35,54,.14);display:flex;flex-direction:column;justify-content:space-between;margin:0}
+.vc h3{margin:0}
+.vc p{margin:0}
+/* Apple-ish */
+.vc-apple{background:#fbfbfd;color:#1d1d1f;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;justify-content:flex-start;gap:6px}
+.a-top{font-size:12px;color:#86868b;letter-spacing:.01em}
+.vc-apple h3{font-family:inherit;font-size:46px;line-height:1;font-weight:600;letter-spacing:-.035em}
+.vc-apple h3 span{background:linear-gradient(90deg,#6e48e8,#d6407a,#f08a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.a-tag{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.a-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:left}
+.a-specs div{font-size:11.5px;line-height:15px;color:#515154}
+.a-specs b{display:block;font-size:17px;line-height:21px;color:#1d1d1f;font-weight:600;letter-spacing:-.02em}
+.a-foot{font-size:11px;color:#86868b;margin-top:auto!important}
+/* serwis */
+.vc-serwis{background:#22262e;color:#d9e1ea;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:19px;gap:8px;justify-content:flex-start}
+.s-pasy{height:12px;margin:-20px -20px 6px;background:repeating-linear-gradient(135deg,#f5c400 0 14px,#111 14px 28px)}
+.s-h{font-weight:700;font-size:16px;line-height:21px;color:#f5c400}
+.s-nr{color:#8b97a6;font-size:12px}
+.vc-serwis ul{margin:4px 0 0;padding:0;list-style:none}
+.vc-serwis li{padding-left:24px;position:relative;margin-bottom:3px}
+.vc-serwis li::before{content:"[x]";position:absolute;left:0;color:#6ee08a}
+.s-foot{color:#8b97a6;font-size:12px;margin-top:auto!important;border-top:1px dashed #4a5260;padding-top:8px!important}
+/* gazetka */
+.vc-gazetka{background:#ffe000;color:#c4000f;font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;justify-content:flex-start;gap:6px}
+.g-gw{position:absolute;right:-6px;top:-6px;width:128px;height:128px;background:#e3000f;color:#fff;clip-path:polygon(50% 0,61% 18%,80% 8%,79% 29%,100% 32%,86% 48%,100% 64%,80% 69%,82% 90%,62% 82%,50% 100%,38% 82%,18% 90%,20% 69%,0 64%,14% 48%,0 32%,21% 29%,20% 8%,39% 18%);display:grid;place-content:center;text-align:center;font-size:24px;line-height:24px;transform:rotate(10deg)}
+.g-gw small{font-size:13px;line-height:14px}
+.g-hit{font-size:40px;line-height:40px;letter-spacing:-.03em;font-style:italic;max-width:62%;text-shadow:2px 2px 0 #fff}
+.g-pr{font-size:21px;line-height:25px;color:#111;margin-top:12px!important}
+.g-k{background:#e3000f;color:#fff;display:inline-block;padding:6px 10px;transform:rotate(-2deg);font-size:15px;margin-top:auto!important;align-self:flex-start}
+.g-gw2{font-family:Arial,sans-serif;font-weight:400;font-size:11px;color:#444}
+/* perfum */
+.vc-perfum{background:radial-gradient(120% 90% at 70% 20%,#2a2116,#0b0907);color:#e7cf9a;font-family:Didot,"Bodoni 72",Georgia,serif;text-align:center;justify-content:center;gap:10px}
+.p-m{font-size:11px;letter-spacing:.35em}
+.vc-perfum h3{font-family:inherit;font-weight:400;font-size:40px;line-height:44px;font-style:italic;color:#f3e2b8}
+.p-t{font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.p-n{font-size:13px;line-height:20px;color:#b8a27a;font-style:italic;margin-top:10px!important}
+/* bilet */
+.vc-bilet{background:#fff;color:#14213d;flex-direction:row;padding:0;font-family:"Helvetica Neue",Arial,sans-serif;min-height:230px;align-self:center}
+.b-l{flex:1;padding:16px;display:flex;flex-direction:column;justify-content:space-between;border-right:2px dashed #c3cad6}
+.b-h{font-size:12px;font-weight:700;letter-spacing:.2em;color:#e94e1b}
+.b-tr{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.b-tr b{font-size:24px;line-height:28px;display:block}
+.b-tr small,.b-d small,.b-r small{display:block;font-size:10px;color:#7a8597;text-transform:uppercase;letter-spacing:.08em}
+.b-tr span{font-size:22px;color:#e94e1b}
+.b-d{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:13px;font-weight:700;line-height:17px}
+.b-r{width:96px;padding:16px 10px;background:#f2f4f8;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:4px}
+.b-r b{font-size:34px;line-height:36px}
+/* paragon */
+.vc-paragon{background:#fffdf6;color:#222;font-family:ui-monospace,"Courier New",monospace;font-size:13px;line-height:19px;gap:4px;justify-content:flex-start;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;border-radius:2px}
+.r-h{text-align:center;font-weight:700;border-bottom:1px dashed #999;padding-bottom:6px!important;margin-bottom:4px!important}
+.r-l,.r-s{display:flex;justify-content:space-between;gap:8px}
+.r-l span:last-child{text-align:right}
+.r-s{border-top:1px dashed #999;padding-top:6px!important;margin-top:4px!important;font-weight:700;font-size:16px}
+.r-f{text-align:center;font-size:11px;line-height:15px;color:#555;margin-top:auto!important;padding-bottom:6px!important}
+/* telezakupy */
+.vc-tele{background:linear-gradient(160deg,#0a2a9e,#2f7bff 60%,#7fd0ff);color:#fff;font-family:"Arial Black",Impact,"Helvetica Neue",sans-serif;font-weight:900;justify-content:center;gap:12px}
+.t-a{font-size:36px;line-height:38px;font-style:italic;color:#ffef3a;text-shadow:3px 3px 0 #c4000f;transform:rotate(-4deg)}
+.t-b{font-size:18px;line-height:23px}
+.t-c{font-family:Arial,sans-serif;font-weight:700;font-size:14px;background:#c4000f;padding:6px 10px;align-self:flex-start}
+/* stream */
+.vc-stream{background:linear-gradient(180deg,#141414,#000);color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;justify-content:flex-end;gap:8px}
+.st-n{font-size:12px;font-weight:700;letter-spacing:.25em;color:#e50914;position:absolute;top:20px}
+.vc-stream h3{font-family:"Arial Black","Helvetica Neue",sans-serif;font-size:34px;line-height:34px;letter-spacing:-.01em}
+.st-m{font-size:13px;color:#bbb}
+.st-m b{color:#46d369}
+.st-d{font-size:14px;line-height:20px;color:#ddd}
+/* karnet */
+.vc-karnet{background:#101b14;color:#c8ffd9;font-family:"Helvetica Neue",Arial,sans-serif;justify-content:space-between;border:2px solid #39ff88;box-shadow:0 0 0 4px #101b14,0 10px 30px rgba(31,35,54,.2)}
+.k-h{font-weight:800;letter-spacing:.3em;font-size:12px;color:#39ff88}
+.vc-karnet h3{font-family:"Arial Black","Helvetica Neue",sans-serif;font-size:36px;line-height:38px;color:#fff;text-transform:uppercase}
+.k-d{font-size:15px;line-height:21px}
+.k-n{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#7fbf95}
+/* instrukcja */
+.vc-instr{background:#fff;color:#111;font-family:"Helvetica Neue",Arial,sans-serif;justify-content:flex-start;gap:8px;border:2px solid #111}
+.i-h{font-size:11px;font-weight:800;letter-spacing:.25em}
+.vc-instr h3{font-family:inherit;font-size:24px;font-weight:800}
+.i-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.i-k div{border:1.5px solid #111;border-radius:8px;padding:8px;font-size:13px;line-height:17px;min-height:58px}
+.i-k b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font-size:12px;margin-bottom:4px}
+.i-f{font-size:11px;line-height:15px;color:#555;margin-top:auto!important}
+/* klasyczny i reszta */
+.vc-klas{background:var(--navy);color:#fff;border:3px double var(--gold);justify-content:center;gap:10px;text-align:center}
+.kl-m{font-size:12px;letter-spacing:.4em;color:var(--gold)}
+.vc-klas h3{font-size:26px;line-height:32px;color:var(--gold)}
+.kl-t{color:#dfe1ea;font-size:16px;line-height:23px}
+.kl-f{font-size:12px;color:#9a9eb3}
+.vc-level{background:#0d3b26;color:#8df0b2;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:21px}
+.l-h{color:#fff;font-weight:700;font-size:18px}
+.l-s{animation:mrug 1s steps(2) infinite;color:#ffc676}
+@keyframes mrug{50%{opacity:0}}
+.vc-wujek{background:#fff;color:var(--navy);border:2px solid var(--navy);justify-content:center;gap:10px}
+.vc-wujek::after{content:"";position:absolute;right:-30px;top:-30px;width:60px;height:60px;background:var(--gold);transform:rotate(45deg)}
+.vc-wujek h3{font-size:28px;line-height:34px;padding-right:20px}
+.w-f,.o-f{font-size:12px;color:var(--dim);margin-top:12px!important}
+.vc-ost{background:var(--m-sc);color:#fff;justify-content:center;gap:10px}
+.vc-ost h3{font-size:28px;line-height:34px;color:var(--gold)}
+.vc-ost .o-f{color:#d9c2d4}
+
 /* ===== GRA: Wyprawa po zniżkę (3 poziomy) ===== */
 #gra{position:fixed;inset:0;z-index:50;background:#120f24;color:#fff;display:flex;flex-direction:column;align-items:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #gra[hidden]{display:none!important}
@@ -231,15 +333,55 @@ body.graj{overflow:hidden}
       <p>Daj coś, co rozwiązuje problem ze szkołą. Sześć kursów o tym, jak się uczyć: koncentracja, motywacja, notatki, stres, szybkie czytanie i języki.</p>
       <p>Wydrukujesz od ręki. Zdążysz nawet w Wigilię o 15:00, a my nikomu nie powiemy.</p>
     </div>
-    <h3 style="margin-top:26px">Cztery vouchery do wyboru</h3>
-    <div class="vgrid">
-      <div class="v v1"><b>Samodzielny Uczeń Online</b><span>Roczny dostęp do sześciu kursów</span><i>Wesołych Świąt · Fundacja Pięć Plus</i></div>
-      <div class="v v2"><b>LEVEL UP: NAUKA</b><span>Odblokowano 6 umiejętności</span><i>&gt; wciśnij START</i></div>
-      <div class="v v3"><b>Od wujka, który wie lepiej</b><span>Ale tym razem naprawdę</span><i>Samodzielny Uczeń Online</i></div>
-      <div class="v v4"><b>Kupione w ostatniej chwili</b><span>Za to z sercem i z gwarancją</span><i>Samodzielny Uczeń Online</i></div>
-    </div>
-    <p class="vnote">Voucher drukujesz na zwykłej kartce A4 albo wysyłasz jako PDF. <span class="todo">do potwierdzenia: jak voucher trafia do kupującego</span></p>
   </div>
+</section>
+
+<section id="vouchery">
+  <div class="wrap">
+    <h2>W te święta podaruj popołudnia wolne od stresu</h2>
+    <p>Pod choinką i tak wyląduje za dużo rzeczy. Ten prezent nie zajmuje miejsca na półce. Zwalnia za to miejsce w kalendarzu: dziecko, które umie się uczyć, szybciej kończy lekcje i ma więcej czasu dla siebie.</p>
+    <p>Mądrzej się nie da. Taniej też raczej nie. Wybierz voucher pod swoje poczucie humoru.</p>
+    <p class="vlicz" id="vlicz">Przesuń w bok · 1 z 14</p>
+  </div>
+  <div class="vrail" id="vrail">
+
+    <article class="vc vc-apple"><p class="a-top">Samodzielny Uczeń Online</p><h3>iBrain <span>Pro</span></h3><p class="a-tag">Nasz najlepszy mózg. Do tej pory.</p>
+      <div class="a-specs"><div><b>Więcej</b>miejsca na dysku. Notatka ma sześć słów, nie sześć stron.</div><div><b>Cały</b>dzień na baterii. Lekcje kończą się przed obiadem.</div><div><b>Tryb</b>skupienia Pro. Telefon w drugim pokoju.</div></div>
+      <p class="a-foot">Kompatybilny od 7 klasy do matury. Kable niepotrzebne. Ładowarki też.</p></article>
+
+    <article class="vc vc-serwis"><div class="s-pasy"></div><p class="s-h">SERWIS CENTRUM DANYCH<br>TWOJEGO DZIECKA</p><p class="s-nr">Zlecenie nr 7B/2026 · priorytet: przed wywiadówką</p>
+      <ul><li>czyszczenie pamięci podręcznej z TikToka</li><li>defragmentacja notatek</li><li>chłodzenie procesora przed sprawdzianem</li><li>aktualizacja oprogramowania do wersji „matura”</li></ul>
+      <p class="s-foot">Gwarancja 30 dni · serwis zdalny, technik nie przyjeżdża</p></article>
+
+    <article class="vc vc-gazetka"><div class="g-gw">−100%<small>STRESU</small></div><p class="g-hit">HIT ŚWIĄT!</p><p class="g-pr">Mózg 2 w 1:<br>nauka + wolne popołudnie</p><p class="g-k">Kup teraz, płacz mniej w czerwcu</p><p class="g-gw2">*promocja ważna do matury</p></article>
+
+    <article class="vc vc-perfum"><p class="p-m">FUNDACJA PIĘĆ PLUS</p><h3>Eau de Spokój</h3><p class="p-t">nowy zapach popołudnia</p><p class="p-n">nuty głowy: koncentracja<br>nuty serca: motywacja<br>nuty bazy: zero stresu</p></article>
+
+    <article class="vc vc-bilet"><div class="b-l"><p class="b-h">KARTA POKŁADOWA</p><div class="b-tr"><div><small>Z</small><b>STRES</b></div><span>→</span><div><small>DO</small><b>SPOKÓJ</b></div></div>
+      <div class="b-d"><div><small>Lot</small>SUO 007</div><div><small>Wejście</small>7 kl. – matura</div><div><small>Bagaż</small>0 kg zeszytów</div></div></div><div class="b-r"><small>Miejsce</small><b>1A</b><small>przy oknie, z widokiem na wolne popołudnie</small></div></article>
+
+    <article class="vc vc-paragon"><p class="r-h">PARAGON NIEFISKALNY<br>Mikołaj sp. z o.o.</p>
+      <p class="r-l"><span>Konsola</span><span>zostaje w sklepie</span></p><p class="r-l"><span>Skarpetki ×3</span><span>następnym razem</span></p><p class="r-l"><span>Kłótnie o lekcje</span><span>−100%</span></p><p class="r-l"><span>Wolne popołudnia</span><span>w cenie</span></p><p class="r-l"><span>Samodzielny Uczeń</span><span>1 szt.</span></p>
+      <p class="r-s"><span>RAZEM</span><span>MĄDRZEJ</span></p><p class="r-f">Dziękujemy za rozsądne zakupy. Zapraszamy w czerwcu po świadectwo.</p></article>
+
+    <article class="vc vc-tele"><p class="t-a">ALE TO<br>NIE WSZYSTKO!</p><p class="t-b">Zamów teraz, a do kursu dorzucimy skrypt na 177 stron!</p><p class="t-c">Dzwoń już teraz! <s>0-700</s> No dobra, kup przez internet.</p></article>
+
+    <article class="vc vc-stream"><p class="st-n">NOWY SEZON</p><h3>SAMODZIELNY<br>UCZEŃ</h3><p class="st-m"><b>98% dopasowania</b> · 7 kl.–matura · 6 odcinków</p><p class="st-d">Lekcje po 5–15 minut. Bez reklam. Oglądanie razem z dzieckiem nie jest wymagane.</p></article>
+
+    <article class="vc vc-karnet"><p class="k-h">KARNET OPEN</p><h3>Siłownia<br>dla mózgu</h3><p class="k-d">Bez kolejki do ławeczki. Bez trenera, który krzyczy. Trening: 10 minut dziennie.</p><p class="k-n">Nr karty: 0007-2026-MATURA</p></article>
+
+    <article class="vc vc-instr"><p class="i-h">INSTRUKCJA MONTAŻU</p><h3>Samodzielny Uczeń</h3><div class="i-k"><div><b>1</b>Wręcz voucher</div><div><b>2</b>Odsuń telefon</div><div><b>3</b>10 minut dziennie</div><div><b>4</b>Odbierz wolne popołudnie</div></div><p class="i-f">Śrubki: 0 · Brakujące części: 0 · Kłótnie przy montażu: mniej niż zwykle</p></article>
+
+    <article class="vc vc-klas"><p class="kl-m">VOUCHER</p><h3>Samodzielny Uczeń Online</h3><p class="kl-t">Popołudnia wolne od stresu. Roczny dostęp do sześciu kursów.</p><p class="kl-f">Wesołych Świąt · Fundacja Pięć Plus</p></article>
+
+    <article class="vc vc-level"><p class="l-h">PLAYER 1: LEVEL UP</p><p class="l-b">ODBLOKOWANO 6 UMIEJĘTNOŚCI<br>&gt; KONCENTRACJA<br>&gt; MOTYWACJA<br>&gt; NOTATKI<br>&gt; STRES<br>&gt; SZYBKIE CZYTANIE<br>&gt; JĘZYKI</p><p class="l-s">WCIŚNIJ START_</p></article>
+
+    <article class="vc vc-wujek"><h3>Od wujka, który wie lepiej</h3><p>Ale tym razem naprawdę.</p><p class="w-f">Samodzielny Uczeń Online · ważny od 7 klasy do matury</p></article>
+
+    <article class="vc vc-ost"><h3>Kupione w ostatniej chwili</h3><p>Za to z sercem i z gwarancją 30 dni.</p><p class="o-f">Wydrukowane w Wigilię o 15:00 · Samodzielny Uczeń Online</p></article>
+
+  </div>
+  <div class="wrap"><p class="vnote">Voucher drukujesz na zwykłej kartce albo wysyłasz jako PDF. <span class="todo">do potwierdzenia: jak voucher trafia do kupującego</span></p></div>
 </section>
 
 <section id="co">
@@ -513,5 +655,6 @@ $$('[data-graj]').forEach(b=>b.addEventListener('click',otworz)); $('#g-wyjdz').
 window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa}),scena:()=>scena,krok:(dt)=>{if(scena&&!stoi)scena.update(dt)}};
 })();
 </script>
+<script>(function(){var r=document.getElementById('vrail'),l=document.getElementById('vlicz');if(!r||!l)return;var n=r.children.length;r.addEventListener('scroll',function(){var w=r.children[0].getBoundingClientRect().width+14;l.textContent='Przesuń w bok · '+Math.min(n,Math.round(r.scrollLeft/w)+1)+' z '+n},{passive:true})})();</script>
 </body>
 </html>
