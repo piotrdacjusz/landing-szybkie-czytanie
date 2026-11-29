@@ -510,7 +510,7 @@ function otworz(){ gra.hidden=false; document.body.classList.add('graj'); dopasu
   ost=performance.now(); requestAnimationFrame(petla) }
 function zamknij(){ gra.hidden=true; document.body.classList.remove('graj'); stoi=true; scena=null }
 $$('[data-graj]').forEach(b=>b.addEventListener('click',otworz)); $('#g-wyjdz').onclick=zamknij;
-window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa}),scena:()=>scena};
+window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa}),scena:()=>scena,krok:(dt)=>{if(scena&&!stoi)scena.update(dt)}};
 })();
 </script>
 </body>
