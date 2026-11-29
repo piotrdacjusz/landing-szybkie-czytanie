@@ -379,7 +379,7 @@ function Liany(){
     if(th>A*0.42 && i<N-1){ const cel=reka(i+1,-0.45); skok={z,cel,u:0}; stan='skok'; }
     else { spad={x:z.x,y:z.y,vx:(v>0?60:-40),vy:-40}; stan='spad'; } }
   return {
-    nazwa:'Poziom 1 · Liany',
+    nazwa:'Poziom 1 · Liany', dbg:()=>({th:kat(),A,i,stan}),
     start(){sterowanie('two',[{t:'Skacz!',s:'grid-column:1/3;background:#ffc676;color:#1f2336',f:puscic}]);},
     tap(){puscic()}, key(k){if(k==='spacja'||k==='p'||k==='g')puscic()},
     update(dt){ t+=dt;
@@ -422,7 +422,7 @@ function Strus(){
     karta('<div><b>Z którego modułu jest „'+f.t+'”?</b>Wybierz bramę: górą albo dołem.</div>',99); }
   const gora=()=>{tor=0}, dol=()=>{tor=1};
   return {
-    nazwa:'Poziom 2 · Struś',
+    nazwa:'Poziom 2 · Struś', dbg:()=>({b:brama&&{x:brama.x,d:brama.dobry,spr:brama.spr},q:kolejka.length,tor}),
     start(){sterowanie('two',[{t:'↑ Górą',f:gora},{t:'↓ Dołem',f:dol}]); tor=1;},
     tap(x,yy){ if(yy<H/2) gora(); else dol(); }, key(k){if(k==='g')gora(); if(k==='d')dol()},
     update(dt){ t+=dt; kam+=dt*(brama?78:140); y+=(TOR[tor]-y)*Math.min(1,dt*7); if(potk>0)potk-=dt;
@@ -474,7 +474,7 @@ function Labirynt(){
     $$('.g-opts button',panel).forEach(b=>b.onclick=()=>{ const ok=b.textContent===f.t; b.classList.add(ok?'ok':'zle'); $$('.g-opts button',panel).forEach(x=>{x.onclick=null; if(x.textContent===f.t)x.classList.add('ok')});
       setTimeout(()=>{panel.hidden=true; stoi=false; if(ok){z.jest=0; zebrane++; karta('<div><b>'+zebrane+' z 6</b>'+(zebrane===6?'Komplet. Biegnij do złotej bramy w prawym dolnym rogu.':'Szukaj dalej.')+'</div>',2)} else {bledyRazem++; karta('<div><b>Nie tym razem.</b>Znaczek zostaje. Wrócisz po niego, kiedy odpocznie Ci głowa.</div>',2.6)}},900)}); }
   return {
-    nazwa:'Poziom 3 · Labirynt',
+    nazwa:'Poziom 3 · Labirynt', dbg:()=>({sc,zet,gx,gy,zebrane,C,R}),
     start(){sterowanie('pad',[{t:'↑',s:'grid-column:2',f:()=>ruch('g')},{t:'←',s:'grid-column:1;grid-row:2',f:()=>ruch('l')},{t:'↓',s:'grid-column:2;grid-row:2',f:()=>ruch('d')},{t:'→',s:'grid-column:3;grid-row:2',f:()=>ruch('p')}]);},
     swipe:ruch, key(k){if('gdlp'.includes(k))ruch(k)},
     tap(x,y){const cx=OX+px*K+K/2, cy=OY+py*K+K/2, dx=x-cx, dy=y-cy; if(Math.max(Math.abs(dx),Math.abs(dy))<14)return; ruch(Math.abs(dx)>Math.abs(dy)?(dx>0?'p':'l'):(dy>0?'d':'g'))},
@@ -510,7 +510,7 @@ function otworz(){ gra.hidden=false; document.body.classList.add('graj'); dopasu
   ost=performance.now(); requestAnimationFrame(petla) }
 function zamknij(){ gra.hidden=true; document.body.classList.remove('graj'); stoi=true; scena=null }
 $$('[data-graj]').forEach(b=>b.addEventListener('click',otworz)); $('#g-wyjdz').onclick=zamknij;
-window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa})};
+window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa}),scena:()=>scena};
 })();
 </script>
 </body>
