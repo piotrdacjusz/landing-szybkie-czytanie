@@ -151,7 +151,7 @@ body.graj{overflow:hidden}
 .stn.done .dot{border-color:var(--gold)}
 .stn.done .dot::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gold);top:-4px;right:-6px;box-shadow:0 0 0 2px #16192a}
 #zenek{position:absolute;width:34px;height:44px;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2}
-.dymek{position:absolute;left:0;right:0;bottom:6px;background:#fff;color:var(--navy);border-radius:12px;padding:10px 14px;font-size:16px;line-height:22px;z-index:3}
+.dymek{position:relative;margin-top:8px;flex:none;background:#fff;color:var(--navy);border-radius:12px;padding:10px 14px;font-size:16px;line-height:22px;z-index:3}
 .dymek b{font-family:var(--serif)}
 /* plansze mini-gier */
 .pole{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -349,7 +349,7 @@ var zrobione={}; try{zrobione=JSON.parse(localStorage.getItem('suo-gra')||'{}')}
 function zapisz(){try{localStorage.setItem('suo-gra',JSON.stringify(zrobione))}catch(e){}}
 var timery=[]; function t(f,ms){var id=setTimeout(f,ms);timery.push(id);return id} function stopT(){timery.forEach(clearTimeout);timery=[];if(window._iv){clearInterval(window._iv);window._iv=null}}
 function stempel(){$('#stamps').innerHTML=STACJE.map(function(s){return '<i class="'+(zrobione[s.id]?'on':'')+'" title="'+s.n+'"></i>'}).join('')}
-var gdzie={x:50,y:96};
+var gdzie={x:50,y:97};
 function otworz(id){gra.hidden=false;document.body.classList.add('graj');stempel();if(id)start(id);else mapa()}
 function zamknij(){stopT();gra.hidden=true;document.body.classList.remove('graj')}
 $$('[data-graj]').forEach(function(b){b.addEventListener('click',function(){otworz(b.getAttribute('data-graj'))})});
@@ -363,7 +363,7 @@ function mapa(msg){
   body.innerHTML='<p class="g-title">Wyspa Samodzielnego Ucznia</p><p class="g-txt">To jest Zenek. Zenek nie umie się uczyć i to nie jest jego wina. Kliknij przystanek, Zenek tam pobiegnie.</p>'+
    '<div class="mapa" id="mapa"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M6 96 C 2 60, 10 20, 40 4 C 70 -4, 98 20, 96 60 C 95 85, 70 99, 40 99 Z" fill="#1f3a2c"/><path d="M12 92 C 8 60, 16 26, 42 10 C 68 2, 92 24, 90 58 C 89 80, 68 93, 42 94 Z" fill="#24452f"/><polyline points="50,96 '+pts+'" fill="none" stroke="#ffc676" stroke-width=".8" stroke-dasharray="2 2" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>'+
    STACJE.map(function(s){return '<button class="stn'+(zrobione[s.id]?' done':'')+'" style="left:'+s.x+'%;top:'+s.y+'%" data-st="'+s.id+'"><div class="dot" style="background:'+s.kol+'"><img src="../suo/assets/'+IKONY[s.id]+'.webp" alt=""></div>'+s.n+'</button>'}).join('')+
-   ZENEK+'<div class="dymek">'+(msg||(ile===6?'<b>Komplet. 6 z 6.</b> Zenek jest gotowy. A Ty? <button class="g-btn" id="g-kup">Kupuję prezent</button>':'<b>'+ile+' z 6</b> przystanków. '+(ile?'Dobrze Ci idzie.':'Zacznij od dowolnego.')))+'</div></div>';
+   ZENEK+'</div><div class="dymek">'+(msg||(ile===6?'<b>Komplet. 6 z 6.</b> Zenek jest gotowy. A Ty? <button class="g-btn" id="g-kup">Kupuję prezent</button>':'<b>'+ile+' z 6</b> przystanków. '+(ile?'Dobrze Ci idzie.':'Zacznij od dowolnego.')))+'</div>';
   var z=$('#zenek'); z.style.left=gdzie.x+'%'; z.style.top=gdzie.y+'%';
   $$('.stn',body).forEach(function(b){b.onclick=function(){var s=STACJE.filter(function(x){return x.id===b.dataset.st})[0];z.style.top=(s.y-4)+'%';z.style.left=s.x+'%';gdzie={x:s.x,y:s.y-4};t(function(){start(s.id)},950)}});
   var k=$('#g-kup'); if(k) k.onclick=function(){location.href='https://kursy.piecplus.pl/s/samodzielnyuczen.html'};
