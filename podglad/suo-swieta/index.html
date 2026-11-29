@@ -259,6 +259,35 @@ body.graj{overflow:hidden}
 .g-ctrl.pad button{padding:0;min-height:52px;font-size:22px}
 .kod{font:700 28px/36px ui-monospace,Menlo,monospace;letter-spacing:.12em;background:#fff;color:var(--navy);border-radius:10px;text-align:center;padding:10px;margin:6px 0 12px}
 
+
+/* ===== obudowa jak kieszonkowa konsola z lat 90. ===== */
+#gra{background:#d8d3c8;background:linear-gradient(160deg,#e3ded3,#cdc7ba);color:#1f2336;border-radius:0 0 0 0;padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#gra .g-top{max-width:440px;min-height:34px}
+#gra .g-top button{color:#585c70;font-size:14px}
+#gra .g-lv{color:#34306b}
+#gra .g-hp i.off{background:#b9b3a6}
+#gra .g-stage{max-width:440px;flex:1 1 auto;background:#4a4d5c;border-radius:14px 14px 44px 14px;padding:16px 16px 24px;box-shadow:inset 0 2px 6px rgba(0,0,0,.45)}
+#gra .g-stage::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;border-radius:50%;background:#e2465a;box-shadow:0 0 6px #e2465a}
+#cv{border-radius:4px;box-shadow:0 0 0 2px #2d2f3a}
+.gb-dol{width:100%;max-width:440px;flex:none}
+.gb-logo{margin:8px 0 6px 4px;font:italic 700 15px/20px var(--serif);color:#34306b;letter-spacing:.02em}
+.gb-logo b{font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#a3315f;margin-left:4px}
+.gb-przyc{display:flex;justify-content:center;gap:56px;padding:4px 0 6px}
+.gb-przyc button{all:unset;cursor:pointer;width:78px;height:78px;border-radius:50%;background:#a3315f;box-shadow:0 5px 0 #6b1d3d,0 8px 14px rgba(0,0,0,.25);display:grid;place-items:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gb-przyc button:active{transform:translateY(4px);box-shadow:0 1px 0 #6b1d3d,0 3px 6px rgba(0,0,0,.25)}
+.gb-przyc span{width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-right:19px solid #f3e6ec;margin-right:4px}
+.gb-przyc button[data-k="p"] span{border-right:0;border-left:19px solid #f3e6ec;margin:0 0 0 4px}
+.g-panel{border-radius:4px}
+.gp{text-align:center}.gp h2{margin-bottom:6px}.gp p{text-align:left}
+.gp-tag{display:inline-block;background:#a3312a;color:#fff!important;font:700 13px/18px var(--sans)!important;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 12px;margin:0 0 8px!important}
+.gp-tag.zl{background:var(--gold);color:var(--navy)!important}
+.gk{position:relative;width:150px;height:75px;margin:4px auto 0}
+.gk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gk-sz{filter:grayscale(1) brightness(.55);opacity:.7}
+.gp .gp-kl{text-align:center;color:var(--gold);font-weight:700;margin:2px 0 4px}
+
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:2px 0 12px}.g6 img{width:100%;aspect-ratio:1;object-fit:contain;background:rgba(255,255,255,.08);border-radius:10px;padding:2px}
+#gra .g-card{top:58px}
 </style>
 </head>
 <body>
@@ -461,7 +490,7 @@ body.graj{overflow:hidden}
     </ul>
     <div class="bf-karta">
       <p class="bf-pasek">Prezent pod choinkę</p>
-      <div class="cena-nowa" style="font-size:1.4rem"><span class="todo">cena świąteczna: decyzja Piotra</span></div>
+      <div class="cena-nowa">97 zł</div>
       <a class="btn-kup" data-cta="cena" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent</a>
       <p class="bf-dostep">Roczny dostęp, potem przedłużenie za 50 zł na rok, bez automatycznej subskrypcji.</p>
       <div class="bf-bezpiecznie">
@@ -611,14 +640,16 @@ function Liany(){
   const losL=()=>Math.floor(los()*4);
   const ob=[]; // d = wysokość w świecie
   const kolejnosc=['ciuchy','perkusja','kolejka','quad','zabawka','karton','trabka','konsola'];
-  let ki=0;
+  let ki=0, nowyD=380; // nowy przeciwnik (z pauzą i opisem) co ok. 640 px, czyli co kilka sekund; pomiędzy wracają już znane
   for(let d=380; d<12000; d+=190+los()*80){
-    const typ=ki<kolejnosc.length?kolejnosc[ki++]:(los()<.18?'kolejka':los()<.3?'karton':SP[Math.floor(los()*SP.length)]);
+    let typ;
+    if(ki<kolejnosc.length&&d>=nowyD){ typ=kolejnosc[ki++]; nowyD+=640 }
+    else { const znane=ki<kolejnosc.length?kolejnosc.slice(0,ki):null; typ=znane?znane[Math.floor(los()*znane.length)]:(los()<.18?'kolejka':los()<.3?'karton':SP[Math.floor(los()*SP.length)]) }
     if(typ==='kolejka'){ const k=1+Math.floor(los()*2); if(los()<.5) ob.push({t:'kolejka',a:0,b:k,d,str:-1}); else ob.push({t:'kolejka',a:3-k,b:3,d,str:1}) }
     else if(typ==='karton') ob.push({t:'karton',l:losL(),d});
     else ob.push({t:'spad',k:typ,l:losL(),d,y0:null}) }
   const wolnaLiana=d=>{ const w=[0,1,2,3].filter(l=>!ob.some(o=>!o.zj&&o.t!=='nagroda'&&Math.abs(o.d-d)<110&&(o.l===l||(o.t==='kolejka'&&l>=o.a&&l<=o.b)))); return w.length?w[Math.floor(los()*w.length)]:losL() };
-  F.forEach((f,k)=>{ const d=560+k*560; ob.push({t:'nagroda',l:wolnaLiana(d),d,f:k}) });
+  F.forEach((f,k)=>{ const d=700+k*640; ob.push({t:'nagroda',l:wolnaLiana(d),d,f:k}) });
   const widziane=new Set();
   let dist=0, v=88, lane=1, px=LX[1], t=0, zebrane=0, nietyk=0, wstrz=0, stan='gra', konT=0, sejfD=null, bab=null; const czast=[];
   const zmien=k=>{ if(stan!=='gra')return; lane=Math.max(0,Math.min(3,lane+k)) };
@@ -639,7 +670,7 @@ function Liany(){
   function zastepczy(x,y,r,kol,txt){ ctx.fillStyle=kol; kolo(x,y,r); tekst(txt,x,y,11,'#fff') }
   return {
     nazwa:'Wyprawa po prezent', dbg:()=>({dist,lane,stan,zebrane,ob:ob.filter(o=>!o.zj).map(o=>({t:o.t,k:o.k,l:o.l,a:o.a,b:o.b,y:sy(o)}))}),
-    start(){ karta('<div><b>Lewo albo prawo</b>Przeskakuj między lianami. Omijaj złe prezenty, zbieraj nasze.</div>',3) },
+    start(){ karta('<div><b>Cel: 6 prezentów z sensem</b>Pasek u góry pokazuje, których jeszcze brakuje. Bez kompletu sejf się nie otworzy.</div>',3.4) },
     tap(x){ zmien(x<px?-1:1) }, swipe(k){ if(k==='l')zmien(-1); if(k==='p')zmien(1) }, key(k){ if(k==='l')zmien(-1); if(k==='p')zmien(1) },
     update(dt){ t+=dt; if(nietyk>0)nietyk-=dt; if(wstrz>0)wstrz-=dt; if(bab){bab.T-=dt; if(bab.T<=0)bab=null}
       px+=(LX[lane]-px)*Math.min(1,dt*16);
@@ -678,95 +709,19 @@ function Liany(){
       if(bab){ ctx.font='700 15px "Alegreya Sans",system-ui,sans-serif'; const tw=Math.min(W-40,ctx.measureText(bab.tx).width+24), bx=Math.max(20,Math.min(W-20-tw,px-tw/2)), by=PY-112;
         ctx.fillStyle='rgba(255,255,255,.95)'; rr(bx,by,tw,30,10); ctx.beginPath(); ctx.moveTo(px-7,by+29); ctx.lineTo(px+7,by+29); ctx.lineTo(px,by+40); ctx.fill(); tekst(bab.tx,bx+tw/2,by+15,15,'#1f2336') }
       ctx.restore();
-      // licznik części klucza
-      ctx.fillStyle='rgba(18,15,36,.62)'; rr(8,8,150,32,16);
-      if(jest(LI.klucz)){ ctx.drawImage(LI.klucz,14,12,40,24) }
-      for(let k=0;k<6;k++){ ctx.fillStyle=k<zebrane?'#ffc676':'rgba(255,255,255,.28)'; rr(60+k*15,17,11,14,3) }
-    }
-  }
-}
-
-/* ---------- POZIOM 2: struś (przypominanie z pamięci) ---------- */
-function Strus(){
-  let kolejka=mieszaj([0,1,2,3,4,5]), brama=null, tor=1, y=400, t=0, przerwa=0.8, kam=0, wynik=0, pomylki=0, potk=0;
-  const TOR=[232,400], OTW=[[128,236],[300,404]];
-  function nowa(){ if(!kolejka.length){stoi=true; setTimeout(()=>poziomZaliczony(1,pomylki),700); brama=null; return}
-    const f=F[kolejka[0]]; const inny=mieszaj(F.filter(x=>x.m!==f.m))[0]; const gora=Math.random()<.5;
-    brama={x:W+30,fi:kolejka[0],dobry:gora?0:1,et:gora?[f.n,inny.n]:[inny.n,f.n],spr:false};
-    karta('<div><b>Z którego modułu jest „'+f.t+'”?</b>Wybierz bramę: górą albo dołem.</div>',99); }
-  const gora=()=>{tor=0}, dol=()=>{tor=1};
-  return {
-    nazwa:'Poziom 2 · Struś', dbg:()=>({b:brama&&{x:brama.x,d:brama.dobry,spr:brama.spr},q:kolejka.length,tor}),
-    start(){sterowanie('two',[{t:'↑ Górą',f:gora},{t:'↓ Dołem',f:dol}]); tor=1;},
-    tap(x,yy){ if(yy<H/2) gora(); else dol(); }, key(k){if(k==='g')gora(); if(k==='d')dol()},
-    update(dt){ t+=dt; kam+=dt*(brama?78:140); y+=(TOR[tor]-y)*Math.min(1,dt*7); if(potk>0)potk-=dt;
-      if(!brama){przerwa-=dt; if(przerwa<=0&&!stoi) nowa(); return}
-      brama.x-=dt*78;
-      if(!brama.spr && brama.x<100){ brama.spr=true;
-        if(tor===brama.dobry){wynik++; kolejka.shift(); karta('<div><b>Dobrze!</b>'+F[brama.fi].t+' to '+F[brama.fi].n.toLowerCase()+'.</div>',1.6)}
-        else {pomylki++; bledyRazem++; potk=.8; hp--; serca(); kolejka.push(kolejka.shift()); karta('<div><b>Bum.</b>'+F[brama.fi].t+' to '+F[brama.fi].n.toLowerCase()+'. To pytanie jeszcze wróci.</div>',2.4);
-          if(hp<=0){porazka('Struś się obraził.',()=>graj(1)); return}} }
-      if(brama.x<-40){brama=null; przerwa=.7}
-    },
-    draw(){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#f6b35b'); g.addColorStop(.7,'#f7d48b'); g.addColorStop(1,'#e9b86a'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-      ctx.fillStyle='#fff3c9'; kolo(70,80,30);
-      ctx.fillStyle='#d9924a'; for(let k=-1;k<6;k++){const x=k*110-((kam*.25)%110); ctx.beginPath(); ctx.moveTo(x,330); ctx.quadraticCurveTo(x+55,270,x+110,330); ctx.fill()}
-      ctx.fillStyle='#b9773a'; ctx.fillRect(0,405,W,40); ctx.fillStyle='#a1652f'; for(let k=0;k<14;k++)ctx.fillRect(k*32-(kam%32),415,16,4);
-      ctx.fillStyle='#5f8f3a'; for(let k=0;k<4;k++){const x=k*130-((kam*.6)%130)+40; ctx.fillRect(x,360,6,45); kolo(x+3,352,16)}
-      if(brama){const bx=brama.x; ctx.fillStyle='#6b3f1e';
-        ctx.fillRect(bx-11,0,22,OTW[0][0]); ctx.fillRect(bx-11,OTW[0][1],22,OTW[1][0]-OTW[0][1]); ctx.fillRect(bx-11,OTW[1][1],22,H-OTW[1][1]);
-        [0,1].forEach(k=>{const sy=k===0?OTW[0][0]-16:OTW[1][0]-16; ctx.fillStyle='#fff'; rr(bx-62,sy-13,124,26,6); tekst(brama.et[k],bx,sy,13,'#1f2336')});
-        ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(bx-11,OTW[0][0],22,OTW[0][1]-OTW[0][0]); ctx.fillRect(bx-11,OTW[1][0],22,OTW[1][1]-OTW[1][0]); }
-      const x=88+(potk>0?Math.sin(t*40)*4:0), bieg=Math.sin(t*16);
-      ctx.save(); ctx.translate(x,y);
-      ctx.strokeStyle='#e8a06a'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-4,-34); ctx.lineTo(-6+bieg*8,-2); ctx.moveTo(4,-34); ctx.lineTo(6-bieg*8,-2); ctx.stroke();
-      ctx.fillStyle='#2d2a33'; ctx.beginPath(); ctx.ellipse(0,-44,26,16,0,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(-24,-48,9,7,-.4,0,Math.PI*2); ctx.fill();
-      ctx.strokeStyle='#e8bfa0'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(18,-50); ctx.quadraticCurveTo(30,-70,26,-88); ctx.stroke(); ctx.fillStyle='#e8bfa0'; kolo(27,-90,7); ctx.fillStyle='#f0a13a'; ctx.beginPath(); ctx.moveTo(33,-92); ctx.lineTo(42,-88); ctx.lineTo(33,-86); ctx.fill(); ctx.fillStyle='#1f2336'; kolo(29,-92,1.5);
-      ctx.restore();
-      dzieciak(x-2,y-46,.62,'dol',true);
-      if(!brama&&kolejka.length===6&&t<3) tekst('Dotknij góry albo dołu ekranu',W/2,190,15,'#5a3418');
-    }
-  }
-}
-
-/* ---------- POZIOM 3: labirynt (powtórka od drugiej strony) ---------- */
-function Labirynt(){
-  const C=9, R=11, K=36, OX=(W-C*K)/2, OY=(H-R*K)/2;
-  let s=1234567; const los=()=>{s=(s*16807)%2147483647; return s/2147483647};
-  const sc=[]; for(let y=0;y<R;y++){sc.push([]); for(let x=0;x<C;x++) sc[y].push({n:1,e:1,s:1,w:1,v:0})}
-  (function kop(){const st=[[0,0]]; sc[0][0].v=1; while(st.length){const [x,y]=st[st.length-1]; const sas=[[0,-1,'n','s'],[1,0,'e','w'],[0,1,'s','n'],[-1,0,'w','e']].filter(([dx,dy])=>{const nx=x+dx,ny=y+dy; return nx>=0&&ny>=0&&nx<C&&ny<R&&!sc[ny][nx].v});
-    if(!sas.length){st.pop();continue} const [dx,dy,a,b]=sas[Math.floor(los()*sas.length)]; sc[y][x][a]=0; sc[y+dy][x+dx][b]=0; sc[y+dy][x+dx].v=1; st.push([x+dx,y+dy])}})();
-  const slepe=[]; for(let y=0;y<R;y++)for(let x=0;x<C;x++){const c=sc[y][x]; if(c.n+c.e+c.s+c.w===3&&!(x===0&&y===0)&&!(x===C-1&&y===R-1)) slepe.push([x,y])}
-  const wybor=slepe.sort(()=>los()-.5).slice(0,6); while(wybor.length<6){const p=[Math.floor(los()*C),Math.floor(los()*R)]; if(!wybor.some(q=>q[0]===p[0]&&q[1]===p[1])&&!(p[0]===0&&p[1]===0)) wybor.push(p)}
-  const zet=wybor.map((p,k)=>({x:p[0],y:p[1],f:k,jest:1}));
-  let gx=0, gy=0, px=0, py=0, zebrane=0, t=0;
-  function ruch(d){ const c=sc[gy][gx]; const m={g:['n',0,-1],d:['s',0,1],l:['w',-1,0],p:['e',1,0]}[d]; if(c[m[0]])return; gx+=m[1]; gy+=m[2];
-    const z=zet.find(q=>q.jest&&q.x===gx&&q.y===gy); if(z) pytanie(z);
-    if(gx===C-1&&gy===R-1){ if(zebrane===6){stoi=true; setTimeout(meta,500)} else karta('<div><b>Brama zamknięta.</b>Zbierz wszystkie 6 znaczków. Masz '+zebrane+'.</div>',2.4)} }
-  function pytanie(z){ stoi=true; const f=F[z.f]; const opcje=mieszaj([f.t].concat(mieszaj(F.filter(x=>x.m!==f.m)).slice(0,2).map(x=>x.t)));
-    panel.innerHTML='<p style="display:flex;gap:10px;align-items:center"><img src="'+IKP(f.m)+'" alt="" style="width:48px;height:48px;background:'+KOL[f.m]+';border-radius:50%;padding:9px"><b style="font-family:var(--serif);font-size:20px;color:#ffc676">'+f.n+'</b></p><p>Co ćwiczy się w tym module?</p><div class="g-opts">'+opcje.map(o=>'<button>'+o+'</button>').join('')+'</div>'; panel.hidden=false;
-    $$('.g-opts button',panel).forEach(b=>b.onclick=()=>{ const ok=b.textContent===f.t; b.classList.add(ok?'ok':'zle'); $$('.g-opts button',panel).forEach(x=>{x.onclick=null; if(x.textContent===f.t)x.classList.add('ok')});
-      setTimeout(()=>{panel.hidden=true; stoi=false; if(ok){z.jest=0; zebrane++; karta('<div><b>'+zebrane+' z 6</b>'+(zebrane===6?'Komplet. Biegnij do złotej bramy w prawym dolnym rogu.':'Szukaj dalej.')+'</div>',2)} else {bledyRazem++; karta('<div><b>Nie tym razem.</b>Znaczek zostaje. Wrócisz po niego, kiedy odpocznie Ci głowa.</div>',2.6)}},900)}); }
-  return {
-    nazwa:'Poziom 3 · Labirynt', dbg:()=>({sc,zet,gx,gy,zebrane,C,R}),
-    start(){sterowanie('pad',[{t:'↑',s:'grid-column:2',f:()=>ruch('g')},{t:'←',s:'grid-column:1;grid-row:2',f:()=>ruch('l')},{t:'↓',s:'grid-column:2;grid-row:2',f:()=>ruch('d')},{t:'→',s:'grid-column:3;grid-row:2',f:()=>ruch('p')}]);},
-    swipe:ruch, key(k){if('gdlp'.includes(k))ruch(k)},
-    tap(x,y){const cx=OX+px*K+K/2, cy=OY+py*K+K/2, dx=x-cx, dy=y-cy; if(Math.max(Math.abs(dx),Math.abs(dy))<14)return; ruch(Math.abs(dx)>Math.abs(dy)?(dx>0?'p':'l'):(dy>0?'d':'g'))},
-    update(dt){t+=dt; px+=(gx-px)*Math.min(1,dt*14); py+=(gy-py)*Math.min(1,dt*14)},
-    draw(){ ctx.fillStyle='#1c3b2a'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#24492f'; ctx.fillRect(OX,OY,C*K,R*K);
-      ctx.fillStyle=zebrane===6?'#ffc676':'#6b6585'; ctx.fillRect(OX+(C-1)*K+4,OY+(R-1)*K+4,K-8,K-8); tekst(zebrane===6?'META':'×',OX+(C-.5)*K,OY+(R-.5)*K,zebrane===6?11:18,'#1f2336');
-      zet.forEach(z=>{ if(!z.jest)return; const x=OX+z.x*K+K/2, y=OY+z.y*K+K/2+Math.sin(t*3+z.f)*2; ctx.fillStyle=KOL[F[z.f].m]; kolo(x,y,13); ctx.strokeStyle='#ffc676'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke(); const im=IMG[F[z.f].m]; if(im.complete)ctx.drawImage(im,x-8,y-8,16,16) });
-      ctx.strokeStyle='#5fb36e'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath();
-      for(let y=0;y<R;y++)for(let x=0;x<C;x++){const c=sc[y][x], X=OX+x*K, Y=OY+y*K; if(c.n){ctx.moveTo(X,Y);ctx.lineTo(X+K,Y)} if(c.w){ctx.moveTo(X,Y);ctx.lineTo(X,Y+K)} if(y===R-1&&c.s){ctx.moveTo(X,Y+K);ctx.lineTo(X+K,Y+K)} if(x===C-1&&c.e){ctx.moveTo(X+K,Y);ctx.lineTo(X+K,Y+K)}}
-      ctx.stroke();
-      dzieciak(OX+px*K+K/2,OY+py*K+K-3,.5,'dol');
-      tekst('Znaczki: '+zebrane+' z 6',W/2,OY-10,14,'#ffc676');
+      // cel: 6 przedmiotów, widać, których brakuje
+      ctx.fillStyle='rgba(18,15,36,.7)'; rr(6,6,W-12,46,12);
+      tekst('ZBIERZ',30,22,11,'#ffc676'); tekst(zebrane+' / 6',30,38,15,'#fff');
+      F.forEach((f,k)=>{ const x=78+k*46, y=29, ma=ob.some(o=>o.t==='nagroda'&&o.f===k&&o.zj);
+        ctx.fillStyle=ma?'rgba(255,198,118,.35)':'rgba(255,255,255,.08)'; kolo(x,y,19);
+        ctx.globalAlpha=ma?1:.28; if(!sprite('n-'+f.m,x,y,36,36)){ ctx.fillStyle=KOL[f.m]; kolo(x,y,12) } ctx.globalAlpha=1;
+        if(!ma){ ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.setLineDash([3,3]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(x,y,18,0,7); ctx.stroke(); ctx.setLineDash([]) } });
     }
   }
 }
 
 /* ---------- przebieg ---------- */
-const POZ=[Liany,Strus,Labirynt];
+const POZ=[Liany];
 function graj(n){ hp=3; serca(); card.hidden=true; panel.hidden=true; scena=POZ[n](); $('#g-lv').textContent=scena.nazwa; scena.start(); stoi=false; }
 function porazka(txt,znowu){ stoi=true; sterowanie(null); plansza('<h2>'+txt+'</h2><p>Spokojnie, w latach 90. też nikt nie przechodził tego za pierwszym razem.</p>',[{t:'Jeszcze raz',f:znowu}]) }
 const PO=[
@@ -780,7 +735,7 @@ function meta(){ stoi=true; sterowanie(null); card.hidden=true; $('#g-lv').textC
   plansza('<img src="liany/sejf-otwarty.webp" alt="" style="width:150px;height:150px;object-fit:contain;display:block;margin:0 auto 4px"><h2>Sejf otwarty</h2><p>Sześć części klucza, sześć umiejętności, z których dziecko korzysta dłużej niż do Trzech Króli. W sejfie zniżka na Samodzielnego Ucznia Online.</p><p style="margin:4px 0 0">Twój kod na prezent:</p><div class="kod"><span class="todo">KOD: decyzja Piotra</span></div>',
    [{t:'Kupuję prezent ze zniżką',f:()=>{location.href=KUP}},{t:'Zagram jeszcze raz',ghost:1,f:()=>graj(0)}]) }
 function otworz(){ gra.hidden=false; document.body.classList.add('graj'); dopasuj(); hp=3; serca(); scena=Liany(); scena.draw(); $('#g-lv').textContent='Wyprawa po prezent'; sterowanie(null);
-  plansza('<img src="liany/rodzic1.webp" alt="" style="height:120px;display:block;margin:0 auto 6px"><h2>Wyprawa po prezent</h2><p>Grudzień, 22:40. Prezentu dalej nie ma, sił też już niewiele. Wspinaj się po lianach, omijaj prezenty, których się żałuje, i zbierz sześć części klucza do sejfu.</p><p>Dwa przyciski: w lewo i w prawo. Tyle.</p>',[{t:'Start',f:()=>graj(0)}]);
+  plansza('<img src="liany/rodzic1.webp" alt="" style="height:120px;display:block;margin:0 auto 6px"><h2>Wyprawa po prezent</h2><p>Grudzień, 22:40. Prezentu dalej nie ma, sił też już niewiele.</p><p><b style="color:#ffc676">Cel: zbierz wszystkie 6 prezentów z sensem.</b> Każdy to część klucza do sejfu ze zniżką. Prezent, który przegapisz, pojawi się wyżej jeszcze raz.</p><div class="g6">'+F.map(f=>'<img src="liany/n-'+f.m+'.webp" alt="">').join('')+'</div><p>Omijaj prezenty, których się żałuje. Dwa przyciski: w lewo i w prawo.</p>',[{t:'Start',f:()=>graj(0)}]);
   ost=performance.now(); requestAnimationFrame(petla) }
 function zamknij(){ gra.hidden=true; document.body.classList.remove('graj'); stoi=true; scena=null }
 $$('[data-graj]').forEach(b=>b.addEventListener('click',otworz));
