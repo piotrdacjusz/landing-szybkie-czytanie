@@ -564,12 +564,12 @@ const W=360, H=560; let skala=1;
 const IK={ko:'zegar',mo:'puchar',no:'siec',st:'kotwica',sc:'oko',ja:'flaga'}; const KOL={ko:'#073462',mo:'#124429',no:'#11525a',st:'#404759',sc:'#451e3e',ja:'#34306b'}; const IKP=k=>'ikony/'+IK[k]+'.png';
 const IMG={}; Object.keys(IK).forEach(k=>{const i=new Image(); i.src=IKP(k); IMG[k]=i});
 const F=[
- {m:'ko',n:'Koncentracja',t:'Budka telefoniczna',d:'telefon idzie do drugiego pokoju'},
+ {m:'ko',n:'Koncentracja',t:'Czarno-biały smartfon',d:'szary ekran przestaje kusić'},
  {m:'mo',n:'Motywacja',t:'Metoda 1-3-5',d:'jedna duża sprawa, trzy średnie, pięć drobnych'},
- {m:'no',n:'Notatki',t:'Mapa myśli',d:'kilka słów zamiast strony przepisywania'},
- {m:'st',n:'Stres',t:'Oddech',d:'wydech dłuższy niż wdech'},
- {m:'sc',n:'Szybkie czytanie',t:'Pole widzenia',d:'oko łapie kilka słów naraz'},
- {m:'ja',n:'Języki',t:'Kognaty',d:'słowa podobne w obu językach'}
+ {m:'no',n:'Notatki',t:'Notatka Cornella',d:'pytania na marginesie do powtórki'},
+ {m:'st',n:'Stres',t:'Trening Jacobsona',d:'napnij, policz, puść'},
+ {m:'sc',n:'Szybkie czytanie',t:'Wskaźnik',d:'długopis prowadzi oko'},
+ {m:'ja',n:'Języki',t:'Telefon po hiszpańsku',d:'słówka przy każdym przewinięciu'}
 ];
 const mieszaj=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -627,12 +627,12 @@ const WROG={
 };
 // nagrody: co zyskuje dziecko (szkic do przepisania przez Piotra)
 const ZYSK={
- ko:'Telefon idzie do budki, budka na kłódkę. Lekcje kończą się przed kolacją, a dziecko pyta, co się robi z wolnym wieczorem. W domu nikt już tego nie pamięta.',
- mo:'Jedna duża sprawa, trzy średnie, pięć drobnych. Dziecko wie, od czego zacząć, a referat przestaje powstawać w niedzielę o 23:58.',
- no:'Strona przepisywania zamienia się w kilka słów i rysunków. Zeszyt przestaje wyglądać jak protokół z rozprawy, a przed sprawdzianem da się do niego zajrzeć bez płaczu.',
- st:'Wydech dłuższy niż wdech. Przed klasówką ręce przestają się trząść, a głowa przypomina sobie, co umie. Działa też na rodzica na wywiadówce.',
- sc:'Oko łapie kilka słów naraz. Lektura na jutro kończy się przed jutrem, a streszczenia z internetu tracą najwierniejszego klienta.',
- ja:'Słowa podobne w obu językach. Nagle wychodzi, że sporo słówek do kartkówki dziecko już zna, a resztę zgaduje z miną eksperta.'
+ ko:'Miało być tylko sprawdzenie godziny. Telefon najwyraźniej pokazuje ją w odcinkach, po piętnaście sekund, aż do północy. Jedno ustawienie i ekran robi się szary jak listopad: filmiki tracą blask, a matma pierwszy raz od lat ma szansę wygrać.',
+ mo:'Niedziela, 22:47: „Aha, na jutro jest referat”. Drukarka akurat umiera, a Ty masz dyżur ratunkowy. Jedna duża sprawa, trzy średnie, pięć drobnych: dziecko wie, od czego zacząć, referat powstaje w środę, a niedziela znowu jest niedzielą.',
+ no:'Wieczorem odpytujesz z biologii, a reszta rodziny chowa się po kątach, żeby nie dostać pytania. Notatka Cornella ma pytania na marginesie: dziecko zasłania tekst i przepytuje się samo. Domowy egzaminator przechodzi na emeryturę.',
+ st:'Rano płacz nad kanapką, w południe SMS „nic nie pamiętam”, wieczorem ciśnienie skacze już całej rodzinie. Napnij, policz, puść: ciało dostaje sygnał, że lwa w klasie nie ma, a głowa oddaje to, co umie. Działa w ławce i nikt nie zauważy.',
+ sc:'Dziecko czyta ten sam akapit czwarty raz, a Ty znasz go już lepiej niż własny adres. Sobotni wyjazd odwołany, bo lektura. Długopis prowadzi oko po linijce, oko przestaje się cofać, a książka kończy się, zanim skończy się weekend.',
+ ja:'Przepytujesz ze słówek, a zza telefonu odpowiada cisza z doskonałym zasięgiem. Przestaw telefon na hiszpański: dziecko i tak w nim siedzi, więc słówka wchodzą przy każdym przewinięciu. Telefon pierwszy raz gra w Twojej drużynie.'
 };
 function Liany(){
   const LX=[66,142,218,294], PY=H-120, SP=['quad','konsola','ciuchy','zabawka','perkusja','trabka'];
