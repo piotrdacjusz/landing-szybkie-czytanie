@@ -84,6 +84,36 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
 #o-mnie .autor{margin-top:10px}
 #droga .krok-wiecej .krok-foto{margin-top:10px}
 #o-mnie .o-mnie-foto{max-width:min(62%,260px);margin-left:auto;margin-right:auto}
+
+/* ===== przebudowa 30.11: ilustracje, persony, efekty, warianty kolorów ===== */
+.ilu img{display:block;width:100%;height:auto}
+.ilu-hero{max-width:520px;margin:18px auto 4px}
+.ilu-waga{max-width:300px;margin:6px auto 10px}
+.komu{background:#fff}
+.persona{display:grid;grid-template-columns:42% minmax(0,1fr);gap:14px;align-items:center;margin-top:26px}
+.persona--prawa{grid-template-columns:minmax(0,1fr) 42%}
+.persona--prawa figure{order:2}
+.persona figure img{width:100%;height:auto;display:block}
+.persona h3{font-weight:900;font-size:clamp(1.1rem,4.8vw,1.35rem);line-height:1.25;margin-bottom:6px}
+.persona p{font-size:1.02rem;line-height:1.5}
+.persona .klasy{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.persona .klasy span{padding:4px 10px;font-size:.85rem}
+.efekty{display:grid;gap:10px;margin:18px 0 22px}
+.ef{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px rgba(18,68,41,.08)}
+.ef img{width:64px;height:64px;object-fit:contain}
+.ef b{display:block;font-weight:900;font-size:1.08rem;line-height:1.25}
+.ef span{display:block;font-size:.88rem;color:#585c70;margin-top:2px}
+/* warianty kolorów: ?motyw=granat / ?motyw=wigilia (domyślnie las) */
+body[data-motyw=granat]{--las:#0b2a4f;--las2:#123a66;--mech:#1d4a7a}
+body[data-motyw=granat] .hero{background:linear-gradient(180deg,#0b2a4f,#123a66)}
+body[data-motyw=granat] .cena{background:linear-gradient(180deg,#0b2a4f,#123a66)}
+body[data-motyw=wigilia]{--las:#5b1622;--las2:#73202e;--mech:#8a2b3a}
+body[data-motyw=wigilia] .hero{background:linear-gradient(180deg,#5b1622,#73202e)}
+body[data-motyw=wigilia] .cena{background:linear-gradient(180deg,#5b1622,#73202e)}
+.motywy{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:45;display:flex;gap:6px;background:rgba(255,255,255,.92);padding:6px 8px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.2);font:700 12px/1 Lato,sans-serif;align-items:center}
+.motywy a{width:22px;height:22px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
+.motywy a.on{box-shadow:0 0 0 2px #1f2336}
+body.graj .motywy{display:none}
 </style>
 <style>.topnav .nav-burger{margin-left:auto}</style>
 <style id="suo-choinka">
@@ -308,36 +338,57 @@ body.graj{overflow:hidden}
 <!-- ==== 1. HERO -->
 <section class="hero dark-zone" aria-label="SUO pod choinkę">
   <div class="wrap hero-inner">
-    <h1 class="hero-name">PS5 czy kurs o tym, jak się uczyć?</h1>
-    <figure class="hero-film">
-      <button type="button" class="hero-play" data-graj aria-label="Zamiast czytać, zagraj: wyprawa po zniżkę">
-        <img src="../../assets/zajecia-czacki-2026.webp" width="1280" height="853" alt="Piotr Starzyński prowadzi zajęcia w klasie licealnej" fetchpriority="high">
-        <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-      </button>
-      <figcaption>Wiemy, co wybierze dziecko.<span class="hero-graj">Dlatego ta strona jest dla dorosłych, którzy płacą.</span></figcaption>
-    </figure>
-    <h2 class="hero-sub">Zostań wujkiem, o którym mówi się przy Wigilii. Dobrze.</h2>
-    <p class="hero-lead">Sześć kursów o tym, jak się uczyć, dla ucznia od 7 klasy do matury. Voucher wydrukujesz od ręki.</p>
-    <a class="btn-kup" data-cta="hero" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent</a>
+    <p class="hand-kicker hand-kicker--jasny">Prezent pod choinkę · od 7 klasy do matury</p>
+    <h1 class="hero-name">Liczy się efekt. Nie godziny nabite w GTA 6.</h1>
+    <figure class="ilu ilu-hero"><img src="ilu/hero-rodzic.webp" width="900" height="675" alt="Rysunek: rodzic z kopertą-prezentem, za nim porzucone quad, konsola i perkusja" fetchpriority="high"></figure>
+    <h2 class="hero-sub">Ty wiesz lepiej.</h2>
+    <p class="hero-lead">Dziecko, które umie się uczyć, szybciej kończy lekcje i ma więcej czasu dla siebie. Samodzielny Uczeń Online to sześć kursów o tym, jak się uczyć. Voucher wydrukujesz od ręki.</p>
+    <a class="btn-kup" data-cta="hero" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent z sensem</a>
     <button type="button" class="btn-graj" data-graj>Zamiast czytać, wolę zagrać<small>wspinaczka po prezent · w sejfie zniżka</small></button>
   </div>
 </section>
 
 <div class="stoper-band"><figure class="stoper"><span class="tag real">prawdziwa opinia</span><blockquote>Przy okazji chciałabym pochwalić sposób przekazywania wiedzy - <mark>spokojnie i czytelnie, w odpowiednich nie za dużych dawkach</mark>.</blockquote><figcaption>mama 16-latki, mail do Fundacji</figcaption></figure></div>
 
+<!-- ==== 1b. KOMU TO KUPIĆ -->
+<section class="band komu" id="komu" aria-label="Komu to kupić">
+  <div class="wrap">
+    <p class="hand-kicker">Komu to kupić</p>
+    <h2 class="sec-title">Prezent dla dorosłych, którzy wiedzą lepiej</h2>
+    <div class="persona">
+      <figure><img src="ilu/rodzic-kanapa.webp" width="600" height="450" alt="Rysunek: rodzic odpoczywa na kanapie z herbatą" loading="lazy"></figure>
+      <div><h3>Dla rodzica, który chce mieć samodzielne dziecko</h3><p>Masz dość roli domowego egzaminatora. Dziecko uczy się samo, a Ty pijesz herbatę, póki jest ciepła.</p></div>
+    </div>
+    <div class="persona persona--prawa">
+      <figure><img src="ilu/wujek.webp" width="450" height="600" alt="Rysunek: wujek wręcza kalkulator z kokardą" loading="lazy"></figure>
+      <div><h3>Dla wujka, który chce dać coś lepszego niż kalkulator</h3><p>Kalkulator już był. Dwa razy. Ten prezent liczy się dłużej niż do Trzech Króli.</p></div>
+    </div>
+    <div class="persona">
+      <figure><img src="ilu/babcia.webp" width="450" height="600" alt="Rysunek: babcia ze stosem robionych na drutach skarpet" loading="lazy"></figure>
+      <div><h3>Dla babci i dziadka</h3><p>Skarpetki grzeją, wiemy. Ale dziecko, które szybciej kończy lekcje, ma też więcej czasu, żeby wpaść do babci.</p></div>
+    </div>
+    <div class="persona persona--prawa">
+      <figure><img src="ilu/ciocia.webp" width="450" height="600" alt="Rysunek: ciocia z przerażeniem patrzy na długi paragon za konsolę" loading="lazy"></figure>
+      <div><h3>Dla cioci i chrzestnych, którzy nie wiedzą, w której klasie jest dziecko</h3><p>My też nie. Masz sześć lat marginesu błędu.</p><div class="klasy" aria-label="Pasuje do klas"><span>7 kl.</span><span>8 kl.</span><span>I LO</span><span>II LO</span><span>III LO</span><span>IV LO</span></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ==== 2. UCZCIWE PORÓWNANIE -->
 <section class="blog band" id="porownanie" aria-label="Uczciwe porównanie">
   <div class="wrap">
     <p class="hand-kicker">Uczciwe porównanie</p>
-    <h2 class="sec-title">PS5 czy SUO? Liczyliśmy sami</h2>
+    <h2 class="sec-title">PS5 i GTA 6 czy SUO? Liczyliśmy sami</h2>
+    <figure class="ilu ilu-waga"><img src="ilu/waga.webp" width="600" height="600" alt="Rysunek: waga, na której koperta z prezentem przeważa konsolę z kablami" loading="lazy"></figure>
     <div class="paragon">
       <div class="pr"><span class="pr-l">Radość dziecka 24 grudnia</span><span class="pr-m">PS5: 10/10 · SUO: 3/10, bądźmy szczerzy</span><span class="pr-w">PS5</span></div>
       <div class="pr"><span class="pr-l">Radość rodzica w czerwcu, przy świadectwie</span><span class="pr-m">PS5: bez zmian</span><span class="pr-w">SUO</span></div>
+      <div class="pr"><span class="pr-l">Co zostaje po roku</span><span class="pr-m">GTA 6: rekord w zapisie gry · SUO: wolne popołudnia</span><span class="pr-w">SUO</span></div>
       <div class="pr"><span class="pr-l">Ile czasu dziennie</span><span class="pr-m">PS5: „jeszcze jedna runda” · SUO: ok. 10 minut</span><span class="pr-w">SUO</span></div>
       <div class="pr"><span class="pr-l">Przyda się na maturze</span><span class="pr-m">PS5: tylko jeśli będzie pytanie o FIFĘ</span><span class="pr-w">SUO</span></div>
       <div class="pr"><span class="pr-l">Kable</span><span class="pr-m">SUO: kartka, długopis i skrypt do druku</span><span class="pr-w">SUO</span></div>
       <div class="pr"><span class="pr-l">Da się zawinąć w papier</span><span class="pr-m">SUO: voucher, więc też tak</span><span class="pr-w">PS5</span></div>
-      <div class="pr pr-suma"><span class="pr-l">Wynik</span><span class="pr-m">sędzią byliśmy my</span><span class="pr-w">4:2 dla SUO</span></div>
+      <div class="pr pr-suma"><span class="pr-l">Wynik</span><span class="pr-m">sędzią byliśmy my</span><span class="pr-w">5:2 dla SUO</span></div>
     </div>
     <p class="wynik-hand">Uczciwie oddaliśmy PS5 dwa punkty.</p>
     <figure class="obl-piotr"><img src="../../assets/piotr-zamyslony.webp" width="640" height="539" alt="Piotr Starzyński zamyślony, z pięścią przy ustach" loading="lazy"></figure>
@@ -357,10 +408,7 @@ body.graj{overflow:hidden}
 <section class="formats band" id="dlaczego" aria-label="Dla kogo">
   <div class="wrap">
     <figure class="foto foto-full"><img src="../../assets/droga2/piotr-lawka.webp" width="1200" height="800" alt="Piotr Starzyński uśmiecha się na ławce w parku" loading="lazy"></figure>
-    <p class="sec-lead">Nazywam się Piotr Starzyński. 13 lat doświadczenia Fundacji Pięć Plus, nauczyliśmy metod efektywnej nauki 100 000 osób. Samodzielny Uczeń Online to nasze zajęcia stacjonarne przeniesione do internetu: krótkie lekcje i skrypt z ćwiczeniami.</p>
-    <p class="hand-cap hand-cap--pod">Nie wiesz, w której klasie jest dziecko znajomych?</p>
-    <p class="hand-big">My też nie. Masz sześć lat marginesu błędu.</p>
-    <div class="klasy" aria-label="Pasuje do klas"><span>7 kl.</span><span>8 kl.</span><span>I LO</span><span>II LO</span><span>III LO</span><span>IV LO</span></div>
+    <p class="sec-lead">Nazywam się Piotr Starzyński. Uczę, jak się uczyć, od 2013 roku, fundacja od 2017. Metody efektywnej nauki poznało u nas 100 000 osób. Samodzielny Uczeń Online to nasze zajęcia stacjonarne przeniesione do internetu: krótkie lekcje i skrypt z ćwiczeniami.</p>
     <div class="slot-duo">
       <figure class="slot-kor"><img src="../../assets/zajecia-biuro-szkola-letnia.webp" width="960" height="720" alt="Uczniowie podczas warsztatów w biurze Fundacji" loading="lazy"><figcaption>Zamiast książki, z której wyrósł dwa lata temu, daj coś, co rozwiązuje problem ze szkołą.</figcaption></figure>
     </div>
@@ -436,8 +484,10 @@ body.graj{overflow:hidden}
 <section class="faq band" id="co" aria-label="Co jest w kursie">
   <div class="wrap">
     <p class="hand-kicker">Co jest w środku</p>
-    <h2 class="sec-title">Sześć kursów o tym, jak się uczyć</h2>
-    <p class="sec-lead">Lekcje po 5–15 minut, w stylu filmików na YouTubie. Do tego skrypt z ćwiczeniami do druku.</p>
+    <h2 class="sec-title">Co dostaje dziecko? Efekty, nie lekcje</h2>
+    
+    <div class="efekty"><div class="ef"><img src="liany/n-ko.webp" alt="" loading="lazy"><div><b>Lekcje skończone przed kolacją</b><span>Jak: czarno-biały smartfon. Moduł Koncentracja.</span></div></div><div class="ef"><img src="liany/n-mo.webp" alt="" loading="lazy"><div><b>Referat w środę, a nie w niedzielę o 23:00</b><span>Jak: metoda 1-3-5. Moduł Motywacja.</span></div></div><div class="ef"><img src="liany/n-no.webp" alt="" loading="lazy"><div><b>Dziecko przepytuje się samo</b><span>Jak: notatka Cornella. Moduł Notatki.</span></div></div><div class="ef"><img src="liany/n-st.webp" alt="" loading="lazy"><div><b>Klasówka bez płaczu nad kanapką</b><span>Jak: trening Jacobsona. Moduł Stres.</span></div></div><div class="ef"><img src="liany/n-sc.webp" alt="" loading="lazy"><div><b>Lektura przeczytana przed weekendem</b><span>Jak: wskaźnik. Moduł Szybkie czytanie.</span></div></div><div class="ef"><img src="liany/n-ja.webp" alt="" loading="lazy"><div><b>Słówka wchodzą same, przy telefonie</b><span>Jak: hiszpańskie menu. Moduł Języki.</span></div></div></div>
+    <p class="sec-lead">Za tym stoi sześć kursów, lekcje po 5–15 minut w stylu filmików na YouTubie i skrypt z ćwiczeniami do druku. Rozwiń, co jest w każdym:</p>
     <div class="faq-list">
       <details class="fmt" data-acc="m-ko" style="--sa:#073462"><summary><div class="fmt-head"><img class="mod-ikona" src="ikony/zegar.png" alt="" style="background:#073462"><h3>Koncentracja</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Uczenie się bez rozpraszaczy: Budka telefoniczna, smartfon czarno-biały, Pomodoro i muzyka do nauki.</p><p><button type="button" class="btn-graj jasny" data-graj style="margin:10px 0 0;max-width:260px;padding:10px 14px;font-size:1rem">Zagraj zamiast czytać</button></p></div></div></div></details>
       <details class="fmt" data-acc="m-mo" style="--sa:#124429"><summary><div class="fmt-head"><img class="mod-ikona" src="ikony/puchar.png" alt="" style="background:#124429"><h3>Motywacja</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Jak zacząć, kiedy się nie chce: metoda 1-3-5, Starter, 90 sekund i Dziennik sukcesów.</p><p><button type="button" class="btn-graj jasny" data-graj style="margin:10px 0 0;max-width:260px;padding:10px 14px;font-size:1rem">Zagraj zamiast czytać</button></p></div></div></div></details>
@@ -473,7 +523,7 @@ body.graj{overflow:hidden}
   <div class="wrap">
     <p class="hand-kicker">Zamiast czytać, wolę zagrać</p>
     <h2 class="sec-title">Wyprawa po zniżkę</h2>
-    <p class="sec-lead">Pamiętasz, jak w podstawówce dzwoniło się do telewizji, żeby pograć? Dziś wystarczy kciuk. Liany, struś i labirynt, a po drodze sześć technik z kursu.</p>
+    <p class="sec-lead">Pamiętasz, jak w podstawówce dzwoniło się do telewizji, żeby pograć? Dziś wystarczy kciuk. Wspinasz się po lianach, omijasz prezenty, których się żałuje, i zbierasz sześć, które mają sens.</p>
     <figure class="foto foto-full"><img src="../../assets/lawka-jesien.webp" width="720" height="720" alt="Piotr Starzyński na ławce jesienią" loading="lazy"></figure>
     <p class="hand-cap hand-cap--pod">Skoro nauczysz się Ty, nauczy się i dziecko.</p>
     <button type="button" class="btn-graj jasny" data-graj>Gram<small>ok. 3 minuty · w sejfie zniżka</small></button>
@@ -533,6 +583,7 @@ body.graj{overflow:hidden}
 <!-- ==== 13. DOMKNIĘCIE -->
 <section class="close-call band dark-zone" id="koniec" aria-label="Domknięcie">
   <div class="wrap">
+    <figure class="ilu" style="max-width:220px;margin:0 auto 10px"><img src="ilu/choinka.webp" width="600" height="900" alt="Rysunek: choinka, pod nią świecąca koperta z prezentem" loading="lazy"></figure>
     <h2 class="sec-title">Jeszcze to czytasz?</h2>
     <p class="sec-lead">Mogłeś już zagrać. Albo kupić i mieć prezent z głowy.</p>
     <a class="btn-kup" data-cta="koniec" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent</a>
@@ -753,5 +804,7 @@ window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa
 
 <script id="bez-wdow">/* bez wdów i sierotek (Piotr 18.11): ostatnie dwa słowa akapitu i jednoliterowe spójniki sklejone twardą spacją */
 (function(){var Q='p,li,blockquote,figcaption,h1,h2,h3,h4,summary span,.krotko-t';function f(){document.querySelectorAll(Q).forEach(function(e){if(e.closest('nav,footer,.tuner-edge'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ost=null;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s\u00A0(„])([aiouwzAIOUWZ]) /g,'$1$2\u00A0');if(/\S/.test(n.nodeValue))ost=n}if(ost&&e.textContent.trim().split(/\s+/).length>3){ost.nodeValue=ost.nodeValue.replace(/ (\S+\s*)$/,'\u00A0$1')}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script>
+<nav class="motywy" aria-label="Wariant kolorów (podgląd)">Kolor:<a href="?motyw=las" style="background:#124429" data-m="las"></a><a href="?motyw=granat" style="background:#0b2a4f" data-m="granat"></a><a href="?motyw=wigilia" style="background:#5b1622" data-m="wigilia"></a></nav>
+<script>(function(){var m=new URLSearchParams(location.search).get('motyw')||'las';document.body.dataset.motyw=m;document.querySelectorAll('.motywy a').forEach(function(a){if(a.dataset.m===m)a.classList.add('on')})})();</script>
 </body>
 </html>
