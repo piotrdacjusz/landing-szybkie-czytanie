@@ -114,6 +114,17 @@ body[data-motyw=wigilia] .cena{background:linear-gradient(180deg,#5b1622,#73202e
 .motywy a{width:22px;height:22px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
 .motywy a.on{box-shadow:0 0 0 2px #1f2336}
 body.graj .motywy{display:none}
+
+/* świąteczna mieszanka (30.11): każda ciemna sekcja w innym kolorze, bez jednego dominującego */
+.hero{background:linear-gradient(180deg,#6b1a27 0%,#80202f 100%)!important}
+#popoludnia{background:linear-gradient(180deg,#124429,#195237)!important}
+#vouchery{background:linear-gradient(180deg,#0b2a4f,#123a66)!important}
+#glupoty{background:linear-gradient(180deg,#6b1a27,#80202f)!important}
+#cena{background:linear-gradient(180deg,#124429,#195237)!important}
+#koniec{background:linear-gradient(180deg,#0b2a4f,#123a66)!important}
+#komu{background:#fff8ec}
+#gra-zaproszenie{background:#fdf1d6}
+.hero::after,#glupoty::after,#koniec::after{content:"";display:block;height:12px;margin-top:28px;background:repeating-linear-gradient(90deg,#FEAC32 0 18px,transparent 18px 26px,#f3eee5 26px 44px,transparent 44px 52px);opacity:.55}
 </style>
 <style>.topnav .nav-burger{margin-left:auto}</style>
 <style id="suo-choinka">
@@ -342,7 +353,7 @@ body.graj{overflow:hidden}
     <h1 class="hero-name">Liczy się efekt. Nie godziny nabite w GTA 6.</h1>
     <figure class="ilu ilu-hero"><img src="ilu/hero-rodzic.webp" width="900" height="675" alt="Rysunek: rodzic z kopertą-prezentem, za nim porzucone quad, konsola i perkusja" fetchpriority="high"></figure>
     <h2 class="hero-sub">Ty wiesz lepiej.</h2>
-    <p class="hero-lead">Dziecko, które umie się uczyć, szybciej kończy lekcje i ma więcej czasu dla siebie. Samodzielny Uczeń Online to sześć kursów o tym, jak się uczyć. Voucher wydrukujesz od ręki.</p>
+    <p class="hero-lead">Godziny w grze łatwo policzyć, gra pokazuje je sama. A my liczymy, co zostaje w głowie. Samodzielny Uczeń Online to sześć kursów o tym, jak się uczyć, od 7 klasy do matury. Voucher drukujesz od ręki.</p>
     <a class="btn-kup" data-cta="hero" href="https://kursy.piecplus.pl/s/samodzielnyuczen.html">Kupuję prezent z sensem</a>
     <button type="button" class="btn-graj" data-graj>Zamiast czytać, wolę zagrać<small>wspinaczka po prezent · w sejfie zniżka</small></button>
   </div>
@@ -357,15 +368,15 @@ body.graj{overflow:hidden}
     <h2 class="sec-title">Prezent dla dorosłych, którzy wiedzą lepiej</h2>
     <div class="persona">
       <figure><img src="ilu/rodzic-kanapa.webp" width="600" height="450" alt="Rysunek: rodzic odpoczywa na kanapie z herbatą" loading="lazy"></figure>
-      <div><h3>Dla rodzica, który chce mieć samodzielne dziecko</h3><p>Masz dość roli domowego egzaminatora. Dziecko uczy się samo, a Ty pijesz herbatę, póki jest ciepła.</p></div>
+      <div><h3>Dla rodzica, który chce mieć samodzielne dziecko</h3><p>Wieczorem odpytujesz z biologii, a reszta rodziny chowa się po kątach. W kursie dziecko uczy się przepytać bez Ciebie, a Ty pijesz herbatę, póki jest ciepła.</p></div>
     </div>
     <div class="persona persona--prawa">
       <figure><img src="ilu/wujek.webp" width="450" height="600" alt="Rysunek: wujek wręcza kalkulator z kokardą" loading="lazy"></figure>
-      <div><h3>Dla wujka, który chce dać coś lepszego niż kalkulator</h3><p>Kalkulator już był. Dwa razy. Ten prezent liczy się dłużej niż do Trzech Króli.</p></div>
+      <div><h3>Dla wujka, który chce dać coś lepszego niż kalkulator</h3><p>Kalkulator już był. Dwa razy. Tym razem daj coś, co przyda się na każdym przedmiocie, a nie tylko na matmie.</p></div>
     </div>
     <div class="persona">
       <figure><img src="ilu/babcia.webp" width="450" height="600" alt="Rysunek: babcia ze stosem robionych na drutach skarpet" loading="lazy"></figure>
-      <div><h3>Dla babci i dziadka</h3><p>Skarpetki grzeją, wiemy. Ale dziecko, które szybciej kończy lekcje, ma też więcej czasu, żeby wpaść do babci.</p></div>
+      <div><h3>Dla babci i dziadka</h3><p>Do skarpetek nic nie mamy. Ale dziecko, które szybciej kończy lekcje, ma więcej czasu, żeby wpaść do babci. Po skarpetki.</p></div>
     </div>
     <div class="persona persona--prawa">
       <figure><img src="ilu/ciocia.webp" width="450" height="600" alt="Rysunek: ciocia z przerażeniem patrzy na długi paragon za konsolę" loading="lazy"></figure>
@@ -804,7 +815,6 @@ window.__gra={graj,meta,poziomZaliczony,stan:()=>({stoi,hp,lv:scena&&scena.nazwa
 
 <script id="bez-wdow">/* bez wdów i sierotek (Piotr 18.11): ostatnie dwa słowa akapitu i jednoliterowe spójniki sklejone twardą spacją */
 (function(){var Q='p,li,blockquote,figcaption,h1,h2,h3,h4,summary span,.krotko-t';function f(){document.querySelectorAll(Q).forEach(function(e){if(e.closest('nav,footer,.tuner-edge'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ost=null;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s\u00A0(„])([aiouwzAIOUWZ]) /g,'$1$2\u00A0');if(/\S/.test(n.nodeValue))ost=n}if(ost&&e.textContent.trim().split(/\s+/).length>3){ost.nodeValue=ost.nodeValue.replace(/ (\S+\s*)$/,'\u00A0$1')}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script>
-<nav class="motywy" aria-label="Wariant kolorów (podgląd)">Kolor:<a href="?motyw=las" style="background:#124429" data-m="las"></a><a href="?motyw=granat" style="background:#0b2a4f" data-m="granat"></a><a href="?motyw=wigilia" style="background:#5b1622" data-m="wigilia"></a></nav>
-<script>(function(){var m=new URLSearchParams(location.search).get('motyw')||'las';document.body.dataset.motyw=m;document.querySelectorAll('.motywy a').forEach(function(a){if(a.dataset.m===m)a.classList.add('on')})})();</script>
+
 </body>
 </html>
