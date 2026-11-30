@@ -288,6 +288,7 @@ body.graj{overflow:hidden}
 
 .g6{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:2px 0 12px}.g6 img{width:100%;aspect-ratio:1;object-fit:contain;background:rgba(255,255,255,.08);border-radius:10px;padding:2px}
 #gra .g-card{top:58px}
+.gp .gp-jak{font-size:14px;line-height:19px;color:#a9a6c4;margin:2px 0 6px;text-align:center}
 </style>
 </head>
 <body>
@@ -564,12 +565,12 @@ const W=360, H=560; let skala=1;
 const IK={ko:'zegar',mo:'puchar',no:'siec',st:'kotwica',sc:'oko',ja:'flaga'}; const KOL={ko:'#073462',mo:'#124429',no:'#11525a',st:'#404759',sc:'#451e3e',ja:'#34306b'}; const IKP=k=>'ikony/'+IK[k]+'.png';
 const IMG={}; Object.keys(IK).forEach(k=>{const i=new Image(); i.src=IKP(k); IMG[k]=i});
 const F=[
- {m:'ko',n:'Koncentracja',t:'Czarno-biały smartfon',d:'szary ekran przestaje kusić'},
- {m:'mo',n:'Motywacja',t:'Metoda 1-3-5',d:'jedna duża sprawa, trzy średnie, pięć drobnych'},
- {m:'no',n:'Notatki',t:'Notatka Cornella',d:'pytania na marginesie do powtórki'},
- {m:'st',n:'Stres',t:'Trening Jacobsona',d:'napnij, policz, puść'},
- {m:'sc',n:'Szybkie czytanie',t:'Wskaźnik',d:'długopis prowadzi oko'},
- {m:'ja',n:'Języki',t:'Hiszpańskie menu',d:'menu telefonu po hiszpańsku'}
+ {m:'ko',e:'Lekcje skończone przed kolacją',n:'Koncentracja',t:'Czarno-biały smartfon',d:'szary ekran przestaje kusić'},
+ {m:'mo',e:'Referat w środę, a nie w niedzielę o 23:00',n:'Motywacja',t:'Metoda 1-3-5',d:'jedna duża sprawa, trzy średnie, pięć drobnych'},
+ {m:'no',e:'Dziecko przepytuje się samo',n:'Notatki',t:'Notatka Cornella',d:'pytania na marginesie do powtórki'},
+ {m:'st',e:'Klasówka bez płaczu nad kanapką',n:'Stres',t:'Trening Jacobsona',d:'napnij, policz, puść'},
+ {m:'sc',e:'Lektura przeczytana przed weekendem',n:'Szybkie czytanie',t:'Wskaźnik',d:'długopis prowadzi oko'},
+ {m:'ja',e:'Słówka wchodzą same, przy telefonie',n:'Języki',t:'Hiszpańskie menu',d:'menu telefonu po hiszpańsku'}
 ];
 const mieszaj=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -616,11 +617,11 @@ const LI={}; ['tlo','liana','rodzic1','rodzic2','bohater1','bohater2','quad','ko
 const jest=i=>i&&i.complete&&i.naturalWidth>0;
 // przeciwnicy: n = nazwa, d = dlaczego omijać (szkic do przepisania przez Piotra), h = dymek po zderzeniu
 const WROG={
- quad:{n:'Quad dla dziesięciolatka',d:'Drogi i głupi. Dziecko jeździ nim dwa razy, potem quad zimuje w garażu, a raty zostają do Wielkanocy.',h:'Quad w koszyku. Raty do Wielkanocy.'},
- konsola:{n:'Konsola za pół pensji',d:'Prezent, po którym dziecko znika w pokoju na całe ferie. Wraca na koniec roku, ze średnią niższą o oczko.',h:'Konsola w koszyku. Ferie z głowy.'},
- ciuchy:{n:'Ciuchy z taniej paczki z daleka',d:'Rozmiar uniwersalny, czyli na nikogo. Szwy puszczają przy pierwszym praniu, rękawy różnej długości gratis.',h:'Paczka doszła. Rękaw odpadł.'},
- zabawka:{n:'Zabawka, która świeci sama',d:'Tania, z daleka i lekko radioaktywna. Za to nie potrzebuje baterii.',h:'Świeci. Ty też zaczynasz.'},
- perkusja:{n:'Perkusja',d:'Ulubiony prezent wujków, którzy mieszkają daleko. Ty mieszkasz blisko. Bardzo blisko.',h:'Bum, bum, bum. Do lutego.'},
+ quad:{p:'Quad',n:'Raty do Wielkanocy',d:'Dwie przejażdżki i quad idzie zimować do garażu. Zostaje puste konto, rata co miesiąc i coraz mniej miejsca na rower.',h:'Quad w koszyku. Raty do Wielkanocy.'},
+ konsola:{p:'Konsola',n:'Ferie za zamkniętymi drzwiami',d:'Dziecko znika w pokoju i wychodzi tylko po pizzę. Godzin nabitych w GTA 6 przybywa, wolnego czasu ubywa, a o ocenach lepiej nie wspominać.',h:'Konsola w koszyku. Ferie z głowy.'},
+ ciuchy:{p:'Ciuchy z taniej paczki',n:'Prezent na jedno pranie',d:'Rozmiar uniwersalny, czyli na nikogo. Po pierwszym praniu rękawy mają różną długość, a szafa dostaje kolejny eksponat.',h:'Paczka doszła. Rękaw odpadł.'},
+ zabawka:{p:'Tania zabawka z daleka',n:'Radość na jeden wieczór',d:'Tania i lekko radioaktywna. Dziecko bawi się nią do kolacji, a Ty jeszcze przez tydzień sprawdzasz, czy nie świeci w ciemności.',h:'Świeci. Ty też zaczynasz.'},
+ perkusja:{p:'Perkusja',n:'Cisza w domu: już nigdy',d:'Ulubiony prezent wujków, którzy mieszkają daleko. Ty mieszkasz blisko. Koncert codziennie o siódmej rano, bis o dziesiątej wieczorem.',h:'Bum, bum, bum. Do lutego.'},
  trabka:{n:'Trąbka',d:'Dziecko zachwycone, sąsiedzi mniej. Sąsiad z dołu już kupił swojemu perkusję, w odwecie.',h:'Sąsiad zapukał. Kijem od szczotki.'},
  kolejka:{n:'Kolejka w sklepie z zabawkami',d:'Dwie godziny stania po coś, czego i tak już nie ma. Omijaj bokiem, liana jest szybsza.',h:'Stoisz. Stoisz. Nadal stoisz.'},
  karton:{n:'Wyprzedany zestaw klocków',d:'Jedyny, który dziecko chciało. Na półce został karton, jeden klocek i pajęczyna.',h:'Karton kupiony. W środku jeden klocek.'}
@@ -658,9 +659,9 @@ function Liany(){
     return '<div class="gk" style="'+(styl||'')+'"><img src="liany/klucz.webp" alt="" class="gk-sz"><img src="liany/klucz.webp" alt="" class="gk-zl" style="clip-path:inset(0 '+(100-p)+'% 0 0)"></div>' }
   function pauza(html){ plansza(html,[{t:'Dalej',f:()=>{stoi=false}}]); panel.dataset.dalej='1'; panel.dataset.od=Date.now() }
   function przedstaw(k){ widziane.add(k); const w=WROG[k];
-    pauza('<div class="gp"><p class="gp-tag">Omijaj</p>'+obrazek(k,'width:132px;height:132px;object-fit:contain;display:block;margin:0 auto 6px')+'<h2>'+w.n+'</h2><p>'+w.d+'</p></div>') }
+    pauza('<div class="gp"><p class="gp-tag">Omijaj</p>'+obrazek(k,'width:132px;height:132px;object-fit:contain;display:block;margin:0 auto 6px')+'<h2>'+w.n+'</h2><p>'+w.d+'</p><p class="gp-jak">Prezent: '+(w.p||w.n).toLowerCase()+'</p></div>') }
   function nagroda(o){ o.zj=1; zebrane++; const f=F[o.f];
-    pauza('<div class="gp"><p class="gp-tag zl">Prezent z sensem · '+f.n+'</p>'+obrazek('n-'+f.m,'width:124px;height:124px;object-fit:contain;display:block;margin:0 auto 6px')+'<h2>'+f.t+'</h2><p>'+ZYSK[f.m]+'</p>'+klucz(zebrane)+'<p class="gp-kl">Klucz do sejfu: '+zebrane+' z 6'+(zebrane===6?'. Komplet, sejf czeka na szczycie.':'')+'</p></div>');
+    pauza('<div class="gp"><p class="gp-tag zl">Prezent z sensem</p>'+obrazek('n-'+f.m,'width:124px;height:124px;object-fit:contain;display:block;margin:0 auto 6px')+'<h2>'+f.e+'</h2><p>'+ZYSK[f.m]+'</p><p class="gp-jak">Jak: '+f.t.toLowerCase()+', moduł '+f.n+'</p>'+klucz(zebrane)+'<p class="gp-kl">Klucz do sejfu: '+zebrane+' z 6'+(zebrane===6?'. Komplet, sejf czeka na szczycie.':'')+'</p></div>');
     if(zebrane===6){ sejfD=dist+460 } }
   function trafiony(o){ if(nietyk>0)return; hp--; serca(); nietyk=1.5; wstrz=.35; bab={tx:WROG[o.k||o.t].h,T:1.8};
     for(let k=0;k<10;k++)czast.push({x:px,y:PY-30,vx:(los()-.5)*160,vy:-60-los()*120,z:1,kol:'#3b8f4f'});
@@ -735,10 +736,10 @@ function poziomZaliczony(n,pom){ stoi=true; sterowanie(null); card.hidden=true; 
   const p=n===1?(pom?'Pomyłek: '+pom+'. Każde pytanie, przy którym się pomyliłeś, wróciło po chwili. To powtórka w odstępach, w kursie robimy ją na krzywej zapominania.':'Bez pomyłek. Struś jest pod wrażeniem.'):d.p;
   plansza('<h2>'+d.h+'</h2><p>'+p+'</p><p class="lek">'+d.l+'</p>',[{t:d.n,f:()=>graj(n+1)}]) }
 function meta(){ stoi=true; sterowanie(null); card.hidden=true; $('#g-lv').textContent='Sejf otwarty';
-  plansza('<img src="liany/sejf-otwarty.webp" alt="" style="width:96px;height:96px;object-fit:contain;display:block;margin:0 auto 4px"><h2>Sejf otwarty</h2><p>Zobacz: w kilka minut zabawy nauczyłem Cię sześciu rzeczy o skutecznej nauce.</p><div class="g6">'+F.map(f=>'<img src="liany/n-'+f.m+'.webp" alt="'+f.t+'" title="'+f.t+'">').join('')+'</div><p style="font-size:15px;line-height:21px;color:#c9c6e0">'+F.map(f=>f.t).join(' · ')+'</p><p><b style="color:#fff;font-family:var(--serif);font-size:19px;line-height:27px">A teraz pomyśl, co zrobię, kiedy dostanę chwilę uwagi Twojego dziecka.</b></p><p>W sejfie zniżka na Samodzielnego Ucznia Online.</p><p style="margin:4px 0 0">Twój kod na prezent:</p><div class="kod"><span class="todo">KOD: decyzja Piotra</span></div>',
+  plansza('<img src="liany/sejf-otwarty.webp" alt="" style="width:96px;height:96px;object-fit:contain;display:block;margin:0 auto 4px"><h2>Sejf otwarty</h2><p>Zobacz: w kilka minut zabawy nauczyłem Cię sześciu rzeczy o skutecznej nauce. Każda daje efekt, który widać w domu:</p><div class="g6">'+F.map(f=>'<img src="liany/n-'+f.m+'.webp" alt="'+f.e+'" title="'+f.e+'">').join('')+'</div><p style="font-size:15px;line-height:21px;color:#c9c6e0">'+F.map(f=>f.e).join(' · ')+'</p><p><b style="color:#fff;font-family:var(--serif);font-size:19px;line-height:27px">A teraz pomyśl, co zrobię, kiedy dostanę chwilę uwagi Twojego dziecka.</b></p><p>W sejfie zniżka na Samodzielnego Ucznia Online.</p><p style="margin:4px 0 0">Twój kod na prezent:</p><div class="kod"><span class="todo">KOD: decyzja Piotra</span></div>',
    [{t:'Kupuję prezent ze zniżką',f:()=>{location.href=KUP}},{t:'Zagram jeszcze raz',ghost:1,f:()=>graj(0)}]) }
 function otworz(){ gra.hidden=false; document.body.classList.add('graj'); dopasuj(); hp=3; serca(); scena=Liany(); scena.draw(); $('#g-lv').textContent='Wyprawa po prezent'; sterowanie(null);
-  plansza('<img src="liany/rodzic1.webp" alt="" style="height:120px;display:block;margin:0 auto 6px"><h2>Wyprawa po prezent</h2><p>Grudzień, 22:40. Prezentu dalej nie ma, sił też już niewiele.</p><p><b style="color:#ffc676">Cel: zbierz wszystkie 6 prezentów z sensem.</b> Każdy to część klucza do sejfu ze zniżką. Prezent, który przegapisz, pojawi się wyżej jeszcze raz.</p><div class="g6">'+F.map(f=>'<img src="liany/n-'+f.m+'.webp" alt="">').join('')+'</div><p>Omijaj prezenty, których się żałuje. Dwa przyciski: w lewo i w prawo.</p>',[{t:'Start',f:()=>graj(0)}]);
+  plansza('<img src="liany/rodzic1.webp" alt="" style="height:120px;display:block;margin:0 auto 6px"><h2>Wyprawa po prezent</h2><p>Grudzień, 22:40. Prezentu dalej nie ma, sił też już niewiele.</p><p><b style="color:#ffc676">Cel: zbierz wszystkie 6 prezentów z sensem.</b> Każdy to część klucza do sejfu ze zniżką. Prezent, który przegapisz, pojawi się wyżej jeszcze raz.</p><div class="g6">'+F.map(f=>'<img src="liany/n-'+f.m+'.webp" alt="">').join('')+'</div><p>Liczy się efekt, a Ty wiesz lepiej: więcej wolnego czasu jest warte więcej niż godziny nabite w GTA 6. Omijaj prezenty, których się żałuje. Dwa przyciski: w lewo i w prawo.</p>',[{t:'Start',f:()=>graj(0)}]);
   ost=performance.now(); requestAnimationFrame(petla) }
 function zamknij(){ gra.hidden=true; document.body.classList.remove('graj'); stoi=true; scena=null }
 $$('[data-graj]').forEach(b=>b.addEventListener('click',otworz));
