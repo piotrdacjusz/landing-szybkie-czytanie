@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  KONSULTACJE INDYWIDUALNE — PODGLĄD v1 (22.12.2026). Nie produkcja: WordPress i WTL nietknięte.
+  Ceny: decyzja Piotra 22.12 (Piotr 500 zł/h, osoba z fundacji 300 zł/h).
+  Teksty opisowe oznaczone <!- - DO POPRAWY PIOTRA - -> — Piotr pisze je sam.
+  Przyciski: data-todo, href="#termin" (oferta w WTL i kalendarz jeszcze nie istnieją).
+  Bez piksela Meta, Clarity, GTM; noindex.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Konsultacje indywidualne | Fundacja Pięć Plus (podgląd)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--granat:#073462;--zielen:#124429;--burgund:#451E3E;--zolty:#FEAC32;--blekit:#DBE9F4;--papier:#FEFBF7;--tekst:#1F2336}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Lato,Arial,sans-serif;font-size:18px;line-height:1.5;color:var(--tekst);background:var(--papier);overflow-x:hidden}
+img{display:block;max-width:100%}
+p,li{text-wrap:pretty}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+.todo{outline:2px dashed var(--zolty);outline-offset:3px}
+
+header{background:var(--granat);color:#fff;padding:18px 0 40px}
+header .logo{height:34px;width:auto}
+header h1{font-weight:900;font-size:clamp(2rem,9vw,2.6rem);line-height:1.08;margin-top:34px;text-wrap:balance}
+header .reka{font-family:Caveat,cursive;font-weight:700;color:var(--zolty);font-size:clamp(1.5rem,6.6vw,1.9rem);line-height:1.1;margin-top:8px;transform:rotate(-1.5deg);transform-origin:left}
+header .lead{margin-top:18px;font-size:1.05rem;color:var(--blekit)}
+
+#kto{padding:34px 0 10px}
+.osoba{border-radius:18px;overflow:hidden;background:#fff;border:2px solid var(--granat);margin-bottom:26px}
+.osoba .foto{aspect-ratio:4/3;width:100%;object-fit:cover;object-position:50% 22%}
+.osoba .foto--brak{aspect-ratio:4/3;background:var(--blekit);display:flex;align-items:center;justify-content:center;font-family:Caveat,cursive;font-weight:700;font-size:1.6rem;color:var(--granat);text-align:center;padding:20px}
+.osoba .tresc{padding:18px 18px 20px}
+.osoba h2{font-weight:900;font-size:1.45rem;line-height:1.15;color:var(--granat)}
+.osoba .rola{margin-top:6px;font-size:1rem;color:#4a5160}
+.osoba .opis{margin-top:12px}
+.cena{display:flex;align-items:baseline;gap:8px;margin-top:16px;color:var(--granat)}
+.cena b{font-weight:900;font-size:2.2rem;line-height:1}
+.cena span{font-size:1rem}
+.btn{display:block;width:100%;margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--zolty);color:var(--granat);font-weight:900;font-size:1.1rem;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+#jak{background:var(--zielen);color:#fff;padding:34px 0 38px;border-radius:22px 22px 0 0;margin-top:14px}
+#jak h2,#termin h2{font-weight:900;font-size:1.6rem;line-height:1.15}
+#jak ol{list-style:none;counter-reset:k;margin-top:18px}
+#jak li{counter-increment:k;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
+#jak li:first-child{border-top:0}
+#jak li::before{content:counter(k);font-family:Caveat,cursive;font-weight:700;font-size:2rem;line-height:1;color:var(--zolty)}
+#jak .fakty{margin-top:18px;font-weight:700;color:var(--zolty)}
+
+#termin{background:var(--burgund);color:#fff;padding:34px 0 40px;border-radius:22px 22px 0 0;margin-top:-22px}
+#termin p{margin-top:10px;color:#f1e6ee}
+.kalendarz{margin-top:20px;min-height:300px;border-radius:14px;border:2px dashed var(--zolty);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Caveat,cursive;font-weight:700;font-size:1.6rem;color:var(--zolty)}
+
+footer{background:var(--granat);color:var(--blekit);padding:22px 0 30px;font-size:.95rem}
+footer a{color:var(--zolty);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img class="logo" src="../../assets/logo-5plus-zloto.webp" alt="Fundacja Pięć Plus" width="124" height="34">
+    <h1>Konsultacje indywidualne</h1>
+    <!-- DO POPRAWY PIOTRA -->
+    <p class="reka">godzina rozmowy o Twojej nauce</p>
+    <!-- DO POPRAWY PIOTRA -->
+    <p class="lead">[Jedno–dwa zdania: z czym przyjść na konsultację. Tekst Piotra.]</p>
+  </div>
+</header>
+
+<main>
+<section id="kto">
+  <div class="wrap">
+
+    <article class="osoba">
+      <img class="foto" src="../../assets/piotr-fotel.webp" alt="Piotr Starzyński" width="600" height="622" loading="eager">
+      <div class="tresc">
+        <h2>Piotr Starzyński</h2>
+        <p class="rola">Prezes Fundacji Pięć Plus, autor kursów Szybkie czytanie i Pogotowie koncentracji</p>
+        <!-- DO POPRAWY PIOTRA -->
+        <p class="opis">[W czym pomoże Piotr: tekst Piotra.]</p>
+        <p class="cena"><b>500 zł</b><span>za godzinę</span></p>
+        <a class="btn todo" href="#termin" data-todo="konsultacja-piotr-500: link do oferty WTL albo kalendarza">Umów konsultację</a>
+      </div>
+    </article>
+
+    <article class="osoba">
+      <div class="foto--brak todo" data-todo="zdjęcie osoby z fundacji">tu zdjęcie osoby<br>z fundacji</div>
+      <div class="tresc">
+        <h2>Konsultacja z osobą z fundacji</h2>
+        <p class="rola todo" data-todo="imię i rola osoby z fundacji">[Imię, rola w fundacji]</p>
+        <!-- DO POPRAWY PIOTRA -->
+        <p class="opis">[W czym pomoże: tekst Piotra.]</p>
+        <p class="cena"><b>300 zł</b><span>za godzinę</span></p>
+        <a class="btn todo" href="#termin" data-todo="konsultacja-fundacja-300: link do oferty WTL albo kalendarza">Umów konsultację</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="jak">
+  <div class="wrap">
+    <h2>Jak to wygląda</h2>
+    <ol>
+      <!-- DO POPRAWY PIOTRA (kolejność zależy od wybranego przepływu: płatność → termin) -->
+      <li><p>Wybierasz konsultację i płacisz.</p></li>
+      <li><p>Dostajesz link do kalendarza i rezerwujesz termin.</p></li>
+      <li><p>Spotykamy się online.</p></li>
+    </ol>
+    <p class="fakty">Online · 60 minut</p>
+  </div>
+</section>
+
+<section id="termin">
+  <div class="wrap">
+    <h2>Umów termin</h2>
+    <!-- DO POPRAWY PIOTRA -->
+    <p>[Zdanie o terminach i odwołaniu: tekst Piotra.]</p>
+    <div class="kalendarz todo" data-todo="osadzenie kalendarza Google (appointment schedule) albo przekierowanie po płatności">tu kalendarz rezerwacji</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Fundacja Pięć Plus · <a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a> · <a href="tel:+48578205805">578 205 805</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
