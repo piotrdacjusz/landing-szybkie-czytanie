@@ -4,3 +4,8 @@
 *.zip
 .env*
 node_modules/
+
+# robocze, nie na Pages (28.12: wypięte po przypadkowym commicie ee56afe)
+_wzorzec-leadpages-2025/
+assets/og-sc.jpg
+podglad/*/zrzuty/
