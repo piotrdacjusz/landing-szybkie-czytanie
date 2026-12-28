@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  TWOJA WŁASNA INTELIGENCJA — PODGLĄD v3-klon (28.12.2026: v3 + poprawki grafik wg uwag klona G1–G11, piaskownica klon-test; v3 bez zmian do porównania). Baza v3 (23.12.2026, v2 + blok dowodu z landingu SC BF, opinie jako przerywniki, zdjęcie z zajęć; zdania tylko z istniejących tekstów), kampania noworoczna 2027: Szybkie czytanie + Pogotowie koncentracji, 297 zł.
+  TWOJA WŁASNA INTELIGENCJA — PODGLĄD v3-klon (28.12.2026: copy v2 klona z arkusz/02-wersja-klona-v2.md §B, luki jako żółte <mark class="luka">; v3 + poprawki grafik wg uwag klona G1–G11, piaskownica klon-test; v3 bez zmian do porównania). Baza v3 (23.12.2026, v2 + blok dowodu z landingu SC BF, opinie jako przerywniki, zdjęcie z zajęć; zdania tylko z istniejących tekstów), kampania noworoczna 2027: Szybkie czytanie + Pogotowie koncentracji, 297 zł.
   Teksty: 02 Fundacja Pięć Plus/kampanie/sc-pk-nowy-rok-2027/19-teksty-kampanii-do-akceptu.md §0–§1 (słowo w słowo).
   Baza: index-bf-trzy.html + styles-trzy.css (v9). PODGLĄD: bez piksela Meta, Clarity, GTM i okna zgody; noindex.
   Przyciski: oferta pakietu w WTL jeszcze nie istnieje → href="#cena", data-todo.
@@ -234,6 +234,28 @@ section[id],#tt{scroll-margin-top:84px}
 #o-mnie .o-mnie-foto img{border-radius:var(--r-card)}
 /* G10: ciemniejsza kreska mózgu */
 #dwa .twi-ik{filter:brightness(.62) saturate(1.4)}
+/* ---- copy v2 klona (28.12): luki, test w dwóch kartach, dowód 18 książek ---- */
+.luka-p{margin-top:12px;line-height:1.55}
+mark.luka{background:#FFE14D;color:#1F2336;font-family:'Lato',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:0;padding:3px 7px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.twi-test{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;width:100%}
+.twi-test p{font-weight:700;color:#fff;font-size:1.05rem}
+.twi-test-btn{display:inline-block;border:2px solid var(--zloto);color:var(--zloto);font-weight:900;border-radius:999px;padding:10px 18px;text-decoration:none}
+#test{padding-top:40px}
+.klon-pierwszy{margin-top:0}
+.klon-pytanie{margin-top:26px}
+.klon-krok2{margin-top:34px;font-weight:700}
+#tt2{margin-top:16px}
+#tt2 .tt-nak .btn{text-decoration:none}
+.klon-dowod .dowod-18{max-width:560px;margin:0 auto 18px;font-weight:900;font-size:clamp(1.3rem,5.6vw,1.7rem);line-height:1.22;color:var(--las);text-wrap:balance}
+.klon-maly{margin-top:14px;font-size:.88rem;line-height:1.45;color:#5B6878}
+.dark-zone .klon-maly{color:rgba(255,255,255,.7)}
+.twi-karta .klon-maly{color:#5B6878;margin-top:10px}
+.klon-bo{margin-top:14px;font-weight:900;font-size:1.08rem;line-height:1.3;color:var(--las)}
+#sceptyk .klon-stoper{margin-top:22px}
+.klon-final{margin:16px auto 0;max-width:34em;font-weight:700;line-height:1.5;color:rgba(255,255,255,.9);text-wrap:balance}
+.klon-final span{white-space:nowrap}
+#koniec .btn-kup{margin-top:20px}
+#o-mnie .loga-blok{margin-top:26px}
 </style>
 </head>
 <body>
@@ -257,122 +279,28 @@ section[id],#tt{scroll-margin-top:84px}
 <main id="tresc">
 <span id="top"></span>
 
-<!-- ============================================================ 1. HERO (B1 + B2 + nazwa, hasło, cena) -->
+<!-- ============================================================ 1. OTWARCIE (klon v2 §1) -->
 <section class="hero dark-zone" aria-label="Twoja Własna Inteligencja">
   <div class="wrap hero-inner">
-    <h1 class="twi-h1"><span>Możesz jak zawsze się na siebie wkurzać,</span><span>że nic nie idzie do przodu,</span><span>że oglądam za dużo seriali,</span><span>że znowu zbyt często siedzę na telefonie.</span></h1>
-    <p class="twi-b2">Albo opanować żelazne skupienie i szybkie czytanie. To łatwe i przyjemne, a ja Cię poprowadzę.</p>
+    <h1 class="twi-h1"><span>W 2025 przeczytam 50 książek.</span><span>W 2026 przeczytam 50 książek.</span><span>W 2027 przeczytam 50 książek.</span></h1>
+    <p class="twi-b2">Możesz jak zawsze się na siebie wkurzać, że nic nie idzie do przodu, albo małymi kroczkami zmienić wszystko u siebie na lepsze. I ja Cię poprowadzę.</p>
     <p class="twi-nazwa"><b>Twoja Własna Inteligencja</b><span class="haslo">czytaj szybko i w pełnym skupieniu</span></p>
     <p class="twi-linijka">2 kursy · 21 dni · jedna lekcja dziennie</p>
     <div class="twi-kup">
       <p class="cena">297<small> zł</small><i>do 31.01, 23:59</i></p>
       <a class="btn-kup" data-cta="hero" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
     </div>
+    <div class="twi-test"><p>Nie wierzysz? Zrób prosty test.</p><a class="twi-test-btn" href="#test">Kliknij i sprawdź</a></div>
     <figure class="hero-foto"><picture><source media="(max-width:600px)" srcset="assets/klon/hero-stos-4x5.webp" width="1080" height="1350"><img src="assets/klon/hero-stos-p1008681.webp" width="1080" height="720" alt="Piotr Starzyński uśmiechnięty obok wysokiego stosu książek" fetchpriority="high"></picture></figure>
   </div>
 </section>
 
-<!-- ============================================================ 2. LUSTRO (B3) -->
-<section class="band twi formats" id="lustro" aria-label="Lustro">
-  <div class="wrap">
-    <h2 class="twi-h2">Jak to jest, że na telefonie skupisz się w każdych warunkach, a do książki potrzebujesz ciszy, spokoju i czasu?</h2>
-    <figure class="foto foto-full klon-lustro"><img src="assets/klon/piotr-biurko-bez-choinki.webp" width="620" height="775" alt="Piotr Starzyński przy biurku z telefonem w dłoniach" loading="lazy"></figure>
-    <p class="twi-reka">Teraz najtrudniej się skupić. Siedzisz 8 godzin, a masz wrażenie, że nic nie posuwasz do przodu.</p>
-  </div>
-</section>
-
-<!-- ============================================================ 3. NÓŻ (B4) -->
-<section class="band twi granat dark-zone" id="noz" aria-label="Nóż">
-  <div class="wrap">
-    <h2 class="twi-h2">Możesz dalej się oszukiwać, że w tym roku to już na pewno znajdziesz czas na czytanie.</h2>
-    <p class="twi-zolta">Albo możesz sprawić, że w tym samym czasie przeczytasz pięć razy więcej książek.</p>
-  </div>
-</section>
-
-<div class="stoper-band"><figure class="stoper"><blockquote>Efekt jest taki, że od stycznia do połowy marca <mark>przeczytałem 18 książek</mark> i 52 książki w roku nie będą raczej stanowić wyzwania.</blockquote><figcaption><span class="gw">★★★★★</span> Aleksander Konieczny</figcaption></figure></div>
-
-<!-- ============================================================ 4. DLACZEGO DWA KURSY (B5) -->
-<section class="band twi krem2" id="dwa" aria-label="Dwa kursy">
-  <div class="wrap">
-    <img class="twi-ik" src="assets/ikony/mozg-sztanga-zolty.webp" width="240" height="240" alt="" loading="lazy">
-    <h2 class="twi-h2">Najbardziej ze wszystkiego brakuje Ci skupienia.</h2>
-    <p class="twi-p">Aplikacje rozbijają je w pył algorytmami i niekończącym się scrollem. Są na to metody i zebrałem je wszystkie w formie <span style="white-space:nowrap">5-minutowych</span> filmików.</p>
-    <div class="dwa">
-      <div class="dwa-k"><img src="../../assets/mockup-sc-przezroczysty.webp" width="1080" height="1080" alt="Kurs Szybkie Czytanie Online na monitorze i telefonie oraz skrypt" loading="lazy"><b>Szybkie czytanie</b></div>
-      <span class="dwa-plus" aria-hidden="true">+</span>
-      <div class="dwa-k"><img src="assets/klon/makieta-pk-przezroczysta.webp" width="900" height="900" alt="Kurs Pogotowie Koncentracji na monitorze i telefonie oraz skrypt" loading="lazy"><b>Pogotowie koncentracji</b></div>
-    </div>
-    <p class="twi-reka">Szybkie czytanie i Pogotowie koncentracji to dwa filary Twojej Własnej Inteligencji.</p>
-  </div>
-</section>
-
-<!-- ============================================================ 4b. DOWÓD (bez nowych zdań: blok z landingu SC BF index-bf-trzy.html) -->
-<section class="band twi formats" id="dowod" aria-label="Pracowałem dla największych">
-  <div class="wrap">
-    <div class="loga-blok">
-      <p class="loga-h loga-h--hand">I chociaż pracowałem dla największych,</p>
-      <div class="partner-row logo-row">
-        <div class="partner"><span class="plogo"><img src="../../assets/loga/allegro.webp" alt="Allegro" loading="lazy"></span></div>
-        <div class="partner"><span class="plogo"><img src="../../assets/loga/rossmann.webp" alt="Rossmann" loading="lazy"></span></div>
-        <div class="partner"><span class="plogo"><img src="../../assets/loga/tvp.png" alt="Telewizja Polska" loading="lazy"></span></div>
-        <div class="partner"><span class="plogo"><img src="../../assets/loga/google.webp" alt="Google" loading="lazy"></span></div>
-        <div class="partner"><span class="plogo"><img src="../../assets/loga/kruk.webp" alt="KRUK S.A." loading="lazy"></span></div>
-        <div class="partner"><span class="plogo plogo-sn"><img src="../../assets/loga/godlo-rp.png" alt="Godło Rzeczypospolitej Polskiej" loading="lazy"><b>Sąd<br>Najwyższy</b></span></div>
-      </div>
-      <p class="loga-pod">najbardziej chciałbym<br>nauczyć szybko czytać Ciebie.</p>
-    </div>
-
-    <div class="slot-duo">
-      <figure class="slot-kor"><img src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Krużganek klasztoru wypełniony uczestnikami warsztatu przy długich stołach" loading="lazy"><figcaption>Na 20-osobowy warsztat przyszło 80 osób. Musieliśmy wyjść na korytarz.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 5. SUPERMOC (B6) -->
-<section class="band twi listen dark-zone" id="supermoc" aria-label="Supermoc">
-  <div class="wrap">
-    <h2 class="twi-h2">Kiedy wszyscy mówią o nowych modelach sztucznej inteligencji, ja polecam Ci zainwestować w Twoją Własną Inteligencję.</h2>
-    <p class="twi-p">Rady dotyczące AI są przestarzałe po kilku dniach. Zmieniają się modele, systemy, tokeny, prompty i instrukcje. Twoja własna inteligencja się nie zmieni. Im więcej przeczytasz książek, tym będziesz mądrzejszy.</p>
-    <figure class="foto foto-full klon-supermoc"><img src="assets/klon/supermoc-twi-kartka-45.8.webp" width="1080" height="1080" alt="Piotr Starzyński w fotelu trzyma kartkę z napisem Twoja Własna Inteligencja" loading="lazy"></figure>
-    <p class="twi-zolta">W świecie, gdzie każdy jest rozproszony, Twoją przewagą może być umiejętność skupienia na zawołanie. Praca głęboka na pstryknięcie.</p>
-    <p class="twi-p">Czytając szybko, jesteś w stanie szybciej pracować ze sztuczną inteligencją i sprawdzać to, co wygenerowała. Żeby na przykład nie wysyłać komuś bzdur.</p>
-  </div>
-</section>
-
-<div class="stoper-band"><figure class="stoper"><blockquote>Kurs dodatkowo jest bardzo przyjemny, <mark>aż chce się po każdej zakończonej lekcji przechodzić do kolejnej</mark>.</blockquote><figcaption><span class="gw">★★★★★</span> Michal Franka</figcaption></figure></div>
-
-<!-- ============================================================ 6. CO BĘDZIESZ UMIEĆ (B7, trasa) -->
-<section class="band twi formats" id="umiesz" aria-label="Co będziesz umieć">
-  <div class="wrap">
-    <div class="route" id="route">
-      <div class="route-line" aria-hidden="true"><span id="routeFill"></span></div>
-      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/stoper.webp" width="240" height="240" alt="" loading="lazy"><p><b>Po kwadransie:</b> czytasz w skupieniu dwa razy szybciej.</p></article>
-      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/dlon-wskazuje.webp" width="240" height="240" alt="" loading="lazy"><p><b>Za 3 dni:</b> czytasz ze wskaźnikiem i masz 20% mniej aktywnego czasu na ekranie.</p></article>
-      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/oko-otwarte.webp" width="240" height="240" alt="" loading="lazy"><p><b>Za 10 dni:</b> rzut oka na stronę i wiesz, o czym jest; rozkładasz sobie bloki w pracy pod Twoją energię.</p></article>
-      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/ksiazki-stos.webp" width="240" height="240" alt="" loading="lazy"><p><b>Za 21 dni:</b> masz nawyk sięgania po książkę, czytasz trzy razy więcej, robisz rzeczy ważne, a nie tylko pilne.</p></article>
-    </div>
-    <figure class="foto foto-full twi-zajecia"><img src="assets/klon/zajecia-biuro-przyciete.webp" width="760" height="570" alt="Uczniowie ćwiczą w biurze Fundacji Pięć Plus podczas Szkoły Letniej" loading="lazy"><figcaption class="hand-cap hand-cap--m">Jeśli ósmoklasiści są w stanie nauczyć się ze mną szybkiego czytania w 4 godziny, <span class="podkr">to Ty też.</span></figcaption></figure>
-  </div>
-</section>
-
-<!-- ============================================================ 7. MAŁE KROKI (B8) -->
-<section class="band twi granat dark-zone" id="kroki" aria-label="Małe kroki">
-  <div class="wrap">
-    <h2 class="twi-h2">Dostajesz maila z krokami, co masz zrobić w poszczególne dni, a jak Ci się nie uda, jest program naprawczy.</h2>
-    <p class="twi-p">Nie musisz się nad niczym zastanawiać, tylko otworzyć telefon na chwilę codziennie.</p>
-    <figure class="twi-foto-pol"><img src="assets/piotr-metronom.webp" width="1000" height="807" alt="Piotr Starzyński z metronomem pokazuje telefon z uruchomionym kursem" loading="lazy"></figure>
-    <p class="twi-zolta">A jak nie zrobisz dziś, to się nic nie stanie. A jak nie zrobisz 6 dni pod rząd, i tak dostaniesz opcję, żeby łatwo i szybko wrócić na wyzwanie.</p>
-  </div>
-</section>
-
-<div class="stoper-band"><figure class="stoper"><blockquote>Dzięki tym zajęciom <mark>książki już nie będą się kurzyć na półce</mark>.</blockquote><figcaption><span class="gw">★★★★★</span> Renata Woś</figcaption></figure></div>
-
-<!-- ============================================================ 8. TEST TEMPA (z landingu v9, bez zmian w działaniu) -->
+<!-- ============================================================ 2. TEST TEMPA, KROK 1 (klon v2 §2; krok 2 w sekcji „Dlaczego razem”) -->
 <section class="join band" id="test" aria-label="Zmierz swoje tempo">
   <div class="wrap">
     <h2 class="sec-title">Zmierz swoje tempo</h2>
     <p class="sec-lead">Kliknij start i przeczytaj krótki tekst. Zmierzę Twoje tempo. Całość zajmie mniej niż minutę.</p>
-    <!-- v9: test tempa na stronie zamiast filmu (pomysł Piotra 24.11.2026); film: youtube 8WkXBZ-DTpw -->
+    <p class="luka-p"><mark class="luka">LUKA: tekst testu 1 pisze Piotr (ok. 60 słów). W teście stoi roboczy tekst z v3.</mark></p>
     <style>
     .tt{margin-top:22px;background:#fff;border-radius:var(--r-card,16px);box-shadow:0 18px 40px rgba(18,68,41,.16);border-top:6px solid var(--las);padding:18px 18px 22px;max-width:620px;scroll-margin-top:84px}
     .tt-top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--las)}
@@ -412,9 +340,8 @@ section[id],#tt{scroll-margin-top:84px}
     #test .notice li .tt-v{color:var(--las)}
     @media (prefers-reduced-motion:reduce){.tt-e{animation:none}.tt-pas i{transition:none}}
     </style>
-
     <div class="tt" id="tt" aria-live="polite">
-      <div class="tt-top"><span>Test tempa czytania</span><span class="tt-krok" id="ttKrok">Krok 1 z 2</span></div>
+      <div class="tt-top"><span>Test tempa czytania</span><span class="tt-krok">Krok 1 z 2</span></div>
 
       <div class="tt-e" data-e="start">
         <div class="tt-txt mgla" id="ttTxt1"><p></p>
@@ -437,7 +364,60 @@ section[id],#tt{scroll-margin-top:84px}
           <div class="tt-pas ty"><span>Ty</span><i data-w="0" id="ttPasTy"></i><b id="ttPasTyL">0</b></div>
         </div>
         <p class="tt-opis" id="ttOpis1"></p>
+        <p class="tt-ost" id="ttPrzypis1"></p>
         <div class="tt-dol"><button class="btn btn-primary" type="button" id="ttDalej">Teraz szybciej. Poprowadzę Twój wzrok</button></div>
+      </div>
+    </div>
+
+    <aside class="notice" aria-label="Wynik">
+      <p class="notice-h" id="ttNh">Twój wynik</p>
+      <ul>
+        <li style="--sa:var(--mech)"><span class="dotmark" aria-hidden="true"></span><span>Średnia czytania to 126 słów na minutę.</span></li>
+        <li style="--sa:#073462"><span class="dotmark" aria-hidden="true"></span><span id="ttN1">Twoje tempo: <span class="tt-v">zrób test powyżej</span></span></li>
+        <li style="--sa:#073462"><span class="dotmark" aria-hidden="true"></span><span id="ttN2">Z prowadzeniem wzroku: <span class="tt-v">krok 2 testu</span></span></li>
+        <li style="--sa:var(--las)"><span class="dotmark" aria-hidden="true"></span><span id="ttN3">Zrozumienie: <span class="tt-v">dwa pytania w teście</span></span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ 3. SCENA Z ZAJĘĆ (klon v2 §3) -->
+<section class="band twi formats" id="lustro" aria-label="Scena z zajęć">
+  <div class="wrap">
+    <p class="twi-p klon-pierwszy">Od 2013 roku prowadzę warsztaty z czytania i zawsze pytam, co przeszkadza czytać więcej. Przed COVID-em słyszałem: „nie mam czasu”. Dziś słyszę: „wieczorem nie mam siły zebrać się do książki”.</p>
+    <p class="luka-p"><mark class="luka">LUKA: scena z sali. Jedno prawdziwe zdanie Piotra z zajęć.</mark></p>
+    <figure class="foto foto-full klon-lustro"><img src="assets/klon/piotr-biurko-bez-choinki.webp" width="620" height="775" alt="Piotr Starzyński przy biurku z telefonem w dłoniach" loading="lazy"></figure>
+    <p class="twi-reka">Teraz najtrudniej się skupić.</p>
+    <p class="twi-p">Aplikacje rozbijają skupienie w pył algorytmami i niekończącym się scrollem.</p>
+    <p class="twi-p">Jeśli w ogóle nie wyobrażasz sobie, że siadasz w skupieniu do książki i ją czytasz, to nie jest Twoja wina.</p>
+    <h2 class="twi-h2 klon-pytanie">Jak to jest, że na telefonie skupisz się w każdych warunkach, a do książki potrzebujesz ciszy i spokoju?</h2>
+  </div>
+</section>
+
+<!-- ============================================================ 4. DLACZEGO RAZEM + KROK 2 TESTU (klon v2 §4, bez powiadomienia) -->
+<section class="band twi krem2" id="dwa" aria-label="Dlaczego razem">
+  <div class="wrap">
+    <img class="twi-ik" src="assets/ikony/mozg-sztanga-zolty.webp" width="240" height="240" alt="" loading="lazy">
+    <h2 class="twi-h2">Najbardziej ze wszystkiego brakuje Ci skupienia.</h2>
+    <p class="twi-p">Szybkie czytanie wymaga skupienia, wymaga ćwiczenia i wymaga podejścia do czytania w trochę inny sposób. Bo choć brzmi to dziwnie, im szybciej czytasz, tym łatwiej Ci się skupić na tekście.</p>
+    <p class="twi-p">Na rozbite skupienie są metody i zebrałem je w formie <span style="white-space:nowrap">5-minutowych</span> filmików. U nas kryterium było proste: pokazujemy Ci tylko te metody, które ktoś w biurze zaakceptował jako swoje. Nie, że przez pół roku się spiął. Tylko po prostu stosuje do dziś.</p>
+    <div class="dwa">
+      <div class="dwa-k"><img src="../../assets/mockup-sc-przezroczysty.webp" width="1080" height="1080" alt="Kurs Szybkie Czytanie Online na monitorze i telefonie oraz skrypt" loading="lazy"><b>Szybkie czytanie</b></div>
+      <span class="dwa-plus" aria-hidden="true">+</span>
+      <div class="dwa-k"><img src="assets/klon/makieta-pk-przezroczysta.webp" width="900" height="900" alt="Kurs Pogotowie Koncentracji na monitorze i telefonie oraz skrypt" loading="lazy"><b>Pogotowie koncentracji</b></div>
+    </div>
+    <p class="twi-p">Pogotowie koncentracji pomaga usiąść do książki, a Szybkie czytanie pomaga przy niej zostać. Dlatego w pakiecie są dwa kursy.</p>
+    <p class="twi-reka">Czytaj szybko i w pełnym skupieniu.</p>
+
+    <p class="twi-p klon-krok2" id="krok2">Sprawdź na sobie: drugi tekst o podobnej długości, tym razem z prowadzeniem wzroku.</p>
+    <p class="luka-p"><mark class="luka">LUKA: tekst testu 2 pisze Piotr. W teście stoi roboczy tekst z v3.</mark></p>
+    <div class="tt" id="tt2" aria-live="polite">
+      <div class="tt-top"><span>Test tempa czytania</span><span class="tt-krok">Krok 2 z 2</span></div>
+
+      <div class="tt-e" data-e="czeka">
+        <div class="tt-txt mgla"><p id="ttTxt2a"></p>
+          <div class="tt-nak"><p class="tt-nota">Najpierw zmierz swoje tempo w kroku 1.</p><a class="btn btn-primary" href="#test">Przejdź do kroku 1</a></div>
+        </div>
       </div>
 
       <div class="tt-e" data-e="pro" hidden>
@@ -463,20 +443,10 @@ section[id],#tt{scroll-margin-top:84px}
         <p class="tt-ost"><button type="button" id="ttZnowu">Zrób test jeszcze raz</button></p>
       </div>
     </div>
-
-    <aside class="notice" aria-label="Wynik">
-      <p class="notice-h" id="ttNh">Twój wynik</p>
-      <ul>
-        <li style="--sa:var(--mech)"><span class="dotmark" aria-hidden="true"></span><span>Średnia czytania to 126 słów na minutę.</span></li>
-        <li style="--sa:#073462"><span class="dotmark" aria-hidden="true"></span><span id="ttN1">Twoje tempo: <span class="tt-v">zrób test powyżej</span></span></li>
-        <li style="--sa:#073462"><span class="dotmark" aria-hidden="true"></span><span id="ttN2">Z prowadzeniem wzroku: <span class="tt-v">krok 2 testu</span></span></li>
-        <li style="--sa:var(--las)"><span class="dotmark" aria-hidden="true"></span><span id="ttN3">Zrozumienie: <span class="tt-v">dwa pytania w teście</span></span></li>
-      </ul>
-    </aside>
-
     <script>
+    /* v3-klon copy v2: krok 1 pod hero (#tt), krok 2 w sekcji „Dlaczego razem” (#tt2); jedna logika, dwie karty */
     (function(){
-      var d=document,$=function(i){return d.getElementById(i)},box=$('tt');
+      var d=document,$=function(i){return d.getElementById(i)},box=$('tt'),box2=$('tt2');
       var T1='Większość dorosłych czyta w tempie wyniesionym z podstawówki. Przestaliśmy czytać na głos, ale w głowie dalej słyszymy każde słowo. Ten wewnętrzny lektor najbardziej spowalnia czytanie. Oko potrafi objąć kilka słów naraz, a mózg rozumie je szybciej, niż zdążymy je wymówić. Wystarczy kilka ćwiczeń, żeby wzrok zaczął łapać całe grupy słów.';
       var T2='Czytanie to nie wyścig, tylko sposób patrzenia. Kiedy wzrok idzie równo za wskaźnikiem, przestaje się cofać i wracać do tych samych słów. Każdy powrót to stracona sekunda, a w całej książce takich sekund są tysiące. Wskaźnik uczy oko rytmu, a rytm daje spokój i skupienie. Dlatego w kursie zaczynamy właśnie od prowadzenia wzroku, zanim przejdziemy do szerszego pola widzenia.';
       var P={1:[['Wewnętrzny lektor, którego słyszymy w głowie',1],['Za mała czcionka w książkach',0],['Czytanie wieczorem, przy zmęczeniu',0]],
@@ -484,17 +454,20 @@ section[id],#tt{scroll-margin-top:84px}
       var KS=68250, S={wpm:0,wz:0,ok:0}, t0=0, slow1=T1.split(/\s+/).length;
       function cl(){try{if(typeof window.clarity==='function')window.clarity.apply(null,arguments)}catch(e){}}
       function ksiazki(w){return Math.max(1,Math.round(w*20*365/KS))}
+      function minuty(w){return Math.max(1,Math.round(50*KS/365/w))}
+      function slowa(n){var j=n%10,d=n%100;return j>=2&&j<=4&&(d<12||d>14)?'słowa':'słów'}
       function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
-      function pokaz(e,krok){
-        box.querySelectorAll('.tt-e').forEach(function(x){x.hidden=x.getAttribute('data-e')!==e});
-        if(krok)$('ttKrok').textContent=krok;
-        var r=box.getBoundingClientRect(); if(r.top<0||r.top>innerHeight*.4)box.scrollIntoView({behavior:'smooth',block:'start'});
+      function pokaz(e,przewin){
+        var el=d.querySelector('.tt [data-e="'+e+'"]'),c=el.closest('.tt');
+        c.querySelectorAll('.tt-e').forEach(function(x){x.hidden=x.getAttribute('data-e')!==e});
+        if(przewin===false)return;
+        var r=c.getBoundingClientRect(); if(r.top<0||r.top>innerHeight*.4)c.scrollIntoView({behavior:'smooth',block:'start'});
       }
       function licz(el,cel){var st=performance.now();(function a(){var p=Math.min(1,(performance.now()-st)/900);el.textContent=fmt(Math.round(cel*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(a)})()}
       function pasy(scope){var m=0;scope.querySelectorAll('.tt-pas i').forEach(function(i){m=Math.max(m,+i.getAttribute('data-w'))});
         requestAnimationFrame(function(){scope.querySelectorAll('.tt-pas i').forEach(function(i){i.style.width=(100*(+i.getAttribute('data-w'))/m)+'%'})})}
       function odpowiedzi(n,po){
-        var b=box.querySelector('[data-pyt="'+n+'"]');b.innerHTML='';
+        var b=d.querySelector('.tt [data-pyt="'+n+'"]');b.innerHTML='';
         P[n].slice().sort(function(){return Math.random()-.5}).forEach(function(o){
           var x=d.createElement('button');x.type='button';x.textContent=o[0];
           x.onclick=function(){b.querySelectorAll('button').forEach(function(y){y.disabled=true});x.classList.add(o[1]?'ok':'zle');
@@ -503,6 +476,8 @@ section[id],#tt{scroll-margin-top:84px}
           b.appendChild(x)});
       }
       $('ttTxt1').querySelector('p').textContent=T1;
+      $('ttTxt2a').textContent=T2;
+      $('ttPrzypis1').textContent='Liczymy książkę jako '+fmt(KS)+' słów.';
       $('ttStart').onclick=function(){
         $('ttTxt1').classList.remove('mgla');$('ttNak').hidden=true;$('ttStopBox').hidden=false;$('ttZaSzybko').hidden=true;
         box.scrollIntoView({behavior:'smooth',block:'start'});t0=performance.now();cl('event','test_start')};
@@ -511,18 +486,17 @@ section[id],#tt{scroll-margin-top:84px}
         if(s<6||w>1200){$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;$('ttZaSzybko').hidden=false;cl('event','test_za_szybko');return}
         S.wpm=Math.max(60,Math.min(900,w));odpowiedzi(1,wynik1);pokaz('pyt1');cl('event','test_przeczytane')};
       function wynik1(){
-        pokaz('wyn1','Krok 1 z 2');
+        pokaz('wyn1');
         var w=S.wpm,sc=box.querySelector('[data-e="wyn1"]');licz($('ttWpm'),w);
         $('ttPasTy').setAttribute('data-w',w);$('ttPasTyL').textContent=fmt(w);pasy(sc);
-        var por=w>140?'To więcej niż średnia. ':w<112?'To trochę mniej niż średnia, i to jest dobra wiadomość: tu najłatwiej o duży skok. ':'To mniej więcej średnia. ';
-        $('ttOpis1').innerHTML=por+'Czytając 20 minut dziennie w tym tempie, przeczytasz około <b>'+ksiazki(w)+' książek w roku</b>.';
+        $('ttOpis1').innerHTML='Czytasz <b>'+fmt(w)+' '+slowa(w)+' na minutę</b>. Przy 20 minutach dziennie to około <b>'+ksiazki(w)+' książek w roku</b>. Na 50 książek potrzebujesz około <b>'+minuty(w)+' minut dziennie</b>.';
         $('ttN1').innerHTML='Twoje tempo: <span class="tt-v">'+fmt(w)+' słów na minutę</span>';
         cl('event','test_wynik');cl('set','tempo_test',w<126?'<126':w<200?'126-199':w<300?'200-299':'300+')}
       $('ttDalej').onclick=function(){
         S.wz=Math.min(1000,Math.max(250,Math.round(S.wpm*1.5)));
         $('ttProOpis').innerHTML='Poprowadzę Twój wzrok w tempie <b>'+fmt(S.wz)+' słów na minutę</b>, półtora raza szybciej niż Twoje. Patrz tylko na żółte podświetlenie i nie wracaj wzrokiem.';
         $('ttTxt2').innerHTML=T2.split(' ').map(function(x){return '<span>'+x+'</span>'}).join(' ');
-        $('ttProBox').hidden=false;pokaz('pro','Krok 2 z 2')};
+        $('ttProBox').hidden=false;pokaz('pro',false);d.getElementById('krok2').scrollIntoView({behavior:'smooth',block:'start'})};
       $('ttPro').onclick=function(){
         $('ttProBox').hidden=true;cl('event','test_prowadzenie');
         var sp=$('ttTxt2').querySelectorAll('span'),G=3,ms=G*60000/S.wz,i=0;
@@ -531,7 +505,7 @@ section[id],#tt{scroll-margin-top:84px}
           if(i>=sp.length){setTimeout(function(){odpowiedzi(2,wynik2);pokaz('pyt2')},500);return}
           i+=G;setTimeout(krok,ms)})()};
       function wynik2(){
-        pokaz('wyn2');var sc=box.querySelector('[data-e="wyn2"]'),w=S.wz;licz($('ttWpm2'),w);
+        pokaz('wyn2');var sc=box2.querySelector('[data-e="wyn2"]'),w=S.wz;licz($('ttWpm2'),w);
         sc.querySelector('.ttPasTy2').setAttribute('data-w',S.wpm);sc.querySelector('.ttPasTy2L').textContent=fmt(S.wpm);
         $('ttPasWz').setAttribute('data-w',w);$('ttPasWzL').textContent=fmt(w);pasy(sc);
         $('ttOpis2').innerHTML=(S.ok===2?'Oba pytania trafione, więc zrozumienie zostało na miejscu. ':S.ok===1?'Jedno pytanie z dwóch trafione. Zrozumienie też się ćwiczy. ':'Pytania tym razem nie wyszły. Zrozumienie też się ćwiczy. ')+
@@ -540,14 +514,79 @@ section[id],#tt{scroll-margin-top:84px}
         $('ttN3').innerHTML='Zrozumienie: <span class="tt-v">'+S.ok+' z 2 pytań</span>';
         $('ttNh').textContent='Gratulacje';
         cl('event','test_koniec')}
-      $('ttZnowu').onclick=function(){S={wpm:0,wz:0,ok:0};$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;pokaz('start','Krok 1 z 2')};
+      $('ttZnowu').onclick=function(){S={wpm:0,wz:0,ok:0};$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;pokaz('czeka',false);pokaz('start');box.scrollIntoView({behavior:'smooth',block:'start'})};
     })();
     </script>
 
   </div>
 </section>
 
-<!-- ============================================================ 9. OPINIE (istniejące) -->
+<!-- ============================================================ 5. JEDEN DOWÓD (klon v2 §5: 18 książek na wierzch) -->
+<div class="stoper-band klon-dowod"><h2 class="dowod-18">Aleksander Konieczny od stycznia do połowy marca przeczytał 18 książek.</h2><figure class="stoper"><blockquote>Efekt jest taki, że od stycznia do połowy marca <mark>przeczytałem 18 książek</mark> i 52 książki w roku nie będą raczej stanowić wyzwania.</blockquote><figcaption><span class="gw">★★★★★</span> Aleksander Konieczny</figcaption></figure></div>
+
+<!-- ============================================================ 6. CO DOSTAJESZ: 21 DNI (klon v2 §6) -->
+<section class="band twi formats" id="umiesz" aria-label="Co dostajesz">
+  <div class="wrap">
+    <div class="route" id="route">
+      <div class="route-line" aria-hidden="true"><span id="routeFill"></span></div>
+      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/stoper.webp" width="240" height="240" alt="" loading="lazy"><p><b>Po kwadransie:</b> czytasz w skupieniu dwa razy szybciej.</p></article>
+      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/dlon-wskazuje.webp" width="240" height="240" alt="" loading="lazy"><p><b>Za 3 dni:</b> czytasz ze wskaźnikiem i masz mniej czasu na ekranie.</p></article>
+      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/oko-otwarte.webp" width="240" height="240" alt="" loading="lazy"><p><b>Za 10 dni:</b> rzut oka na stronę i wiesz, o czym jest.</p></article>
+      <article class="krok"><span class="krok-nr" aria-hidden="true"></span><img class="krok-ik" src="assets/ikony/ksiazki-stos.webp" width="240" height="240" alt="" loading="lazy"><p><b>Za 21 dni:</b> masz nawyk sięgania po książkę i robisz rzeczy ważne, a nie tylko pilne.</p></article>
+    </div>
+    <p class="klon-maly">Dwa razy szybciej to średni wynik po pierwszych zajęciach na naszych warsztatach.</p>
+  </div>
+</section>
+
+<div class="stoper-band"><figure class="stoper"><blockquote>Kurs dodatkowo jest bardzo przyjemny, <mark>aż chce się po każdej zakończonej lekcji przechodzić do kolejnej</mark>.</blockquote><figcaption><span class="gw">★★★★★</span> Michal Franka</figcaption></figure></div>
+
+<!-- ============================================================ 7. JAK TO DZIAŁA I ZDJĘCIE RYZYKA (klon v2 §7) -->
+<section class="band twi granat dark-zone" id="kroki" aria-label="Jak to działa">
+  <div class="wrap">
+    <h2 class="twi-h2">Dostajesz maila z krokami, co masz zrobić w poszczególne dni, a jak Ci się nie uda, jest program naprawczy.</h2>
+    <p class="twi-p">Nie musisz się nad niczym zastanawiać, tylko otworzyć telefon na chwilę codziennie.</p>
+    <p class="twi-p">Na początku wystarczy Ci piętnaście minut z kursem i pięć minut gdzieś w drodze, przy okazji.</p>
+    <figure class="twi-foto-pol"><img src="assets/piotr-metronom.webp" width="1000" height="807" alt="Piotr Starzyński z metronomem pokazuje telefon z uruchomionym kursem" loading="lazy"></figure>
+    <p class="twi-zolta">A jak nie zrobisz dziś, to się nic nie stanie. A jak nie zrobisz 6 dni pod rząd, i tak dostaniesz opcję, żeby łatwo i szybko wrócić na wyzwanie.</p>
+    <p class="twi-p">Po 6 dniach przerwy dostajesz ode mnie maila z jedną krótką lekcją z koncentracji.</p>
+    <p class="twi-p"><b>Masz spokojne 30 dni na przetestowanie.</b> Ty piszesz maila, a ja zwracam pieniądze.</p>
+  </div>
+</section>
+
+<div class="stoper-band"><figure class="stoper"><blockquote>Dzięki tym zajęciom <mark>książki już nie będą się kurzyć na półce</mark>.</blockquote><figcaption><span class="gw">★★★★★</span> Renata Woś</figcaption></figure></div>
+
+<!-- ============================================================ 8. OFERTA (klon v2 §8) -->
+<section class="cena band dark-zone" id="cena" aria-label="Cena">
+  <div class="wrap">
+    <h2 class="twi-h2">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</h2>
+    <p class="twi-p">Kompletne wyzwanie (dwa pełne kursy o wartości 1000 złotych i 21 dni moich maili z krokami) to koszt 297 złotych.</p>
+    <p class="twi-p">To nie jest recepta na szczęście. To nie jest cudowny środek. To jest sytuacja, w której dajesz trochę i dostajesz bardzo dużo.</p>
+    <div class="twi-karta">
+      <p class="pasek">do 31.01, 23:59</p>
+      <p class="nazwa">Twoja Własna Inteligencja</p>
+      <div class="cena-nowa">297<small> zł</small></div>
+      <p class="koszyk"><span>297 zł jednorazowo</span> · <span>dostęp na rok</span> · <span>30 dni na zwrot</span> · <span>codzienny mail z krokami</span></p>
+      <p class="klon-bo">Do 31 stycznia, 23:59. Potem ten pakiet znika ze sklepu.</p>
+      <p class="luka-p"><mark class="luka">LUKA „bo”: decyduje Piotr. Wyżej kandydat klona, prawdziwy tylko wtedy, gdy pakiet nie wraca w 2027.</mark></p>
+      <a class="btn-kup" data-cta="cena" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
+      <p class="klon-maly">Osobno kursy kosztują 500 + 500 zł.</p>
+      <a class="tylko-sc" href="#cena" data-todo="link WTL samo SC 247">Tylko szybkie czytanie: 247 zł</a>
+      <p class="platnosci"><span class="blik" aria-label="BLIK">blik</span><span>BLIK, przelew, karta. Wystawiamy faktury.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 9. ŚWIADKOWIE (klon v2 §9) -->
+<section class="story-call band dark-zone" id="sceptyk" aria-label="Świadkowie">
+  <div class="wrap">
+    <h2 class="sec-title">Szybkie czytanie to ściema?</h2>
+    <figure class="stoper klon-stoper"><blockquote>Oczywiście nie jest to żadna cudowna metoda, która zaraz po zakupie pozwoli wam czytać 10x szybciej, ale z tego co już zdążyłem się zorientować, <mark>rzetelny kurs</mark>, pokazujący i ćwiczący szereg sposobów na przyspieszenie czytania (ze zrozumieniem!).</blockquote><figcaption><span class="gw">★★★★★</span> Tomasz Kędra</figcaption></figure>
+    <p class="sec-lead">Daniel Muniowski nie wierzył w szybkie czytanie. Dałem mu kurs do przetestowania. Zobacz, co mówi po nim.</p>
+    <a class="video-frame klon-yt" style="margin-top:22px" href="https://www.youtube.com/watch?v=lJ5wem5Aykg" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: Czy kurs szybkiego czytania działa? Strefa Czytacza"><img src="assets/klon/muniowski-miniatura.webp" width="640" height="360" alt="Daniel Muniowski ze skryptem kursu szybkiego czytania, napis: Czy to działa?" loading="lazy"><span class="klon-play" aria-hidden="true"></span></a>
+    <blockquote class="klon-cytat">Ćwiczeń od dawna nie robię, a i tak pewne rzeczy, których uczyłeś w tym kursie towarzyszą mi do dzisiaj i <mark>różnica w szybkości czytania jest zauważalna</mark>.<cite>strefaczytacza, Instagram</cite></blockquote>
+    <figure class="koment-ig koment-ig--po-filmie"><img src="../../assets/komentarz-strefaczytacza.webp" width="704" height="350" alt="Komentarz strefaczytacza na Instagramie: Pamiętam, jak lata temu miałem zareklamować Twój kurs, a umówiliśmy się na test/recenzję. Szczerze, w ogóle nie wierzyłem w ten kurs, pomyślałem, że to będzie krótka piłka i fajny materiał, choć niekoniecznie dla Ciebie. Ale byłeś uparty, a ja uczciwie i na serio podszedłem do ćwiczeń i efekty dało się szybko zauważyć. Ćwiczeń od dawna nie robię, a i tak pewne rzeczy, których uczyłeś w tym kursie towarzyszą mi do dzisiaj i różnica w szybkości czytania jest zauważalna. Dzięki za to!" loading="lazy"></figure>
+  </div>
+</section>
 
 <section class="opinie-pod band" id="opinie" aria-label="Opinie kursantów">
   <div class="wrap">
@@ -556,73 +595,56 @@ section[id],#tt{scroll-margin-top:84px}
   </div>
 </section>
 
-<section class="story-call band dark-zone" id="sceptyk" aria-label="Od sceptyka do entuzjasty">
-  <div class="wrap">
-    <p class="hand-kicker hand-kicker--jasny">Od sceptyka do entuzjasty</p>
-    <h2 class="sec-title">Daliśmy kurs sceptykowi szybkiego czytania</h2>
-    <p class="sec-lead">Znany youtuber Daniel Muniowski przed rozpoczęciem kursu miał dużo wątpliwości, ale po jego przejściu zmienił zdanie.</p>
-    <a class="video-frame klon-yt" style="margin-top:22px" href="https://www.youtube.com/watch?v=lJ5wem5Aykg" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: Czy kurs szybkiego czytania działa? Strefa Czytacza"><img src="assets/klon/muniowski-miniatura.webp" width="640" height="360" alt="Daniel Muniowski ze skryptem kursu szybkiego czytania, napis: Czy to działa?" loading="lazy"><span class="klon-play" aria-hidden="true"></span></a>
-    <blockquote class="klon-cytat">Ćwiczeń od dawna nie robię, a i tak pewne rzeczy, których uczyłeś w tym kursie towarzyszą mi do dzisiaj i <mark>różnica w szybkości czytania jest zauważalna</mark>.<cite>strefaczytacza, Instagram</cite></blockquote>
-    <figure class="koment-ig koment-ig--po-filmie"><img src="../../assets/komentarz-strefaczytacza.webp" width="704" height="350" alt="Komentarz strefaczytacza na Instagramie: Pamiętam, jak lata temu miałem zareklamować Twój kurs, a umówiliśmy się na test/recenzję. Szczerze, w ogóle nie wierzyłem w ten kurs, pomyślałem, że to będzie krótka piłka i fajny materiał, choć niekoniecznie dla Ciebie. Ale byłeś uparty, a ja uczciwie i na serio podszedłem do ćwiczeń i efekty dało się szybko zauważyć. Ćwiczeń od dawna nie robię, a i tak pewne rzeczy, których uczyłeś w tym kursie towarzyszą mi do dzisiaj i różnica w szybkości czytania jest zauważalna. Dzięki za to!" loading="lazy"><figcaption class="hand-cap hand-cap--m hand-cap--jasny">Po latach metody również działają</figcaption></figure>
-  </div>
-</section>
-
-<div class="stoper-band"><figure class="stoper"><blockquote>Oczywiście nie jest to żadna cudowna metoda, która zaraz po zakupie pozwoli wam czytać 10x szybciej, ale z tego co już zdążyłem się zorientować, <mark>rzetelny kurs</mark>, pokazujący i ćwiczący szereg sposobów na przyspieszenie czytania (ze zrozumieniem!).</blockquote><figcaption><span class="gw">★★★★★</span> Tomasz Kędra</figcaption></figure></div>
-
-<!-- ============================================================ 10. FAQ: B9 + istniejące (bez sprzecznych z ofertą) -->
+<!-- ============================================================ 11. FAQ (klon v2 §11; §10 kąt AI tutaj) -->
 <section class="faq band" id="faq" aria-label="Najczęściej zadawane pytania">
   <div class="wrap">
     <p class="hand-kicker">Najczęściej zadawane pytania</p>
     <h2 class="sec-title">Jeśli nadal masz wątpliwości</h2>
     <p class="sec-lead">sprawdź, czy nie rozwieją ich poniższe odpowiedzi, a jeśli nie, <span style="white-space:nowrap">napisz na <a href="mailto:kontakt@5plus.edu.pl" style="color:var(--las);font-weight:700">kontakt@5plus.edu.pl</a></span></p>
     <div class="faq-list">
+      <details class="fmt" data-acc="ai" style="--sa:var(--las)"><summary><div class="fmt-head"><h3>A po co mi to w czasach AI?</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Kiedy wszyscy mówią o nowych modelach sztucznej inteligencji, ja polecam Ci zainwestować w Twoją Własną Inteligencję. Czytając szybko, jesteś w stanie szybciej pracować ze sztuczną inteligencją i sprawdzać to, co wygenerowała. Żeby na przykład nie wysyłać komuś bzdur.</p></div></div></div></details>
+      <details class="fmt" data-acc="nie-mam-czasu" style="--sa:#073462"><summary><div class="fmt-head"><h3>Nie mam czasu.</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>To jest najważniejszy powód, żeby podjąć wyzwanie. Ja proszę Cię o piętnaście minut Twojego czasu. Koncentracja wyrzuci chwasty z Twojego dnia: TikTok, shortsy, rolki, niekończący się strumień memów i YouTube'a. A jak nie zrobisz dziś, to się nic nie stanie.</p></div></div></div></details>
       <details class="fmt" data-acc="za-stary" style="--sa:var(--mech)"><summary><div class="fmt-head"><h3>Jestem za stary / za stara.</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Kiedy jest najlepszy czas na zasadzenie drzewa? 20 lat temu. Drugi najlepszy to dziś. I tak samo jest z umysłem. Nigdy nie jest za późno. Mój najstarszy uczeń szybkiego czytania miał 87 lat.</p></div></div></div></details>
-      <details class="fmt" data-acc="nie-mam-czasu" style="--sa:#073462"><summary><div class="fmt-head"><h3>Nie mam czasu.</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>To jest najważniejszy powód, żeby podjąć wyzwanie. Szybkie czytanie przyspieszy Twoją pracę i pozwoli zwolnić. Koncentracja wyrzuci chwasty z Twojego dnia: TikTok, shortsy, rolki, niekończący się strumień memów i YouTube'a. Nie masz czasu na pierdoły. To fakt. Dlatego krok po kroku zbudujesz w sobie nawyki, które automatycznie skierują Cię na książkę, czas z rodziną albo nowe hobby.</p></div></div></div></details>
-      <details class="fmt" data-acc="probowalem" style="--sa:var(--las)"><summary><div class="fmt-head"><h3>Próbowałem już takich rzeczy i nie wyszło.</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Tego rodzaju kursy obiecują totalną zmianę. To główny powód porażki. Ja proszę Cię o piętnaście minut Twojego czasu. Tylko tyle wystarczy, żeby podwoić Twoje tempo czytania. Jak to się uda, to do kolejnej lekcji nie będę Cię musiał zachęcać. Widziałem to setki razy.</p></div></div></div></details>
-      <details class="fmt" data-acc="sciema" style="--sa:#073462"><summary><div class="fmt-head"><h3>Szybkie czytanie to ściema.</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Żeby przekonać się, że tak nie jest, wystarczy, że zrobisz mój rozrusznik czytania. To pierwsza lekcja, która błyskawicznie aktywuje możliwość czytania, którą już masz. Pogotowie koncentracji? To tylko przywrócenie Twojego mózgu do ustawień fabrycznych sprzed smartfona, ekranów i atakującej Cię z każdej strony lawiny spraw i powiadomień.</p></div></div></div></details>
-      <details class="fmt" data-acc="dysleksja" style="--sa:var(--mech)"><summary><div class="fmt-head"><h3>Czy dysleksja jest przeszkodą w odbyciu kursu?</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>W żadnym wypadku! Dysleksja w żadnym stopniu nie przeszkadza w przejściu kursu. Wiele osób z dysleksją techniki szybkiego czytania zachęciły do nauki!</p></div></div></div></details>
-      <details class="fmt" data-acc="jak-otrzymam" style="--sa:#073462"><summary><div class="fmt-head"><h3>W jaki sposób otrzymam kurs?</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Dostęp do kursu odbywa się za pośrednictwem naszej platformy. Po założeniu swojego konta otrzymasz dostęp do wszystkich lekcji i skryptu z ćwiczeniami na rozszerzanie pola widzenia.</p></div></div></div></details>
+      <details class="fmt" data-acc="probowalem" style="--sa:var(--las)"><summary><div class="fmt-head"><h3>Próbowałem / próbowałam już takich rzeczy i nie wyszło.</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Tego rodzaju kursy obiecują totalną zmianę. To główny powód porażki. Ja proszę Cię o piętnaście minut Twojego czasu. Tylko tyle wystarczy, żeby podwoić Twoje tempo czytania. Jak to się uda, to do kolejnej lekcji nie będę Cię musiał zachęcać. Widziałem to setki razy na warsztatach.</p></div></div></div></details>
+      <details class="fmt" data-acc="dysleksja" style="--sa:var(--mech)"><summary><div class="fmt-head"><h3>Czy dysleksja jest przeszkodą?</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Dysleksja nie przeszkadza w przejściu kursu. Wiele osób z dysleksją techniki szybkiego czytania zachęciły do nauki.</p></div></div></div></details>
+      <details class="fmt" data-acc="jak-otrzymam" style="--sa:#073462"><summary><div class="fmt-head"><h3>W jaki sposób otrzymam kurs?</h3></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 5l5 5 5-5"/></svg></span></summary><div class="fmt-body"><div><div class="fmt-body-inner"><p>Dostęp do kursu odbywa się za pośrednictwem naszej platformy. Po założeniu swojego konta otrzymasz dostęp do wszystkich lekcji i skryptu z ćwiczeniami. Codziennie dostaniesz ode mnie propozycję tego, jak może wyglądać Twój dzień, z linkami do lekcji i z załącznikami do materiałów.</p></div></div></div></details>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ 11. CENA (B10 + koszyk + B11) -->
-<section class="cena band dark-zone" id="cena" aria-label="Cena">
-  <div class="wrap">
-    <h2 class="twi-h2">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</h2>
-    <p class="twi-p">Kompletne wyzwanie (dwa pełne kursy o wartości 1000 złotych i moja asysta) to koszt 297 złotych.</p>
-    <div class="twi-karta">
-      <p class="pasek">do 31.01, 23:59</p>
-      <p class="nazwa">Twoja Własna Inteligencja</p>
-      <div class="cena-nowa">297<small> zł</small></div>
-      <p class="koszyk"><span>297 zł jednorazowo</span> · <span>dostęp na rok</span> · <span>30 dni na zwrot</span> · <span>codzienny mail z krokami</span></p>
-      <p class="b11">Masz spokojne 30 dni na przetestowanie.</p>
-      <a class="btn-kup" data-cta="cena" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
-      <a class="tylko-sc" href="#cena" data-todo="link WTL samo SC 247">Tylko szybkie czytanie: 247 zł</a>
-      <p class="platnosci"><span class="blik" aria-label="BLIK">blik</span><span>Płatność BLIKIEM, przelewem lub kartą. Wystawiamy faktury.</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 12. WIĘCEJ O MNIE (istniejące) -->
+<!-- ============================================================ 12. O MNIE (klon v2 §12; blok dowodu z v3 przeniesiony tutaj, bez Google) -->
 <section class="partners band" id="o-mnie" aria-label="Więcej o mnie">
   <div class="wrap">
     <p class="hand-kicker">Więcej o mnie</p>
     <h2 class="sec-title">Piotr Starzyński</h2>
     <figure class="foto foto-full o-mnie-foto"><img src="../../assets/piotr-fotel.jpg" width="967" height="1000" alt="Piotr Starzyński w fotelu w bibliotece, z książką" loading="lazy"></figure>
     <div class="autor">
-      <p>Założyciel i Prezes największej organizacji w Polsce zajmującej się efektywną nauką. Obycie z kamerą zawdzięcza nagraniom edukacyjnym w TVP.</p>
-      <p>Prowadził szkolenia m.in. dla: Google Polska, Erasmus+, Sądu Najwyższego, KRUK SA, LifeSkills, Social Wolves, ELSA Warszawa, Rossmann. Ma na swoim koncie ponad 10 tysięcy godzin przeprowadzonych szkoleń, od szkół podstawowych przez instytucje edukacyjne po firmy i międzynarodowe organizacje.</p>
+      <p>Nazywam się Piotr Starzyński. Uczę, jak się uczyć, od 2013 roku, fundacja od 2017. Mam za sobą ponad 10 tysięcy godzin szkoleń.</p>
+    </div>
+    <div class="loga-blok">
+      <p class="loga-h loga-h--hand">I chociaż pracowałem dla największych,</p>
+      <div class="partner-row logo-row">
+        <div class="partner"><span class="plogo plogo-sn"><img src="../../assets/loga/godlo-rp.png" alt="Godło Rzeczypospolitej Polskiej" loading="lazy"><b>Sąd<br>Najwyższy</b></span></div>
+        <div class="partner"><span class="plogo"><img src="../../assets/loga/allegro.webp" alt="Allegro" loading="lazy"></span></div>
+        <div class="partner"><span class="plogo"><img src="../../assets/loga/rossmann.webp" alt="Rossmann" loading="lazy"></span></div>
+        <div class="partner"><span class="plogo"><img src="../../assets/loga/tvp.png" alt="Telewizja Polska" loading="lazy"></span></div>
+        <div class="partner"><span class="plogo"><img src="../../assets/loga/kruk.webp" alt="KRUK S.A." loading="lazy"></span></div>
+      </div>
+      <p class="loga-pod">najbardziej chciałbym<br>nauczyć szybko czytać Ciebie.</p>
+    </div>
+    <div class="slot-duo">
+      <figure class="slot-kor"><img src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Krużganek klasztoru wypełniony uczestnikami warsztatu przy długich stołach" loading="lazy"><figcaption>Na 20-osobowy warsztat przyszło 80 osób. Musieliśmy wyjść na korytarz.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ 13. DOMKNIĘCIE -->
-<section class="close-call band dark-zone" id="koniec" aria-label="Nie mam więcej pytań">
+<!-- ============================================================ 13. FINAŁ (klon v2 §13) -->
+<section class="close-call band dark-zone" id="koniec" aria-label="Finał">
   <div class="wrap">
-    <h2 class="sec-title">Nie mam więcej pytań, poproszę o kurs!</h2>
-    <a class="btn-kup" data-cta="koniec" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
-    <p class="platnosci platnosci--srodek"><span class="blik" aria-label="BLIK">blik</span><span>przelew, karta · wystawiamy faktury</span></p>
+    <h2 class="sec-title">W 2027 przeczytam 50 książek.</h2>
+    <p class="sec-lead">Czytanie i skupienie to najprzyjemniejsze doładowanie Twojego Własnego Mózgu.</p>
+    <p class="klon-final"><span>Pakiet Twoja Własna Inteligencja</span> · <span>297 zł do 31.01, 23:59</span> · <span>30 dni na zwrot</span> · <span>BLIK, przelew, karta, faktura</span></p>
+    <a class="btn-kup" data-cta="koniec" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Nie mam więcej pytań, poproszę o&nbsp;pakiet!</a>
   </div>
 </section>
 
