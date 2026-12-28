@@ -202,6 +202,38 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
 .klon-cytat mark{background:linear-gradient(transparent 55%,rgba(254,172,50,.75) 55%);color:inherit;padding:0 2px}
 .klon-cytat cite{display:block;margin-top:8px;font-style:normal;font-weight:700;font-size:.9rem;color:rgba(255,255,255,.75)}
 .klon-cytat+.koment-ig--po-filmie{margin-top:18px}
+/* ---- tura 2 (28.12): odbiór klona G2–G6, nowe 1/2/4 + audyt GPT ---- */
+/* G6 hero: telefon 4:5, komputer 3:2 */
+.hero-foto picture{display:block}
+@media(max-width:600px){.hero-foto img{aspect-ratio:4/5;object-position:50% 50%}}
+/* nowe 1: makiety ~80% szerokości */
+.dwa-k,.dwa-k:first-child,.dwa-k:last-child{width:80%;max-width:460px}
+@media(min-width:900px){.dwa-k,.dwa-k:first-child,.dwa-k:last-child{width:100%}}
+/* nowe 1: Supermoc 1:1 */
+.klon-supermoc{max-width:560px}
+.klon-supermoc img{aspect-ratio:1/1}
+/* G5 zajęcia: margines i zaokrąglenie jak metronom */
+.twi .twi-zajecia img{width:100%;max-width:100%;margin:0;border-radius:var(--r-card)}
+/* nowe 4: kotwice pod przyklejonym menu */
+section[id],#tt{scroll-margin-top:84px}
+/* GPT 1: test tempa pokazuje tylko bieżący etap */
+#tt [hidden]{display:none!important}
+/* GPT 2: podpis nad zdjęciem grupowym */
+.slot-kor{aspect-ratio:auto;overflow:visible;box-shadow:none;border-radius:0;display:flex;flex-direction:column-reverse}
+.slot-kor::before{content:none}
+.slot-kor img{height:auto;aspect-ratio:3/2;border-radius:var(--r-card);box-shadow:0 14px 34px rgba(18,68,41,.18)}
+.slot-kor figcaption{position:static;margin:0 0 10px;color:var(--las);text-shadow:none}
+/* GPT 3: logotypy na wspólnym tle, bez podkładek z cieniem */
+.logo-row{background:#fff;border-radius:var(--r-card);padding:10px 8px;gap:4px}
+.logo-row .partner{background:none;box-shadow:none;border-radius:0}
+/* GPT 4: mniejsze odstępy po opiniach */
+.stoper-band{padding-top:26px;padding-bottom:22px}
+.stoper-band+section.band{padding-top:40px}
+/* GPT 5: portret w „O mnie” większy, zaokrąglony */
+#o-mnie .o-mnie-foto{max-width:min(86%,360px)}
+#o-mnie .o-mnie-foto img{border-radius:var(--r-card)}
+/* G10: ciemniejsza kreska mózgu */
+#dwa .twi-ik{filter:brightness(.62) saturate(1.4)}
 </style>
 </head>
 <body>
@@ -236,7 +268,7 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
       <p class="cena">297<small> zł</small><i>do 31.01, 23:59</i></p>
       <a class="btn-kup" data-cta="hero" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
     </div>
-    <figure class="hero-foto"><img src="assets/klon/hero-stos-p1008681.webp" width="1080" height="720" alt="Piotr Starzyński uśmiechnięty obok wysokiego stosu książek" fetchpriority="high"></figure>
+    <figure class="hero-foto"><picture><source media="(max-width:600px)" srcset="assets/klon/hero-stos-4x5.webp" width="1080" height="1350"><img src="assets/klon/hero-stos-p1008681.webp" width="1080" height="720" alt="Piotr Starzyński uśmiechnięty obok wysokiego stosu książek" fetchpriority="high"></picture></figure>
   </div>
 </section>
 
@@ -268,7 +300,7 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
     <div class="dwa">
       <div class="dwa-k"><img src="../../assets/mockup-sc-przezroczysty.webp" width="1080" height="1080" alt="Kurs Szybkie Czytanie Online na monitorze i telefonie oraz skrypt" loading="lazy"><b>Szybkie czytanie</b></div>
       <span class="dwa-plus" aria-hidden="true">+</span>
-      <div class="dwa-k"><img src="assets/makieta-pk.webp" width="900" height="900" alt="Kurs Pogotowie Koncentracji na monitorze i telefonie oraz skrypt" loading="lazy"><b>Pogotowie koncentracji</b></div>
+      <div class="dwa-k"><img src="assets/klon/makieta-pk-przezroczysta.webp" width="900" height="900" alt="Kurs Pogotowie Koncentracji na monitorze i telefonie oraz skrypt" loading="lazy"><b>Pogotowie koncentracji</b></div>
     </div>
     <p class="twi-reka">Szybkie czytanie i Pogotowie koncentracji to dwa filary Twojej Własnej Inteligencji.</p>
   </div>
@@ -301,7 +333,7 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
   <div class="wrap">
     <h2 class="twi-h2">Kiedy wszyscy mówią o nowych modelach sztucznej inteligencji, ja polecam Ci zainwestować w Twoją Własną Inteligencję.</h2>
     <p class="twi-p">Rady dotyczące AI są przestarzałe po kilku dniach. Zmieniają się modele, systemy, tokeny, prompty i instrukcje. Twoja własna inteligencja się nie zmieni. Im więcej przeczytasz książek, tym będziesz mądrzejszy.</p>
-    <figure class="foto foto-full klon-supermoc"><img src="assets/klon/supermoc-twi-kartka.webp" width="1080" height="1350" alt="Piotr Starzyński w fotelu trzyma kartkę z napisem Twoja Własna Inteligencja" loading="lazy"></figure>
+    <figure class="foto foto-full klon-supermoc"><img src="assets/klon/supermoc-twi-kartka-45.8.webp" width="1080" height="1080" alt="Piotr Starzyński w fotelu trzyma kartkę z napisem Twoja Własna Inteligencja" loading="lazy"></figure>
     <p class="twi-zolta">W świecie, gdzie każdy jest rozproszony, Twoją przewagą może być umiejętność skupienia na zawołanie. Praca głęboka na pstryknięcie.</p>
     <p class="twi-p">Czytając szybko, jesteś w stanie szybciej pracować ze sztuczną inteligencją i sprawdzać to, co wygenerowała. Żeby na przykład nie wysyłać komuś bzdur.</p>
   </div>
