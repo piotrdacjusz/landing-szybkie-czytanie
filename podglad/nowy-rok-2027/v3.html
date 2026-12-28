@@ -200,7 +200,7 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
     <p class="twi-linijka">2 kursy · 21 dni · jedna lekcja dziennie</p>
     <div class="twi-kup">
       <p class="cena">297<small> zł</small><i>do 31.01, 23:59</i></p>
-      <a class="btn-kup" data-cta="hero" href="#cena" data-todo="link WTL pakiet 297">Kupuję pakiet</a>
+      <a class="btn-kup" data-cta="hero" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
     </div>
     <figure class="hero-foto"><img src="../../assets/hero-okladka.webp" width="1315" height="880" alt="Piotr Starzyński za trzema stosami książek, w tle biblioteka" fetchpriority="high"></figure>
   </div>
@@ -531,7 +531,7 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
       <div class="cena-nowa">297<small> zł</small></div>
       <p class="koszyk"><span>297 zł jednorazowo</span> · <span>dostęp na rok</span> · <span>30 dni na zwrot</span> · <span>codzienny mail z krokami</span></p>
       <p class="b11">Masz spokojne 30 dni na przetestowanie.</p>
-      <a class="btn-kup" data-cta="cena" href="#cena" data-todo="link WTL pakiet 297">Kupuję pakiet</a>
+      <a class="btn-kup" data-cta="cena" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
       <a class="tylko-sc" href="#cena" data-todo="link WTL samo SC 247">Tylko szybkie czytanie: 247 zł</a>
       <p class="platnosci"><span class="blik" aria-label="BLIK">blik</span><span>Płatność BLIKIEM, przelewem lub kartą. Wystawiamy faktury.</span></p>
     </div>
@@ -555,7 +555,7 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
 <section class="close-call band dark-zone" id="koniec" aria-label="Nie mam więcej pytań">
   <div class="wrap">
     <h2 class="sec-title">Nie mam więcej pytań, poproszę o kurs!</h2>
-    <a class="btn-kup" data-cta="koniec" href="#cena" data-todo="link WTL pakiet 297">Kupuję pakiet</a>
+    <a class="btn-kup" data-cta="koniec" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
     <p class="platnosci platnosci--srodek"><span class="blik" aria-label="BLIK">blik</span><span>przelew, karta · wystawiamy faktury</span></p>
   </div>
 </section>
@@ -596,5 +596,7 @@ p,li,blockquote,figcaption,h3,.gl-mit{text-wrap:pretty}
 <script src="app.js?v=1"></script>
 <script id="bez-wdow">/* bez wdów i sierotek (Piotr 18.11), jak w v9 */
 (function(){var Q='p,li,blockquote,figcaption,h1 span,h2,h3,h4,summary span';function f(){document.querySelectorAll(Q).forEach(function(e){if(e.closest('nav,footer,.koszyk,.twi-linijka'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ost=null;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s („])([aiouwzAIOUWZ]) /g,'$1$2 ');if(/\S/.test(n.nodeValue))ost=n}if(ost&&e.textContent.trim().split(/\s+/).length>3){ost.nodeValue=ost.nodeValue.replace(/ (\S+\s*)$/,' $1')}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script>
+<script>document.addEventListener('DOMContentLoaded',()=>{const q=location.search;if(!q)return;document.querySelectorAll('a[href*="kursy.piecplus.pl/s/"]').forEach(a=>{a.href+=(a.href.includes('?')?'&':'?')+q.slice(1)})})</script>
+<!-- piksel 458793526185383 dopiero na produkcji (5plus.edu.pl/twoja-wlasna-inteligencja/), nie w podglądzie -->
 </body>
 </html>
