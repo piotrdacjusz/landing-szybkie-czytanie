@@ -1,0 +1,220 @@
+{
+ "kiedy": "29.12.2026, 14:10:47",
+ "ile": {
+  "PASS": 25,
+  "FAIL": 0,
+  "CZEKA": 10
+ },
+ "wyniki": [
+  {
+   "grupa": "Landing",
+   "co": "adres produkcyjny https://5plus.edu.pl/twoja-wlasna-inteligencja/",
+   "wynik": "CZEKA",
+   "szczeg": "404: strona jeszcze niepostawiona (sesja landingu, copy u Piotra)"
+  },
+  {
+   "grupa": "Landing",
+   "co": "przyciski „Kupuję pakiet” → kasa fsid 95 (podgląd v3)",
+   "wynik": "PASS",
+   "szczeg": "3/3 przycisków do kasy"
+  },
+  {
+   "grupa": "Landing",
+   "co": "UTM przechodzi z adresu do kasy",
+   "wynik": "PASS",
+   "szczeg": "kursy.piecplus.pl/s/pakiet-twi-2027.html?utm_source=facebook&utm_medium=cpc&utm_campaign=twi27&utm_content=p1&utm_term=test"
+  },
+  {
+   "grupa": "WTL",
+   "co": "oferta 95: 297 zł, SC + PK",
+   "wynik": "PASS",
+   "szczeg": "297.00 zł, szkolenia 7,16, abonamenty 3"
+  },
+  {
+   "grupa": "WTL",
+   "co": "oferta 95 włączona",
+   "wynik": "CZEKA",
+   "szczeg": "wyłączona do Twojego „włącz 95” (okno 1.01 00:01 – 31.01 23:59 wpisane)"
+  },
+  {
+   "grupa": "WTL",
+   "co": "kasa z UTM otwiera formularz",
+   "wynik": "CZEKA",
+   "szczeg": "302 → / (oferta wyłączona; po „włącz 95” powtarzam)"
+  },
+  {
+   "grupa": "Podziękowanie",
+   "co": "obecna strona z oferty 95: 5plus.edu.pl/dziekuje-koncentracja/",
+   "wynik": "PASS",
+   "szczeg": "200; piksel/GTM w HTML: nie widać (może z wtyczki po zgodzie)"
+  },
+  {
+   "grupa": "Podziękowanie",
+   "co": "nowa strona TWI (po akcepcie szkicu)",
+   "wynik": "CZEKA",
+   "szczeg": "404: czeka na Twój akcept szkicu"
+  },
+  {
+   "grupa": "Podziękowanie",
+   "co": "zakup na produkcji (Purchase z fsid 95)",
+   "wynik": "CZEKA",
+   "szczeg": "sprawdzam zakupem testowym po „włącz 95” i zwrocie; piksel CAPI z WTL żyje (7 dni: 246 zdarzeń z serwera)"
+  },
+  {
+   "grupa": "Maile",
+   "co": "linki w 27 mailach (26 adresów)",
+   "wynik": "CZEKA",
+   "szczeg": "działają poza linkiem do landingu (404, czeka na publikację)"
+  },
+  {
+   "grupa": "Maile",
+   "co": "puste pola [ZDANIE PIOTRA]",
+   "wynik": "CZEKA",
+   "szczeg": "22 maili: dyktujesz albo „bez zdań”"
+  },
+  {
+   "grupa": "Maile",
+   "co": "sekwencja w MailerLite",
+   "wynik": "CZEKA",
+   "szczeg": "czeka na token MailerLite w pęku; wtedy buduję nieaktywną i testuję na kontakt@"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R1-Twoj-mozg-z-powrotem-15s-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 17.0 s, synchron 21 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R2-Odporny-na-AI-15s-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 15.3 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R3-Male-kroki-15s-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 17.0 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R4-Brak-skupienia-15s-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 17.2 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R5-Piecdziesiat-ksiazek-15s-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 15.1 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R1-Twoj-mozg-z-powrotem-pelna-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 42.8 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R2-Odporny-na-AI-pelna-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 72.3 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R3-Male-kroki-pelna-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 73.6 s, synchron 21 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R4-Brak-skupienia-pelna-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 78.3 s, synchron 21 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R5-Piecdziesiat-ksiazek-pelna-4x5",
+   "wynik": "PASS",
+   "szczeg": "1080×1350, 43.2 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R1-Twoj-mozg-z-powrotem-15s-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 17.0 s, synchron 21 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R2-Odporny-na-AI-15s-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 15.3 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R3-Male-kroki-15s-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 17.0 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R4-Brak-skupienia-15s-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 17.2 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R5-Piecdziesiat-ksiazek-15s-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 15.1 s, synchron 39 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R1-Twoj-mozg-z-powrotem-pelna-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 42.8 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R2-Odporny-na-AI-pelna-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 72.3 s, synchron 19 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R3-Male-kroki-pelna-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 73.6 s, synchron 21 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R4-Brak-skupienia-pelna-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 78.3 s, synchron 21 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "TWI-R5-Piecdziesiat-ksiazek-pelna-9x16",
+   "wynik": "PASS",
+   "szczeg": "1080×1920, 43.2 s, synchron 39 ms (≤ 40)"
+  },
+  {
+   "grupa": "Kreacje",
+   "co": "napisy a strefa bezpieczna reklam Reels (dolne 35% wolne wg Meta)",
+   "wynik": "CZEKA",
+   "szczeg": "napisy główne na ok. 70–76% wysokości (nad przyciskami IG, ale w dolnych 35% reklamy Reels: przycisk CTA może je zasłonić); hooki niżej niż 65%: R1 y=1520, R3 y=1450. Do decyzji: zostaje (feed i relacje OK) albo montaż podnosi napisy"
+  },
+  {
+   "grupa": "Meta",
+   "co": "kampanie i 6 zestawów wstrzymane, daty 1.01 00:01 – 31.01 23:59",
+   "wynik": "PASS",
+   "szczeg": "620 zł/dz razem z P0 (wariant A etap 1)"
+  },
+  {
+   "grupa": "Meta",
+   "co": "reklamy",
+   "wynik": "CZEKA",
+   "szczeg": "dopinam, gdy landing odpowie 200 (martwy adres = odrzut w recenzji)"
+  }
+ ]
+}
