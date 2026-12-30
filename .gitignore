@@ -9,3 +9,6 @@ node_modules/
 _wzorzec-leadpages-2025/
 assets/og-sc.jpg
 podglad/*/zrzuty/
+
+# przeglądarka akceptów: tylko lokalnie / jeden plik na Drive, nie na Pages (30.12)
+podglad/akcepty-twi-*/
