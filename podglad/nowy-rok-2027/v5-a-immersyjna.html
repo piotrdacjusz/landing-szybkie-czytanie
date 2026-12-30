@@ -58,7 +58,7 @@ p,h1,h2,h3,blockquote{text-wrap:pretty}
 .gora a.cena-link{font-weight:700;font-size:.92rem;text-decoration:none;color:var(--jasny);padding:8px 2px;border-bottom:1px solid rgba(243,236,223,.35)}
 
 /* ---------- 1. POWITANIE ---------- */
-#s1{--h:210svh}
+#s1{--h:100svh}
 #s1 .scena-in{background:var(--noc)}
 #s1 .tlo{bottom:auto;height:68svh;--cien:linear-gradient(180deg,rgba(6,17,29,.5) 0,rgba(6,17,29,0) 18%,rgba(6,17,29,0) 52%,rgba(6,17,29,.8) 80%,var(--noc) 100%)}
 #s1 .tlo img{object-position:50% 55%}
@@ -164,16 +164,16 @@ p,h1,h2,h3,blockquote{text-wrap:pretty}
 #s7 .nazwa .reka{font-size:1.7rem;margin-top:2px}
 
 /* ---------- 8. 21 DNI: trasa ---------- */
-#s8{position:relative;padding:96px 0 88px;background:linear-gradient(180deg,#0b2a19 0,var(--burgund) 22%,#36172f 100%)}
+#s8{position:relative;padding:96px 0 88px;background:linear-gradient(180deg,#0b2a19 0,var(--granat) 22%,#05264a 100%)}
 #s8 h2{font-weight:300;font-size:clamp(1.55rem,6.8vw,2rem);line-height:1.22;color:#fff}
 .trasa{position:relative;margin-top:34px;padding-left:34px}
 .trasa::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:rgba(243,236,223,.2)}
 .trasa .nic{position:absolute;left:6px;top:8px;width:1px;height:calc(100% - 16px);background:var(--zolty);transform-origin:top;transform:scaleY(var(--t,1))}
 .przystanek{position:relative;padding-bottom:26px}
 .przystanek:last-child{padding-bottom:0}
-.przystanek::before{content:"";position:absolute;left:-33px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--burgund);border:1px solid var(--zolty)}
+.przystanek::before{content:"";position:absolute;left:-33px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--granat);border:1px solid var(--zolty)}
 .przystanek .kiedy{font-family:'Caveat',cursive;font-weight:700;font-size:1.65rem;line-height:1;color:var(--zolty)}
-.przystanek p{margin-top:4px;font-weight:300;font-size:1.18rem;line-height:1.4;color:var(--jasny)}
+.przystanek p{margin-top:4px;font-weight:400;font-size:1.22rem;line-height:1.4;color:var(--jasny)}
 #s8 .luz{margin-top:40px;font-family:'Caveat',cursive;font-weight:700;font-size:clamp(1.9rem,8.4vw,2.4rem);line-height:1.05;color:#fff;transform:rotate(-1.5deg);transform-origin:left}
 .ruch .przystanek{opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease}
 .ruch .przystanek.jest{opacity:1;transform:none}
@@ -201,7 +201,7 @@ p,h1,h2,h3,blockquote{text-wrap:pretty}
 .kwota{font-weight:300;font-size:clamp(4.2rem,21vw,5.6rem);line-height:1;letter-spacing:-.04em;color:#fff}
 .kwota small{font-size:.38em;letter-spacing:0;margin-left:4px}
 .termin{font-family:'Caveat',cursive;font-weight:700;font-size:1.75rem;line-height:1;color:var(--zolty);transform:rotate(-2deg)}
-.w-cenie{margin-top:12px;font-size:1rem;line-height:1.55;color:var(--przygaszony)}
+.w-cenie{margin-top:12px;font-size:1.12rem;line-height:1.5;color:var(--jasny)}
 .w-cenie b{color:var(--jasny);font-weight:700}
 @property --kat{syntax:'<angle>';inherits:false;initial-value:0deg}
 .btn-kup{position:relative;display:flex;width:100%;margin-top:22px;isolation:isolate;background:transparent}
@@ -209,7 +209,7 @@ p,h1,h2,h3,blockquote{text-wrap:pretty}
 .btn-kup::before{content:"";position:absolute;inset:-2px;border-radius:14px;z-index:-2;background:conic-gradient(from var(--kat),transparent 0 320deg,rgba(255,255,255,.95) 345deg,transparent 360deg);animation:obrys 5s linear infinite}
 @keyframes obrys{to{--kat:360deg}}
 .spokojnie{margin-top:14px;font-family:'Caveat',cursive;font-weight:700;font-size:1.65rem;line-height:1.1;color:#fff}
-.platnosc{margin-top:10px;font-size:.88rem;color:var(--przygaszony)}
+.platnosc{margin-top:10px;font-size:1rem;color:var(--jasny)}
 .autor{margin-top:34px;display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(243,236,223,.14)}
 .autor .reka{font-size:1.9rem;color:#fff}
 .autor span{display:block;font-size:.88rem;color:var(--przygaszony);margin-top:2px}
@@ -233,6 +233,16 @@ footer p+p{margin-top:8px}
   .ruch .zakreslenie{background-size:100% 42%;transition:none}
   .trasa .nic{transform:none}
 }
+
+.przycisk.start-test{display:inline-flex;margin-top:22px}
+.dzis.maly{font-size:clamp(2.2rem,10vw,3rem);margin-top:22px}
+#s3 .brak{margin-top:4px;font-weight:300;font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.14;color:#fff}
+#s3 .brak b{color:var(--zolty);font-weight:700}
+.drugi-krok{display:inline-block;margin-top:18px;font-weight:700;color:var(--zolty);text-decoration:none;border-bottom:1px solid rgba(254,172,50,.5);padding:6px 0}
+#ttPomin{display:inline-block;padding:14px 18px;font-size:1rem;font-weight:700;color:var(--jasny);border:1px solid rgba(243,236,223,.35);border-radius:999px;text-decoration:none;margin-top:14px}
+#s3{--h:200svh}
+.tt-dalej{margin-top:18px}
+.duet-nazwy{display:flex;gap:10px;align-items:baseline;font-weight:900;font-size:1.15rem;color:#fff;margin:4px 0 16px}.duet-nazwy span:nth-child(2){color:var(--zolty)}
 </style>
 </head>
 <body>
@@ -244,20 +254,19 @@ footer p+p{margin-top:8px}
     <div class="tlo"><img src="../../assets/hero-okladka.webp" width="1315" height="880" alt="Piotr Starzyński za trzema stosami książek" fetchpriority="high"></div>
     <header class="gora">
       <img src="../../assets/logo-5plus-zloto.webp" width="423" height="116" alt="Fundacja Pięć Plus">
-      <a class="cena-link" href="#cena">297 zł</a>
     </header>
     <div class="tresc">
-      <h1 class="cienki witaj wstep" data-narr>
+      <h1 class="cienki witaj wstep">
         <span class="linia">Super, że tu jesteś.</span>
         <span class="linia">że chcesz czytać więcej</span>
         <span class="linia">że chcesz odzyskać skupienie</span>
       </h1>
       <div class="obietnica">
-        <p class="sredni" data-narr>Zobacz, jak możesz przeczytać <b>50 książek</b> w tydzień.</p>
-        <p class="reka" data-narr data-pauza="6">Albo w rok.</p>
-        <p class="sredni" data-narr data-pauza="3">Wszystko w Twoim tempie.</p>
+        <p class="sredni">Zobacz, jak możesz przeczytać <b>50 książek</b> w tydzień.</p>
+        <p class="reka">Albo w rok.</p>
+        <p class="sredni">Wszystko w Twoim tempie.</p>
       </div>
-      <a class="dalej" href="#s2" data-ukryj>Oprowadź mnie <i aria-hidden="true"></i></a>
+      <a class="przycisk start-test" href="#s2">Sprawdź swoje tempo</a>
     </div>
     <span class="wskazowka" aria-hidden="true"></span>
   </div>
@@ -309,6 +318,7 @@ footer p+p{margin-top:8px}
           <div class="tt-pas wz"><span>Z wzrokiem</span><i data-w="0" id="ttPasWz"></i><b id="ttPasWzL">0</b></div>
         </div>
         <p class="tt-ksiazki" id="ttOpis2"></p>
+        <p class="tt-dalej"><a class="przycisk" href="#s3">Dalej</a></p>
         <p class="tt-ost"><button type="button" id="ttZnowu">Zrób test jeszcze raz</button></p>
       </div>
     </div>
@@ -323,19 +333,13 @@ footer p+p{margin-top:8px}
     <div class="tresc">
       <h2 class="cienki" data-narr>Uczę szybkiego czytania od 12 lat.</h2>
       <p class="sredni" data-narr data-pauza="3">Kiedyś największym problemem był <b>brak czasu</b> na czytanie.</p>
+      <p class="dzis maly" data-narr data-pauza="3">Dzisiaj?</p>
+      <p class="brak" data-narr data-pauza="3">To <b>brak skupienia.</b></p>
     </div>
   </div>
 </section>
 
-<!-- ============ 4. DZISIAJ? (C03, część 2) ============ -->
-<section class="scena" id="s4" aria-label="Dzisiaj">
-  <div class="scena-in">
-    <div class="tresc">
-      <p class="dzis" data-narr>Dzisiaj?</p>
-      <p class="brak" data-narr data-pauza="4">To <b>brak skupienia.</b></p>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ 5. NA WARSZTATACH (C03, część 3) ============ -->
 <section class="scena" id="s5" aria-label="Na warsztatach">
@@ -368,10 +372,12 @@ footer p+p{margin-top:8px}
         <img class="pk" src="assets/makieta-pk.webp" width="900" height="900" alt="" loading="lazy">
         <span class="plus">+</span>
       </div>
+      <p class="duet-nazwy"><span>Szybkie czytanie</span><span>i</span><span>Pogotowie koncentracji</span></p>
       <h2 class="cienki" data-narr>Dlatego powstał kurs Pogotowie Koncentracji.</h2>
       <p class="sredni" data-narr data-pauza="2">Kursanci, którzy łączą obie metody osiągają lepsze wyniki.</p>
       <p class="sredni" data-narr data-pauza="2">Czytanie i praca w skupieniu to coś, czego obecnie brakuje nam najbardziej.</p>
       <p class="nazwa" data-ukryj><b>Twoja Własna Inteligencja</b><span class="reka">czytaj szybko i w pełnym skupieniu</span></p>
+      <a class="drugi-krok" href="#cena" data-ukryj>297 zł do 31.01 · zobacz, co dostajesz ↓</a>
     </div>
   </div>
 </section>
@@ -413,8 +419,8 @@ footer p+p{margin-top:8px}
     <div class="naglowek"><div class="wrap"><p class="cienki">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</p></div></div>
   </div>
   <div class="wrap">
-    <div class="cena-blok"><span class="kwota">297<small>zł</small></span><span class="termin">do 31.01, 23:59</span></div>
     <p class="w-cenie"><b>Szybkie czytanie + Pogotowie koncentracji.</b> 21 dni maili z krokiem i program naprawczy po przerwie. Rok dostępu.</p>
+    <div class="cena-blok"><span class="kwota">297<small>zł</small></span><span class="termin">do 31.01, 23:59</span></div>
     <a class="przycisk btn-kup" data-cta="final" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
     <p class="spokojnie">Masz spokojne 30 dni na przetestowanie.</p>
     <p class="platnosc">BLIK, przelew albo karta. Wystawiamy faktury.</p>
@@ -488,7 +494,7 @@ footer p+p{margin-top:8px}
     pokaz('wyn2');var sc=box.querySelector('[data-e="wyn2"]'),w=S.wz;licz($('ttWpm2'),w);
     sc.querySelector('.ttPasTy2').setAttribute('data-w',S.wpm);sc.querySelector('.ttPasTy2L').textContent=fmt(S.wpm);
     $('ttPasWz').setAttribute('data-w',w);$('ttPasWzL').textContent=fmt(w);pasy(sc);
-    $('ttOpis2').innerHTML=(S.ok===2?'Oba pytania trafione. ':'')+'Ze wskaźnikiem: około <b>'+ksiazki(w)+' książek w rok</b>. To pierwsza technika z kursu. Proponuję Ci piętnaście minut z czytaniem dziennie.';
+    $('ttOpis2').innerHTML=(S.ok===2?'Oba pytania trafione. ':'')+'Ze wskaźnikiem: około <b>'+ksiazki(w)+' książek w rok</b> przy tych samych 20 minutach dziennie. To pierwsza technika z kursu. Proponuję Ci piętnaście minut z czytaniem dziennie.';
     cl('event','test_koniec')}
   $('ttZnowu').onclick=function(){S={wpm:0,wz:0,ok:0};$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;pokaz('start')};
 })();
