@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<!--
+  TWOJA WŁASNA INTELIGENCJA — PODGLĄD v5 C „opowieść Piotra jako przewodnika” (30.12.2026).
+  Piotr prowadzi rozmowę; czytelnik odpowiada przyciskami. Treść widoczna też bez klikania (wiadomości wchodzą przy przewijaniu).
+  Ekrany 1–4 = C01–C04 Piotra dosłownie (00-uwagi-piotra-C01-C04.md). Test tempa i UTM z v4-przewodnik.html.
+  Bez piksela, Clarity i GTM (podgląd nie brudzi danych).
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Twoja Własna Inteligencja | Fundacja Pięć Plus (podgląd v5 C)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --granat:#073462;--zielen:#124429;--burgund:#451E3E;--zolty:#FEAC32;
+  --papier:#F5EFE1;--papier2:#EDE4CF;--tusz:#1F2336;--szary:#5E6472;
+  --gut:22px;--kol:560px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Lato',system-ui,sans-serif;font-size:18px;line-height:1.5;color:var(--tusz);background:var(--papier);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+b,strong{font-weight:900}
+.kol{position:relative;z-index:1;max-width:var(--kol);margin:0 auto;padding:0 var(--gut)}
+section{position:relative;z-index:1}
+.reka{font-family:'Caveat',cursive;font-weight:700}
+mark{background:linear-gradient(transparent 52%,rgba(254,172,50,.75) 52%,rgba(254,172,50,.75) 92%,transparent 92%);color:inherit;padding:0 .1em}
+
+/* --- góra --- */
+.gora{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;max-width:var(--kol);margin:0 auto;padding:16px var(--gut) 0}
+.gora img{width:104px}
+.gora a{font-weight:900;font-size:.95rem;color:var(--granat);text-decoration:none;border-bottom:2px solid var(--zolty)}
+
+/* --- narrator --- */
+.kto{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.av{width:44px;height:44px;border-radius:50%;flex:0 0 44px;background:url(../../assets/hero-okladka.webp) 50% 19%/560% auto no-repeat #dfe6d8;border:2px solid var(--papier);box-shadow:0 0 0 1.5px var(--granat)}
+.av.duzy{width:58px;height:58px;flex-basis:58px}
+.kto .reka{font-size:1.45rem;line-height:1;color:var(--granat)}
+.kto small{display:block;font-family:'Lato';font-weight:700;font-size:.78rem;color:var(--szary);letter-spacing:.02em}
+.ciemne .kto .reka{color:var(--zolty)}
+.ciemne .kto small{color:rgba(245,239,225,.7)}
+.ciemne .av{border-color:var(--granat);box-shadow:0 0 0 1.5px var(--zolty)}
+.zielone .av{border-color:var(--zielen)}
+.mowi{border-left:2px solid rgba(7,52,98,.22);margin-left:21px;padding-left:20px}
+.ciemne .mowi{border-left-color:rgba(254,172,50,.4)}
+.m{font-size:1.2rem;line-height:1.42;margin-top:12px}
+.m:first-child{margin-top:0}
+.m.duze{font-size:clamp(1.9rem,8.4vw,2.5rem);line-height:1.12;font-weight:900;color:var(--granat);letter-spacing:-.01em}
+.ciemne .m.duze{color:var(--papier)}
+.m.zart{font-family:'Caveat',cursive;font-weight:700;font-size:2.05rem;line-height:1.05;color:var(--burgund);transform:rotate(-1.5deg);transform-origin:left center;margin-top:6px}
+.ciemne .m.zart{color:var(--zolty)}
+html.js #odp1[data-czeka]{display:none}
+.m.pauza{font-weight:900;font-size:2.3rem;line-height:1;color:var(--burgund);margin-top:18px}
+.ciemne .m.pauza{color:var(--zolty)}
+html.js .m.wj,html.js .wj{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+html.js .wj.on{opacity:1;transform:none}
+html.js .m.zart.wj.on{transform:rotate(-1.5deg)}
+.sciezka[hidden]{display:none}
+
+/* --- odpowiedzi czytelnika --- */
+.wybor{display:grid;gap:10px;margin:18px 0 0 auto;max-width:92%}
+.ty{font:inherit;font-weight:700;font-size:1.08rem;line-height:1.3;text-align:left;color:var(--granat);background:transparent;border:2px solid var(--granat);border-radius:22px 22px 6px 22px;padding:13px 18px;min-height:50px;cursor:pointer;transition:background .2s,color .2s,opacity .25s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.ty:hover{background:rgba(254,172,50,.18)}
+.ty.wybrany{background:var(--zolty);border-color:var(--zolty);color:var(--tusz)}
+.wybor.po .ty:not(.wybrany){opacity:.38}
+.ciemne .ty{color:var(--papier);border-color:rgba(245,239,225,.75)}
+.ciemne .ty.wybrany{color:var(--tusz);border-color:var(--zolty)}
+.ty-podp{display:block;text-align:right;font-size:1.25rem;color:var(--szary);margin:16px 6px -6px 0}
+.ciemne .ty-podp{color:rgba(245,239,225,.6)}
+.ty-podp::after{content:"";display:inline-block;width:26px;height:14px;margin-left:6px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M2 3c6 1 12 4 18 9M20 12l-1-6M20 12l-6 0' fill='none' stroke='%235E6472' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+
+/* --- zdjęcia „pokazuje ci” --- */
+.foto{position:relative;margin:22px calc(-1*var(--gut)) 0}
+.foto img{width:100%;object-fit:cover}
+.foto figcaption{padding:8px var(--gut) 0;font-family:'Caveat',cursive;font-weight:700;font-size:1.35rem;line-height:1.15;color:var(--szary)}
+.ciemne .foto figcaption,.zielone .foto figcaption{color:rgba(245,239,225,.75)}
+@media(min-width:600px){.foto{margin-left:0;margin-right:0}.foto img{border-radius:4px}.foto figcaption{padding-left:0}}
+
+/* e1 */
+#e1{padding:26px 0 0}
+#e1 .m.duze{margin-bottom:2px}
+#e1 .foto img{aspect-ratio:4/3;object-position:50% 40%}
+.dalej{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:inherit;font-weight:900;font-size:1.05rem;color:var(--tusz);background:var(--zolty);border:0;border-radius:22px 22px 6px 22px;padding:14px 20px;text-decoration:none;cursor:pointer}
+.dalej::after{content:"↓";font-weight:900}
+.prawo{display:flex;justify-content:flex-end}
+
+/* e2 test */
+#e2{background:var(--granat);color:var(--papier);padding:44px 0 40px;margin-top:34px}
+#e2 .wstep{margin-bottom:6px}
+.pomin[hidden]{display:none}
+.pomin{display:block;margin-top:14px;text-align:right;font-weight:700;font-size:.95rem;color:rgba(245,239,225,.7)}
+.tt{margin-top:22px;scroll-margin-top:16px}
+.tt-e[hidden]{display:none!important}
+.tt-e{animation:ttIn .35s ease both}
+@keyframes ttIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tt-txt{position:relative;font-size:1.08rem;line-height:1.62;color:var(--tusz);background:var(--papier);border-radius:4px 4px 18px 4px;padding:18px 18px}
+.tt-txt.mgla>p{filter:blur(6px);user-select:none}
+.tt-txt>p{transition:filter .35s}
+.tt-nak{position:absolute;inset:0;display:grid;place-content:center;justify-items:start;gap:12px;padding:18px}
+.tt-nak .tt-nota{font-family:'Caveat',cursive;font-weight:700;font-size:1.6rem;line-height:1.1;color:var(--granat);background:rgba(245,239,225,.9);padding:4px 8px;border-radius:4px;transform:rotate(-1.2deg)}
+.btn{font:inherit;font-weight:900;font-size:1.05rem;border:0;border-radius:22px 22px 6px 22px;padding:14px 20px;min-height:50px;cursor:pointer;color:var(--tusz);background:var(--zolty)}
+.btn.jasny{background:var(--papier);color:var(--granat)}
+.tt-dol{display:flex;justify-content:flex-start;margin-top:16px}
+.tt-pyt{font-weight:900;font-size:1.25rem;line-height:1.3;color:var(--papier)}
+.tt-odp{display:grid;gap:10px;margin-top:14px}
+.tt-odp button{font:inherit;font-weight:700;text-align:left;color:var(--papier);background:transparent;border:2px solid rgba(245,239,225,.6);border-radius:22px 22px 6px 22px;padding:13px 16px;min-height:50px;cursor:pointer}
+.tt-odp button.ok{border-color:#7BC59A;background:rgba(123,197,154,.18)}
+.tt-odp button.zle{border-color:#E59393;background:rgba(229,147,147,.15)}
+.tt-odp button:disabled{cursor:default}
+.tt-liczba{font-weight:900;font-size:clamp(3.4rem,17vw,4.6rem);line-height:1;color:var(--zolty);letter-spacing:-.02em}
+.tt-jedn{font-weight:700;color:rgba(245,239,225,.75);margin-top:4px}
+.tt-pasy{display:grid;gap:8px;margin-top:18px}
+.tt-pas{display:grid;grid-template-columns:6.4em 1fr 3.2em;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:rgba(245,239,225,.8)}
+.tt-pas i{display:block;height:12px;border-radius:6px;background:rgba(245,239,225,.3);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.tt-pas.twoj i{background:var(--zolty)}
+.tt-pas.wz i{background:#7BC59A}
+.tt-pas b{text-align:right;color:var(--papier)}
+.tt-opis{margin-top:16px;font-size:1.12rem;line-height:1.45;color:var(--papier)}
+.tt-opis b{color:var(--zolty)}
+.tt-ost{margin-top:12px;font-size:.95rem;color:rgba(245,239,225,.65)}
+.tt-ost button{font:inherit;color:var(--papier);text-decoration:underline;background:none;border:0;cursor:pointer;padding:6px 0}
+.tt-pro span{color:#A9A493;transition:color .15s}
+.tt-pro span.za{color:var(--tusz)}
+.tt-pro span.tu{color:var(--tusz);transition:none;background:rgba(254,172,50,.6);border-radius:3px;box-shadow:0 0 0 2px rgba(254,172,50,.6)}
+@media (prefers-reduced-motion:reduce){.tt-e{animation:none}.tt-pas i{transition:none}html.js .wj{transition:none}}
+
+/* stopery (opinie) */
+.stoper{position:relative;z-index:1;max-width:var(--kol);margin:0 auto;padding:30px var(--gut) 6px}
+.stoper blockquote{font-size:1.18rem;line-height:1.4;font-weight:700;color:var(--tusz);padding-left:16px;border-left:4px solid var(--zolty)}
+.stoper figcaption{margin-top:8px;padding-left:20px;font-size:.88rem;font-weight:700;color:var(--szary)}
+.stoper .gw{color:#E7A322;letter-spacing:1px;margin-right:6px}
+
+/* e3 */
+#e3{padding:34px 0 0}
+#e3 .foto{margin-top:24px}
+#e3 .foto img{aspect-ratio:4/3.3;object-position:50% 45%}
+.cytat-na-foto{position:absolute;left:0;right:0;bottom:0;padding:70px var(--gut) 18px;background:linear-gradient(180deg,rgba(18,10,20,0),rgba(18,10,20,.82) 55%);color:var(--papier)}
+.cytat-na-foto span{display:block;font-family:'Lato';font-weight:700;font-size:.9rem;color:rgba(245,239,225,.8);margin-bottom:4px}
+.cytat-na-foto q{font-family:'Caveat',cursive;font-weight:700;font-size:1.9rem;line-height:1.05;quotes:"„" "”"}
+@media(min-width:600px){.cytat-na-foto{border-radius:0 0 4px 4px}}
+
+/* e4 */
+#e4{background:var(--zielen);color:var(--papier);padding:42px 0 44px;margin-top:34px}
+.zielone .mowi{border-left-color:rgba(254,172,50,.4)}
+.zielone .m.duze{color:var(--papier)}
+.zielone .kto .reka{color:var(--zolty)}
+.zielone .kto small{color:rgba(245,239,225,.7)}
+.zielone .m.zart{color:var(--zolty)}
+.duet{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;margin:24px calc(-1*var(--gut)) 4px;padding:16px var(--gut) 14px;background:var(--papier)}
+.duet img{mix-blend-mode:multiply}
+.duet figure{text-align:left}
+.duet img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.duet figcaption{font-family:'Caveat',cursive;font-weight:700;font-size:1.4rem;line-height:1;color:var(--granat);margin-top:4px}
+.duet .plus{font-family:'Caveat',cursive;font-weight:700;font-size:2.4rem;color:var(--burgund);text-align:center}
+.nazwa{font-weight:900;color:var(--zolty)}
+
+/* e5 maile */
+#e5{padding:40px 0 10px}
+.zeszyt{margin:22px 0 0;padding:4px 0 4px 0;list-style:none;position:relative}
+.zeszyt li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(7,52,98,.14)}
+.zeszyt li:first-child{border-top:1px solid rgba(7,52,98,.14)}
+.zeszyt .kiedy{font-family:'Caveat',cursive;font-weight:700;font-size:1.45rem;line-height:1;color:var(--burgund);padding-top:2px}
+.zeszyt p{font-size:1.05rem;line-height:1.38}
+.koperta{width:52px;margin:0 0 -6px auto;transform:rotate(6deg)}
+.odp-p{margin-top:14px}
+
+/* e6 korytarz */
+#e6{padding:30px 0 0}
+#e6 .foto img{aspect-ratio:4/5;object-position:50% 55%}
+.dowod{font-size:1rem;line-height:1.45;color:var(--szary);margin-top:12px}
+.dowod b{color:var(--tusz)}
+
+/* e7 pytania */
+#e7{padding:40px 0 8px}
+.chipy{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:18px}
+.chipy .ty{font-size:.98rem;padding:10px 15px;min-height:44px}
+.chip-odp{margin-top:16px}
+.chip-odp[hidden]{display:none}
+
+/* e8 cena */
+#e8{background:var(--granat);color:var(--papier);padding:44px 0 46px;margin-top:34px}
+.cena{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.cena b{font-size:4.4rem;line-height:.9;color:var(--zolty);letter-spacing:-.03em}
+.cena span{font-weight:900;font-size:1.5rem;color:var(--zolty)}
+.termin{font-weight:900;font-size:1.05rem;color:var(--papier);margin-top:6px}
+.wpakiecie{margin-top:14px;font-size:1.02rem;line-height:1.5;color:rgba(245,239,225,.88)}
+.btn-kup{display:flex;justify-content:center;align-items:center;margin-top:18px;width:100%;font-weight:900;font-size:1.2rem;text-decoration:none;color:var(--tusz);background:var(--zolty);border-radius:22px 22px 6px 22px;padding:17px 20px;min-height:56px}
+.btn-kup:hover{filter:brightness(1.05)}
+.pod-kup{margin-top:10px;font-size:.92rem;color:rgba(245,239,225,.72)}
+.podpis{margin-top:22px;font-size:2rem;color:var(--zolty);transform:rotate(-2deg);transform-origin:left}
+#srodek-kup{max-width:var(--kol);margin:0 auto;padding:18px var(--gut) 0;position:relative;z-index:1}
+#srodek-kup .btn-kup{margin-top:0}
+#srodek-kup p{margin-top:8px;font-size:.92rem;color:var(--szary)}
+
+footer{position:relative;z-index:1;background:#05284B;color:rgba(245,239,225,.7);font-size:.85rem;padding:26px 0 30px}
+footer .kol{display:grid;gap:6px}
+footer a{color:var(--papier)}
+:focus-visible{outline:3px solid var(--zolty);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="gora">
+  <img src="../../assets/logo-5plus-granat.webp" width="423" height="116" alt="Fundacja Pięć Plus">
+  <a href="#e8">297 zł ↓</a>
+</header>
+
+<main>
+
+<!-- ===================== 1. C01 ===================== -->
+<section id="e1" aria-label="Powitanie">
+  <div class="kol">
+    <div class="kto"><span class="av duzy" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span><small>uczę szybkiego czytania</small></div></div>
+    <div class="mowi">
+      <p class="m duze">Super, że tu jesteś.</p>
+    </div>
+    <div class="wybor" id="widelec" role="group" aria-label="Wybierz">
+      <button type="button" class="ty" data-sciezka="czytac">…że chcesz czytać więcej</button>
+      <button type="button" class="ty" data-sciezka="skupienie">…że chcesz odzyskać skupienie</button>
+    </div>
+    <div class="mowi" id="odp1" data-czeka style="margin-top:22px">
+      <p class="m wj">Zobacz, jak możesz przeczytać <b>50 książek w tydzień.</b></p>
+      <p class="m zart wj">Albo w rok.</p>
+      <p class="m wj">Wszystko w Twoim tempie.</p>
+      <p class="m wj sciezka" data-s="czytac" hidden>Pomyśl teraz o książce, do której zbierasz się od roku. Po kursie to dwie godziny.</p>
+      <p class="m wj sciezka" data-s="skupienie" hidden>Jak to jest, że na telefonie skupisz się w każdych warunkach, a do książki potrzebujesz ciszy, spokoju i czasu?</p>
+    </div>
+    <figure class="foto wj"><img src="../../assets/hero-okladka.webp" width="1315" height="880" alt="Piotr Starzyński za trzema stosami książek, w tle biblioteka" fetchpriority="high"></figure>
+    <div class="prawo"><a class="dalej" href="#e2">Zmierz moje tempo</a></div>
+  </div>
+</section>
+
+<!-- ===================== 2. C02 test ===================== -->
+<section id="e2" class="ciemne" aria-label="Test tempa czytania">
+  <div class="kol" id="test">
+    <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
+    <div class="mowi">
+      <p class="m wj wstep">Zróbmy to razem.</p>
+      <p class="m wj"><b>Czytaj swoim normalnym tempem. Wynik jest tylko dla Ciebie.</b></p>
+    </div>
+
+    <div class="tt" id="tt" aria-live="polite">
+      <div class="tt-e" data-e="start">
+        <div class="tt-txt mgla" id="ttTxt1"><p></p>
+          <div class="tt-nak" id="ttNak"><p class="tt-nota">kliknij i czytaj</p><button class="btn" type="button" id="ttStart">Start</button></div>
+        </div>
+        <div class="tt-dol" hidden id="ttStopBox"><button class="btn jasny" type="button" id="ttStop">Przeczytane</button></div>
+        <p class="tt-ost" hidden id="ttZaSzybko">Tak szybko się nie da czytać ze zrozumieniem. Kliknij start i spróbuj jeszcze raz.</p>
+      </div>
+      <div class="tt-e" data-e="pyt1" hidden>
+        <p class="tt-pyt">Którą część Harry’ego Pottera czytałem cały dzień?</p>
+        <div class="tt-odp" data-pyt="1"></div>
+      </div>
+      <div class="tt-e tt-wyn" data-e="wyn1" hidden>
+        <div class="tt-liczba" id="ttWpm">0</div>
+        <div class="tt-jedn">słów na minutę</div>
+        <div class="tt-pasy"><div class="tt-pas twoj"><span>Ty</span><i data-w="0" id="ttPasTy"></i><b id="ttPasTyL">0</b></div></div>
+        <p class="tt-opis" id="ttOpis1"></p>
+        <div class="tt-dol"><button class="btn" type="button" id="ttDalej">Teraz szybciej. Poprowadzę Twój wzrok</button></div>
+      </div>
+      <div class="tt-e" data-e="pro" hidden>
+        <p class="tt-opis" id="ttProOpis" style="margin-top:0"></p>
+        <div class="tt-txt tt-pro" id="ttTxt2" style="margin-top:12px"></div>
+        <div class="tt-dol" id="ttProBox"><button class="btn" type="button" id="ttPro">Prowadź mój wzrok</button></div>
+      </div>
+      <div class="tt-e" data-e="pyt2" hidden>
+        <p class="tt-pyt">Jak nazywam ten stan?</p>
+        <div class="tt-odp" data-pyt="2"></div>
+      </div>
+      <div class="tt-e tt-wyn" data-e="wyn2" hidden>
+        <div class="tt-liczba" id="ttWpm2">0</div>
+        <div class="tt-jedn">słów na minutę z prowadzeniem wzroku</div>
+        <div class="tt-pasy">
+          <div class="tt-pas twoj"><span>Ty</span><i data-w="0" class="ttPasTy2"></i><b class="ttPasTy2L">0</b></div>
+          <div class="tt-pas wz"><span>Z wzrokiem</span><i data-w="0" id="ttPasWz"></i><b id="ttPasWzL">0</b></div>
+        </div>
+        <p class="tt-opis" id="ttOpis2"></p>
+        <p class="tt-ost"><button type="button" id="ttZnowu">Zrób test jeszcze raz</button></p>
+      </div>
+    </div>
+    <a class="pomin" href="#e3">Pomiń test ↓</a>
+  </div>
+</section>
+
+<figure class="stoper wj"><blockquote>Dzięki tym zajęciom książki już <mark>nie będą się kurzyć na półce</mark>.</blockquote><figcaption><span class="gw">★★★★★</span>Renata Woś</figcaption></figure>
+
+<!-- ===================== 3. C03 ===================== -->
+<section id="e3" aria-label="Skąd ten kurs">
+  <div class="kol">
+    <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
+    <div class="mowi">
+      <p class="m wj">Uczę szybkiego czytania od 12 lat.</p>
+      <p class="m wj">Kiedyś największym problemem był brak czasu na czytanie.</p>
+      <p class="m pauza wj">Dzisiaj?</p>
+      <p class="m duze wj">To brak skupienia.</p>
+    </div>
+    <figure class="foto wj">
+      <img src="../../assets/zajecia-slotart-1.webp" width="960" height="720" alt="Piotr prowadzi warsztat, pełna sala słuchaczy" loading="lazy">
+      <div class="cytat-na-foto"><span>Najczęściej na warsztatach słyszę:</span><q>Nie mogę się zebrać do czytania. Po całym dniu trudno mi się zmusić!</q></div>
+    </figure>
+    <div class="wybor"><button type="button" class="ty" data-idz="e4">Też tak mam</button></div>
+  </div>
+</section>
+
+<!-- ===================== 4. C04 ===================== -->
+<section id="e4" class="zielone" aria-label="Dlatego powstał kurs">
+  <div class="kol">
+    <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
+    <div class="mowi">
+      <p class="m duze wj">Dlatego powstał kurs Pogotowie Koncentracji.</p>
+      <p class="m wj">Kursanci, którzy łączą obie metody osiągają lepsze wyniki.</p>
+      <p class="m wj">Czytanie i praca w skupieniu to coś, czego obecnie brakuje nam najbardziej.</p>
+    </div>
+    <div class="duet wj">
+      <figure><img src="../../assets/mockup-sc-przezroczysty.webp" width="1080" height="1080" alt="Kurs Szybkie czytanie na komputerze i telefonie" loading="lazy"><figcaption>Szybkie czytanie</figcaption></figure>
+      <span class="plus" aria-hidden="true">+</span>
+      <figure><img src="assets/makieta-pk.webp" width="900" height="900" alt="Kurs Pogotowie koncentracji na laptopie i telefonie" loading="lazy"><figcaption>Pogotowie koncentracji</figcaption></figure>
+    </div>
+    <div class="mowi" style="margin-top:18px">
+      <p class="m wj">Pogotowie koncentracji? To tylko przywrócenie Twojego mózgu do ustawień fabrycznych sprzed smartfona.</p>
+      <p class="m wj">Kiedy wszyscy mówią o nowych modelach sztucznej inteligencji, ja polecam Ci zainwestować w <span class="nazwa">Twoją Własną Inteligencję</span>.</p>
+      <p class="m wj">Czytając szybko, jesteś w stanie szybciej pracować ze sztuczną inteligencją i sprawdzać to, co wygenerowała.</p>
+      <p class="m zart wj">Żeby na przykład nie wysyłać komuś bzdur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. maile i program naprawczy ===================== -->
+<section id="e5" aria-label="21 dni maili">
+  <div class="kol">
+    <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
+    <div class="mowi">
+      <p class="m wj">Dostajesz maila z krokami, co masz zrobić w poszczególne dni, a jak Ci się nie uda, jest program naprawczy.</p>
+      <p class="m wj">Nie musisz się nad niczym zastanawiać, tylko otworzyć telefon na chwilę codziennie.</p>
+    </div>
+    <img class="koperta wj" src="assets/ikony/koperta-zolta.webp" width="240" height="240" alt="" loading="lazy">
+    <ol class="zeszyt wj">
+      <li><span class="kiedy">po kwadransie</span><p>Czytasz w skupieniu dwa razy szybciej.</p></li>
+      <li><span class="kiedy">za 3 dni</span><p>Czytasz ze wskaźnikiem i masz 20% mniej aktywnego czasu na ekranie.</p></li>
+      <li><span class="kiedy">za 10 dni</span><p>Rzut oka na stronę i wiesz, o czym jest.</p></li>
+      <li><span class="kiedy">za 21 dni</span><p>Masz nawyk sięgania po książkę, czytasz trzy razy więcej.</p></li>
+    </ol>
+    <span class="ty-podp reka">a Ty pytasz</span>
+    <div class="wybor" role="group" aria-label="Twoje pytanie">
+      <button type="button" class="ty" data-pokaz="o-dzis">Dziś nie dam rady</button>
+      <button type="button" class="ty" data-pokaz="o-6dni">Wypadnę na 6 dni</button>
+    </div>
+    <div class="mowi odp-p" style="margin-top:20px">
+      <p class="m wj" id="o-dzis">A jak nie zrobisz dziś, to się nic nie stanie.</p>
+      <p class="m wj" id="o-6dni">A jak nie zrobisz 6 dni pod rząd, i tak dostaniesz opcję, żeby łatwo i szybko wrócić na wyzwanie.</p>
+    </div>
+  </div>
+</section>
+
+<figure class="stoper wj"><blockquote>Od stycznia do połowy marca przeczytałem <mark>18 książek</mark> i 52 książki w roku nie będą raczej stanowić wyzwania.</blockquote><figcaption><span class="gw">★★★★★</span>Aleksander Konieczny</figcaption></figure>
+
+<!-- ===================== 6. korytarz ===================== -->
+<section id="e6" aria-label="Warsztaty">
+  <div class="kol">
+    <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
+    <div class="mowi">
+      <p class="m wj">Na 20-osobowy warsztat przyszło 80 osób.</p>
+      <p class="m zart wj">Musieliśmy wyjść na korytarz.</p>
+    </div>
+    <figure class="foto wj"><img src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Osiemdziesiąt osób na warsztacie szybkiego czytania, siedzą na korytarzu" loading="lazy"><figcaption>Slot Art, ten korytarz</figcaption></figure>
+    <p class="dowod wj">Uczę, jak się uczyć, od 2013 roku. Kurs przeszło <b>ponad 10 tysięcy osób</b>. Mniej niż jeden zwrot na sto zakupów.</p>
+  </div>
+</section>
+
+<div id="srodek-kup"><a class="btn-kup" data-cta="srodek" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet za 297 zł</a><p>Masz spokojne 30 dni na przetestowanie.</p></div>
+
+<!-- ===================== 7. pytania ===================== -->
+<section id="e7" aria-label="Pytania">
+  <div class="kol">
+    <span class="ty-podp reka">coś Cię jeszcze trzyma?</span>
+    <div class="chipy" role="group" aria-label="Pytania">
+      <button type="button" class="ty wybrany" data-chip="q-czas">Nie mam czasu</button>
+      <button type="button" class="ty" data-chip="q-proba">Próbowałem i nie wyszło</button>
+      <button type="button" class="ty" data-chip="q-wiek">Jestem za stary</button>
+      <button type="button" class="ty" data-chip="q-sciema">To ściema</button>
+    </div>
+    <div class="kto" style="margin-top:22px"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
+    <div class="mowi">
+      <div class="chip-odp" id="q-czas">
+        <p class="m">To jest najważniejszy powód, żeby podjąć wyzwanie. Koncentracja wyrzuci chwasty z Twojego dnia: TikTok, shortsy, rolki, niekończący się strumień memów.</p>
+        <p class="m zart">Nie masz czasu na pierdoły. To fakt.</p>
+      </div>
+      <div class="chip-odp" id="q-proba" hidden>
+        <p class="m">Tego rodzaju kursy obiecują totalną zmianę. To główny powód porażki.</p>
+        <p class="m">Ja proszę Cię o <b>piętnaście minut</b> Twojego czasu. Tylko tyle wystarczy, żeby podwoić Twoje tempo czytania. Jak to się uda, to do kolejnej lekcji nie będę Cię musiał zachęcać.</p>
+      </div>
+      <div class="chip-odp" id="q-wiek" hidden>
+        <p class="m">Kiedy jest najlepszy czas na zasadzenie drzewa? 20 lat temu. Drugi najlepszy to dziś.</p>
+        <p class="m">Nigdy nie jest za późno. Mój najstarszy uczeń szybkiego czytania miał <b>87 lat</b>.</p>
+      </div>
+      <div class="chip-odp" id="q-sciema" hidden>
+        <p class="m">Żeby przekonać się, że tak nie jest, wystarczy, że zrobisz mój rozrusznik czytania. To pierwsza lekcja, która aktywuje możliwość czytania, którą już masz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="stoper wj"><blockquote>Oczywiście nie jest to żadna cudowna metoda (...), ale <mark>rzetelny kurs</mark>, pokazujący i ćwiczący szereg sposobów na przyspieszenie czytania (ze zrozumieniem!).</blockquote><figcaption><span class="gw">★★★★★</span>Tomasz Kędra</figcaption></figure>
+
+<!-- ===================== 8. cena, ostatnia wiadomość ===================== -->
+<section id="e8" class="ciemne" aria-label="Cena">
+  <div class="kol">
+    <div class="kto"><span class="av duzy" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
+    <div class="mowi">
+      <p class="m wj">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</p>
+      <p class="m wj">Kompletne wyzwanie (dwa pełne kursy i moja asysta) to koszt 297 złotych.</p>
+    </div>
+    <div class="cena wj"><b>297</b><span>zł</span></div>
+    <p class="termin">do 31 stycznia, 23:59</p>
+    <p class="wpakiecie">Szybkie czytanie + Pogotowie koncentracji · 21 dni maili z krokami i programem naprawczym · rok dostępu</p>
+    <p class="m zart" style="margin-top:20px">Wszystko w Twoim tempie.</p>
+    <a class="btn-kup" data-cta="cena" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
+    <p class="pod-kup">Masz spokojne 30 dni na przetestowanie. BLIK, przelew albo karta, faktura na życzenie.</p>
+    <p class="podpis reka">Piotr</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="kol">
+    <span>© 2026 Fundacja Pięć Plus · <a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a></span>
+    <span><a href="https://5plus.edu.pl/wp-content/uploads/2026/01/Polityka-prywatnosci-Piec-Plus.pdf">Polityka prywatności</a> · <a href="https://5plus.edu.pl/">Strona Fundacji</a></span>
+  </div>
+</footer>
+
+<!-- test tempa: logika z v4-przewodnik.html (wynik w książkach na rok, bez średniej), bez licznika kroków -->
+<script>
+(function(){
+  var d=document,$=function(i){return d.getElementById(i)},box=$('tt');
+  var T1='Pamiętasz ten moment, kiedy w coś się wkręcasz i skupiasz się w stu procentach? Ja pamiętam. Była to szósta część Harry’ego Pottera i powiedziałem rodzicom, że jestem chory. Chociaż nie byłem, bo po prostu musiałem ją przeczytać i czytałem ją cały dzień.';
+  var T2='I to było jeszcze przed szybkim czytaniem. Nazywam to stanem flow z książką, kiedy jesteśmy tak wkręceni w historię, że ktoś może przyjść, pyknąć nas w ramię, a my podskoczymy, bo zapomnieliśmy, że w ogóle jest jakiś świat poza tą książką.';
+  var P={1:[['Szóstą',1],['Pierwszą',0],['Ostatnią',0]],2:[['Flow z książką',1],['Tryb samolotowy',0],['Czytanie na głos',0]]};
+  var KS=68250,S={wpm:0,wz:0,ok:0},t0=0,slow1=T1.split(/\s+/).length;
+  function ksiazki(w){return Math.max(1,Math.round(w*20*365/KS))}
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  function pokaz(e){box.querySelectorAll('.tt-e').forEach(function(x){x.hidden=x.getAttribute('data-e')!==e});
+    var r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)box.scrollIntoView({behavior:'smooth',block:'start'})}
+  function licz(el,cel){var st=performance.now();(function a(){var p=Math.min(1,(performance.now()-st)/900);el.textContent=fmt(Math.round(cel*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(a)})()}
+  function pasy(sc){var m=0;sc.querySelectorAll('.tt-pas i').forEach(function(i){m=Math.max(m,+i.getAttribute('data-w'))});
+    requestAnimationFrame(function(){sc.querySelectorAll('.tt-pas i').forEach(function(i){i.style.width=(100*(+i.getAttribute('data-w'))/m)+'%'})})}
+  function odpowiedzi(n,po){var b=box.querySelector('[data-pyt="'+n+'"]');b.innerHTML='';
+    P[n].slice().sort(function(){return Math.random()-.5}).forEach(function(o){
+      var x=d.createElement('button');x.type='button';x.textContent=o[0];
+      x.onclick=function(){b.querySelectorAll('button').forEach(function(y){y.disabled=true});x.classList.add(o[1]?'ok':'zle');
+        if(o[1])S.ok++;else b.querySelectorAll('button').forEach(function(y){P[n].forEach(function(q){if(q[1]&&q[0]===y.textContent)y.classList.add('ok')})});
+        setTimeout(po,o[1]?600:1100)};
+      b.appendChild(x)})}
+  $('ttTxt1').querySelector('p').textContent=T1;
+  $('ttStart').onclick=function(){$('ttTxt1').classList.remove('mgla');$('ttNak').hidden=true;$('ttStopBox').hidden=false;$('ttZaSzybko').hidden=true;box.scrollIntoView({behavior:'smooth',block:'start'});t0=performance.now()};
+  $('ttStop').onclick=function(){var s=(performance.now()-t0)/1000,w=Math.round(slow1/(s/60));
+    if(s<6||w>1200){$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;$('ttZaSzybko').hidden=false;return}
+    S.wpm=Math.max(60,Math.min(900,w));odpowiedzi(1,wynik1);pokaz('pyt1')};
+  function wynik1(){pokaz('wyn1');var w=S.wpm,sc=box.querySelector('[data-e="wyn1"]');licz($('ttWpm'),w);
+    $('ttPasTy').setAttribute('data-w',w);$('ttPasTyL').textContent=fmt(w);pasy(sc);
+    $('ttOpis1').innerHTML='Teraz: około <b>'+ksiazki(w)+' książek w rok</b> przy 20 minutach dziennie (szacunek). Zobacz, co się stanie, kiedy poprowadzę Twój wzrok.'}
+  $('ttDalej').onclick=function(){S.wz=Math.min(1000,Math.max(250,Math.round(S.wpm*1.5)));
+    $('ttProOpis').innerHTML='Poprowadzę Twój wzrok w tempie <b>'+fmt(S.wz)+' słów na minutę</b>, półtora raza szybciej niż Twoje. Patrz tylko na żółte podświetlenie i nie wracaj wzrokiem.';
+    $('ttTxt2').innerHTML=T2.split(' ').map(function(x){return '<span>'+x+'</span>'}).join(' ');$('ttProBox').hidden=false;pokaz('pro')};
+  $('ttPro').onclick=function(){$('ttProBox').hidden=true;var sp=$('ttTxt2').querySelectorAll('span'),G=3,ms=G*60000/S.wz,i=0;
+    (function krok(){for(var k=0;k<sp.length;k++){sp[k].className=k<i?'za':(k<i+G?'tu':'')}
+      if(i>=sp.length){setTimeout(function(){odpowiedzi(2,wynik2);pokaz('pyt2')},500);return}i+=G;setTimeout(krok,ms)})()};
+  function wynik2(){pokaz('wyn2');var pm=d.querySelector('.pomin');if(pm)pm.hidden=true;var sc=box.querySelector('[data-e="wyn2"]'),w=S.wz;licz($('ttWpm2'),w);
+    sc.querySelector('.ttPasTy2').setAttribute('data-w',S.wpm);sc.querySelector('.ttPasTy2L').textContent=fmt(S.wpm);
+    $('ttPasWz').setAttribute('data-w',w);$('ttPasWzL').textContent=fmt(w);pasy(sc);
+    $('ttOpis2').innerHTML=(S.ok===2?'Oba pytania trafione. ':'')+'Ze wskaźnikiem: około <b>'+ksiazki(w)+' książek w rok</b>. To pierwsza technika z kursu. Proponuję Ci piętnaście minut z czytaniem dziennie.'}
+  $('ttZnowu').onclick=function(){S={wpm:0,wz:0,ok:0};$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;pokaz('start')};
+})();
+</script>
+
+<!-- rozmowa: wiadomości wchodzą przy przewijaniu albo od razu po kliknięciu -->
+<script id="rozmowa">
+(function(){
+  var d=document;
+  function pokazWszystko(el){el.querySelectorAll('.wj').forEach(function(x,i){setTimeout(function(){x.classList.add('on')},i*140)})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.01});
+    d.querySelectorAll('.wj').forEach(function(x){io.observe(x)});
+  } else d.querySelectorAll('.wj').forEach(function(x){x.classList.add('on')});
+  // 1: widelec dwóch pragnień; odpowiedź czeka na wybór, przewinięcie albo 3 s
+  var wid=d.getElementById('widelec'),o1=d.getElementById('odp1');
+  function pusc(){if(!o1.hasAttribute('data-czeka'))return;o1.removeAttribute('data-czeka');setTimeout(function(){pokazWszystko(o1)},30)}
+  setTimeout(pusc,3000);addEventListener('scroll',function sc(){if(scrollY>30){pusc();removeEventListener('scroll',sc)}},{passive:true});
+  wid.querySelectorAll('.ty').forEach(function(b){b.onclick=function(){
+    wid.classList.add('po');wid.querySelectorAll('.ty').forEach(function(x){x.classList.toggle('wybrany',x===b);x.setAttribute('aria-pressed',x===b)});
+    d.querySelectorAll('#odp1 .sciezka').forEach(function(s){s.hidden=s.getAttribute('data-s')!==b.getAttribute('data-sciezka')});
+    pusc();setTimeout(function(){o1.scrollIntoView({behavior:'smooth',block:'start'})},60)}});
+  // przyciski „idź dalej”
+  d.querySelectorAll('[data-idz]').forEach(function(b){b.onclick=function(){b.classList.add('wybrany');var s=d.getElementById(b.getAttribute('data-idz'));pokazWszystko(s);s.scrollIntoView({behavior:'smooth',block:'start'})}});
+  // pytania z odpowiedzią (obie widoczne przy przewijaniu; klik podkreśla swoją)
+  d.querySelectorAll('[data-pokaz]').forEach(function(b){b.onclick=function(){
+    var g=b.parentNode;g.classList.add('po');g.querySelectorAll('.ty').forEach(function(x){x.classList.toggle('wybrany',x===b)});
+    var o=d.getElementById(b.getAttribute('data-pokaz'));
+    g.parentNode.querySelectorAll('.odp-p .m').forEach(function(m){m.classList.add('on');m.style.opacity=(m===o?'1':'.45')});
+    o.scrollIntoView({behavior:'smooth',block:'center'})}});
+  // chipy pytań: jedna odpowiedź naraz, pierwsza widoczna od startu
+  d.querySelectorAll('[data-chip]').forEach(function(b){b.onclick=function(){
+    d.querySelectorAll('[data-chip]').forEach(function(x){x.classList.toggle('wybrany',x===b)});
+    d.querySelectorAll('.chip-odp').forEach(function(o){o.hidden=o.id!==b.getAttribute('data-chip')})}});
+})();
+</script>
+<script id="bez-wdow">/* bez wdów i sierotek (Piotr 18.11), jak w v9 */
+(function(){var Q='p,li,blockquote,figcaption,q';function f(){document.querySelectorAll(Q).forEach(function(e){if(e.closest('footer,.tt'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ost=null;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s („])([aiouwzAIOUWZ]) /g,'$1$2 ');if(/\S/.test(n.nodeValue))ost=n}if(ost&&e.textContent.trim().split(/\s+/).length>3){ost.nodeValue=ost.nodeValue.replace(/ (\S+\s*)$/,' $1')}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script>
+<script>document.addEventListener('DOMContentLoaded',()=>{const q=location.search;if(!q)return;document.querySelectorAll('a[href*="kursy.piecplus.pl/s/"]').forEach(a=>{a.href+=(a.href.includes('?')?'&':'?')+q.slice(1)})})</script>
+<!-- piksel 458793526185383 dopiero na produkcji, nie w podglądzie -->
+</body>
+</html>
