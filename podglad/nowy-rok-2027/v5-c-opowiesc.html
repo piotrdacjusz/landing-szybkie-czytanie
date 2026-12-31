@@ -204,6 +204,21 @@ footer{position:relative;z-index:1;background:#05284B;color:rgba(245,239,225,.7)
 footer .kol{display:grid;gap:6px}
 footer a{color:var(--papier)}
 :focus-visible{outline:3px solid var(--zolty);outline-offset:2px}
+
+/* ===== TURA 31.12: teksty, okładki i ceny z uwag do A ===== */
+.wielkie{display:block;font-weight:900;letter-spacing:-.045em;line-height:.94}.wielkie span{display:block;white-space:nowrap}.wielkie u{text-decoration-thickness:.07em;text-underline-offset:.1em}
+.kursy{text-align:center;margin-top:14px}.kursy figure{margin:0}.kursy img{width:min(88%,calc(18svh * 2.545));height:auto;margin:0 auto}
+.kursy figcaption{font-family:'Lato',sans-serif;font-weight:900;font-size:clamp(1.35rem,6.2vw,1.75rem);line-height:1.1;margin-top:5px}
+.kursy .plus{display:block;font-family:'Lato',sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--zolty);margin:3px 0 4px}
+.stara{font-weight:900;font-size:1.7rem;color:#FF6B5E;text-decoration:line-through;text-decoration-thickness:3px}
+ul.w-cenie{list-style:none;margin-top:22px;font-size:1.15rem}ul.w-cenie li{padding:9px 0;border-bottom:1px solid rgba(251,246,234,.2)}ul.w-cenie b{color:var(--zolty)}
+.gwar{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:1.08rem;line-height:1.38}.gwar b{display:block;font-size:1.22rem}
+.gwar svg{width:44px;flex:none;fill:none;stroke:var(--zolty);stroke-width:2;stroke-linecap:round}
+.m .wielkie{font-size:min(14.6vw,82px);color:var(--granat);margin-top:6px}.m .wielkie span:first-child{font-size:1.12em}.m .wielkie span+span{font-size:1.23em}#odp1 .zart{margin-top:14px}
+.zwycz span{display:block;white-space:nowrap}.zwycz{font-size:min(4.7vw,1.25rem)}
+.cena{align-items:center;gap:10px;margin-top:14px}.cena b{font-size:clamp(3.6rem,17vw,4.6rem)}.cena span{font-size:1.4rem}.cena em{font-style:normal;font-size:1.55rem;line-height:1;transform:rotate(-2deg);margin-left:6px}
+.btn-kup{margin-top:12px}
+[hidden]{display:none!important}.stara{white-space:nowrap;font-size:1.5rem}.wielkie span+span{font-size:1.22em!important}
 </style>
 </head>
 <body>
@@ -227,8 +242,8 @@ footer a{color:var(--papier)}
       <button type="button" class="ty" data-sciezka="skupienie">…że chcesz odzyskać skupienie</button>
     </div>
     <div class="mowi" id="odp1" data-czeka style="margin-top:22px">
-      <p class="m wj">Zobacz, jak możesz przeczytać <b>50 książek w tydzień.</b></p>
-      <p class="m zart wj">Albo w rok.</p>
+      <p class="m wj">Zobacz, jak możesz przeczytać<span class="wielkie"><span>50 książek</span><span>w <u>tydzień</u></span></span></p>
+      <p class="m zart wj">albo w rok :)</p>
       <p class="m wj">Wszystko w Twoim tempie.</p>
       <p class="m wj sciezka" data-s="czytac" hidden>Pomyśl teraz o książce, do której zbierasz się od roku. Po kursie to dwie godziny.</p>
       <p class="m wj sciezka" data-s="skupienie" hidden>Jak to jest, że na telefonie skupisz się w każdych warunkach, a do książki potrzebujesz ciszy, spokoju i czasu?</p>
@@ -244,13 +259,13 @@ footer a{color:var(--papier)}
     <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
     <div class="mowi">
       <p class="m wj wstep">Zróbmy to razem.</p>
-      <p class="m wj"><b>Czytaj swoim normalnym tempem. Wynik jest tylko dla Ciebie.</b></p>
+      <p class="m wj zwycz"><b><span>Czytaj swoim zwyczajnym tempem.</span><span>Wynik jest tylko dla Ciebie.</span></b></p>
     </div>
 
     <div class="tt" id="tt" aria-live="polite">
       <div class="tt-e" data-e="start">
         <div class="tt-txt mgla" id="ttTxt1"><p></p>
-          <div class="tt-nak" id="ttNak"><p class="tt-nota">kliknij i czytaj</p><button class="btn" type="button" id="ttStart">Start</button></div>
+          <div class="tt-nak" id="ttNak"><button class="btn" type="button" id="ttStart">Start, mierzę czas</button></div>
         </div>
         <div class="tt-dol" hidden id="ttStopBox"><button class="btn jasny" type="button" id="ttStop">Przeczytane</button></div>
         <p class="tt-ost" hidden id="ttZaSzybko">Tak szybko się nie da czytać ze zrozumieniem. Kliknij start i spróbuj jeszcze raz.</p>
@@ -286,7 +301,6 @@ footer a{color:var(--papier)}
         <p class="tt-ost"><button type="button" id="ttZnowu">Zrób test jeszcze raz</button></p>
       </div>
     </div>
-    <a class="pomin" href="#e3">Pomiń test ↓</a>
   </div>
 </section>
 
@@ -297,7 +311,7 @@ footer a{color:var(--papier)}
   <div class="kol">
     <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
     <div class="mowi">
-      <p class="m wj">Uczę szybkiego czytania od 12 lat.</p>
+      <p class="m wj">Uczę szybkiego czytania od 13 lat.</p>
       <p class="m wj">Kiedyś największym problemem był brak czasu na czytanie.</p>
       <p class="m pauza wj">Dzisiaj?</p>
       <p class="m duze wj">To brak skupienia.</p>
@@ -306,6 +320,7 @@ footer a{color:var(--papier)}
       <img src="../../assets/zajecia-slotart-1.webp" width="960" height="720" alt="Piotr prowadzi warsztat, pełna sala słuchaczy" loading="lazy">
       <div class="cytat-na-foto"><span>Najczęściej na warsztatach słyszę:</span><q>Nie mogę się zebrać do czytania. Po całym dniu trudno mi się zmusić!</q></div>
     </figure>
+    <div class="mowi" style="margin-top:22px"><p class="m duze wj">A przecież wszyscy chcemy czytać.</p></div>
     <div class="wybor"><button type="button" class="ty" data-idz="e4">Też tak mam</button></div>
   </div>
 </section>
@@ -315,15 +330,10 @@ footer a{color:var(--papier)}
   <div class="kol">
     <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
     <div class="mowi">
-      <p class="m duze wj">Dlatego powstał kurs Pogotowie Koncentracji.</p>
-      <p class="m wj">Kursanci, którzy łączą obie metody osiągają lepsze wyniki.</p>
-      <p class="m wj">Czytanie i praca w skupieniu to coś, czego obecnie brakuje nam najbardziej.</p>
+      <p class="m duze wj">Właśnie dlatego powstał kurs Pogotowie koncentracji.</p>
+      <p class="m wj">Tak często słyszałem na moich warsztatach, że ludzie nie mogą się skupić, że nagrałem kurs dla wszystkich, którzy chcą czytać, ale życie w biegu im to utrudnia.</p>
     </div>
-    <div class="duet wj">
-      <figure><img src="../../assets/mockup-sc-przezroczysty.webp" width="1080" height="1080" alt="Kurs Szybkie czytanie na komputerze i telefonie" loading="lazy"><figcaption>Szybkie czytanie</figcaption></figure>
-      <span class="plus" aria-hidden="true">+</span>
-      <figure><img src="assets/makieta-pk.webp" width="900" height="900" alt="Kurs Pogotowie koncentracji na laptopie i telefonie" loading="lazy"><figcaption>Pogotowie koncentracji</figcaption></figure>
-    </div>
+    <figure class="foto wj"><img src="../../assets/droga2/krok-1.webp" width="1200" height="800" alt="Piotr Starzyński w fotelu notuje w zeszycie" loading="lazy"></figure>
     <div class="mowi" style="margin-top:18px">
       <p class="m wj">Pogotowie koncentracji? To tylko przywrócenie Twojego mózgu do ustawień fabrycznych sprzed smartfona.</p>
       <p class="m wj">Kiedy wszyscy mówią o nowych modelach sztucznej inteligencji, ja polecam Ci zainwestować w <span class="nazwa">Twoją Własną Inteligencję</span>.</p>
@@ -338,7 +348,8 @@ footer a{color:var(--papier)}
   <div class="kol">
     <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
     <div class="mowi">
-      <p class="m wj">Dostajesz maila z krokami, co masz zrobić w poszczególne dni, a jak Ci się nie uda, jest program naprawczy.</p>
+      <p class="m duze wj">Jak to działa?</p>
+      <p class="m wj">Dostajesz maila z krokami, co masz zrobić w poszczególne dni.</p>
       <p class="m wj">Nie musisz się nad niczym zastanawiać, tylko otworzyć telefon na chwilę codziennie.</p>
     </div>
     <img class="koperta wj" src="assets/ikony/koperta-zolta.webp" width="240" height="240" alt="" loading="lazy">
@@ -347,15 +358,16 @@ footer a{color:var(--papier)}
       <li><span class="kiedy">za 3 dni</span><p>Czytasz ze wskaźnikiem i masz 20% mniej aktywnego czasu na ekranie.</p></li>
       <li><span class="kiedy">za 10 dni</span><p>Rzut oka na stronę i wiesz, o czym jest.</p></li>
       <li><span class="kiedy">za 21 dni</span><p>Masz nawyk sięgania po książkę, czytasz trzy razy więcej.</p></li>
+      <li><span class="kiedy">przez rok</span><p><b>Trzy tygodnie to tylko początek.</b> W ramach wyzwania noworocznego dostajesz dostęp do pełnego kursu Szybkie czytanie i pełnego kursu Pogotowie koncentracji, z którymi rozwijasz swoje czytanie i skupienie przez cały kolejny rok.</p></li>
     </ol>
     <span class="ty-podp reka">a Ty pytasz</span>
     <div class="wybor" role="group" aria-label="Twoje pytanie">
       <button type="button" class="ty" data-pokaz="o-dzis">Dziś nie dam rady</button>
-      <button type="button" class="ty" data-pokaz="o-6dni">Wypadnę na 6 dni</button>
+      <button type="button" class="ty" data-pokaz="o-6dni">A jak zapomnę o kursie?</button>
     </div>
     <div class="mowi odp-p" style="margin-top:20px">
       <p class="m wj" id="o-dzis">A jak nie zrobisz dziś, to się nic nie stanie.</p>
-      <p class="m wj" id="o-6dni">A jak nie zrobisz 6 dni pod rząd, i tak dostaniesz opcję, żeby łatwo i szybko wrócić na wyzwanie.</p>
+      <p class="m wj" id="o-6dni">Na jeden dzień, na tydzień, na pół roku? To też nic się nie stanie. Co jakiś czas wyślę Ci maila z przypomnieniem i sposobem łatwego powrotu do kursu i wyzwania. <b>Zero poczucia winy, wszystko dostosowane do Ciebie.</b></p>
     </div>
   </div>
 </section>
@@ -368,14 +380,14 @@ footer a{color:var(--papier)}
     <div class="kto"><span class="av" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
     <div class="mowi">
       <p class="m wj">Na 20-osobowy warsztat przyszło 80 osób.</p>
-      <p class="m zart wj">Musieliśmy wyjść na korytarz.</p>
+      <p class="m zart wj">Musieliśmy przenieść zajęcia na korytarz.</p>
     </div>
     <figure class="foto wj"><img src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Osiemdziesiąt osób na warsztacie szybkiego czytania, siedzą na korytarzu" loading="lazy"><figcaption>Slot Art, ten korytarz</figcaption></figure>
-    <p class="dowod wj">Uczę, jak się uczyć, od 2013 roku. Kurs przeszło <b>ponad 10 tysięcy osób</b>. Mniej niż jeden zwrot na sto zakupów.</p>
+    <p class="dowod wj">Uczę, jak się uczyć, od 2013 roku. Kurs szybkiego czytania ukończyło <b>ponad 12,5 tysiąca osób</b>. W całej fundacji na sto zakupów przypada mniej niż jeden zwrot.</p>
   </div>
 </section>
 
-<div id="srodek-kup"><a class="btn-kup" data-cta="srodek" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet za 297 zł</a><p>Masz spokojne 30 dni na przetestowanie.</p></div>
+<div id="srodek-kup"><a class="btn-kup" data-cta="srodek" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet za 297 zł</a><p>Masz spokojne 30 dni na przetestowanie obu kursów.</p></div>
 
 <!-- ===================== 7. pytania ===================== -->
 <section id="e7" aria-label="Pytania">
@@ -416,14 +428,17 @@ footer a{color:var(--papier)}
     <div class="kto"><span class="av duzy" role="img" aria-label="Piotr Starzyński"></span><div><span class="reka">Piotr</span></div></div>
     <div class="mowi">
       <p class="m wj">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</p>
-      <p class="m wj">Kompletne wyzwanie (dwa pełne kursy i moja asysta) to koszt 297 złotych.</p>
     </div>
-    <div class="cena wj"><b>297</b><span>zł</span></div>
-    <p class="termin">do 31 stycznia, 23:59</p>
-    <p class="wpakiecie">Szybkie czytanie + Pogotowie koncentracji · 21 dni maili z krokami i programem naprawczym · rok dostępu</p>
-    <p class="m zart" style="margin-top:20px">Wszystko w Twoim tempie.</p>
+    <div class="kursy wj">
+      <figure><img src="assets/makieta-sc-pozioma.webp" width="1400" height="550" alt="" loading="lazy"><figcaption>Szybkie czytanie</figcaption></figure>
+      <span class="plus" aria-label="plus">+</span>
+      <figure><img src="assets/makieta-pk-pozioma.webp" width="1400" height="550" alt="" loading="lazy"><figcaption>Pogotowie koncentracji</figcaption></figure>
+    </div>
+    <div class="cena"><s class="stara">597 zł</s><b>297</b><span>zł</span><em class="reka">do końca stycznia</em></div>
     <a class="btn-kup" data-cta="cena" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
-    <p class="pod-kup">Masz spokojne 30 dni na przetestowanie. BLIK, przelew albo karta, faktura na życzenie.</p>
+    <ul class="w-cenie"><li><b>15 minut</b> na start</li><li><b>21 dni</b> wyzwania</li><li><b>Rok</b> na opanowanie wszystkich technik z obu kursów</li></ul>
+    <div class="gwar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10.5 14v-4a5.5 5.5 0 0 1 11 0v4M16 20v3"/></svg><p><b>Gwarancja satysfakcji</b>Masz spokojne 30 dni na przetestowanie obu kursów.</p></div>
+    <p class="pod-kup">BLIK, przelew albo karta. Wystawiamy faktury.</p>
     <p class="podpis reka">Piotr</p>
   </div>
 </section>
@@ -516,5 +531,12 @@ footer a{color:var(--papier)}
 (function(){var Q='p,li,blockquote,figcaption,q';function f(){document.querySelectorAll(Q).forEach(function(e){if(e.closest('footer,.tt'))return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ost=null;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s („])([aiouwzAIOUWZ]) /g,'$1$2 ');if(/\S/.test(n.nodeValue))ost=n}if(ost&&e.textContent.trim().split(/\s+/).length>3){ost.nodeValue=ost.nodeValue.replace(/ (\S+\s*)$/,' $1')}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script>
 <script>document.addEventListener('DOMContentLoaded',()=>{const q=location.search;if(!q)return;document.querySelectorAll('a[href*="kursy.piecplus.pl/s/"]').forEach(a=>{a.href+=(a.href.includes('?')?'&':'?')+q.slice(1)})})</script>
 <!-- piksel 458793526185383 dopiero na produkcji, nie w podglądzie -->
+<!-- bez wdów i sierotek -->
+<script>
+document.querySelectorAll('p,blockquote,figcaption,li').forEach(function(e){if(e.closest('footer,.tt')||e.querySelector('p'))return;
+  var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,o=null;
+  while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g,'$1$2\u00a0');if(/\S/.test(n.nodeValue))o=n}
+  if(o&&e.textContent.trim().split(/\s+/).length>3)o.nodeValue=o.nodeValue.replace(/ (\S+\s*)$/,'\u00a0$1')});
+</script>
 </body>
 </html>

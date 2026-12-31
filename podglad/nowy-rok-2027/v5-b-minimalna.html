@@ -143,6 +143,24 @@ p,blockquote{text-wrap:pretty}
 .s5-stopka a{color:rgba(251,246,234,.6)}
 
 @media (min-width:700px){:root{--pad:32px}.s1-foto{height:48svh}}
+
+/* ===== TURA 31.12: teksty, okładki i ceny z uwag do A ===== */
+.wielkie{display:block;font-weight:900;letter-spacing:-.045em;line-height:.94}.wielkie span{display:block;white-space:nowrap}.wielkie u{text-decoration-thickness:.07em;text-underline-offset:.1em}
+.kursy{text-align:center;margin-top:14px}.kursy figure{margin:0}.kursy img{width:min(88%,calc(18svh * 2.545));height:auto;margin:0 auto}
+.kursy figcaption{font-family:'Lato',sans-serif;font-weight:900;font-size:clamp(1.35rem,6.2vw,1.75rem);line-height:1.1;margin-top:5px}
+.kursy .plus{display:block;font-family:'Lato',sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--zolty);margin:3px 0 4px}
+.stara{font-weight:900;font-size:1.7rem;color:#FF6B5E;text-decoration:line-through;text-decoration-thickness:3px}
+ul.w-cenie{list-style:none;margin-top:22px;font-size:1.15rem}ul.w-cenie li{padding:9px 0;border-bottom:1px solid rgba(251,246,234,.2)}ul.w-cenie b{color:var(--zolty)}
+.gwar{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:1.08rem;line-height:1.38}.gwar b{display:block;font-size:1.22rem}
+.gwar svg{width:44px;flex:none;fill:none;stroke:var(--zolty);stroke-width:2;stroke-linecap:round}
+.s1-foto{height:33svh;min-height:205px}.s1-50{font-weight:400;margin-top:14px}.wielkie{color:var(--zolty);font-size:min(17.4vw,92px);margin:4px 0 0}.wielkie span:first-child{font-size:1.14em}.wielkie span+span{font-size:1.25em}.s1-rok{color:var(--krem);margin:14px 0 6px}
+.s2-c02{font-weight:700;font-size:min(5.4vw,1.5rem);color:var(--krem)}.s2-c02 span{display:block;white-space:nowrap}
+.s3-foto{margin-bottom:0}.s3-prz{margin-top:18px}
+.s4-dwie{margin-top:34px;display:grid;gap:22px}.s4-dwie p{font-size:1.15rem;line-height:1.4;font-weight:700;padding-left:14px;border-left:3px solid var(--zolty)}.s4-dwie span{display:block;font-weight:400;font-size:.95rem;margin-top:5px;color:rgba(251,246,234,.8)}.s4-dwie i{font-style:normal;color:var(--zolty);letter-spacing:2px}
+#s4{padding-bottom:56px}.s5-przed{font-weight:900;font-size:clamp(1.35rem,6vw,1.75rem);line-height:1.16}
+.s5-cena{flex-wrap:nowrap;align-items:center;gap:12px}.s5-kwota{font-size:clamp(3.6rem,17.5vw,4.8rem)}.s5-zl{font-size:1.4rem}.s5-do{font-size:1.6rem;margin:0}.s5-cta{margin-top:14px}.s5-cena>span{white-space:nowrap}.s5-cena>.s5-do{white-space:normal}
+.s5-mail{margin-top:20px;font-size:1.08rem;line-height:1.45}.s5-plat{margin-top:14px}
+[hidden]{display:none!important}.stara{white-space:nowrap;font-size:1.5rem}.wielkie span+span{font-size:1.22em!important}
 </style>
 </head>
 <body>
@@ -157,7 +175,7 @@ p,blockquote{text-wrap:pretty}
   <div class="w s1-tresc">
     <h1 class="s1-h1">Super, że tu jesteś.</h1>
     <p class="s1-ze"><span>że chcesz czytać więcej</span><span>że chcesz odzyskać skupienie</span></p>
-    <p class="s1-50">Zobacz, jak możesz przeczytać <b>50</b> książek w tydzień.<span class="s1-rok reka">Albo w rok. Wszystko w Twoim tempie.</span></p>
+    <p class="s1-50">Zobacz, jak możesz przeczytać<span class="wielkie"><span>50 książek</span><span>w <u>tydzień</u></span></span><span class="s1-rok reka">albo w rok :)</span>Wszystko w Twoim tempie.</p>
     <div class="s1-cta"><a class="btn" href="#s2">Sprawdź swoje tempo</a></div>
   </div>
 </section>
@@ -166,16 +184,15 @@ p,blockquote{text-wrap:pretty}
 <section class="ekran" id="s2" aria-label="Test tempa czytania">
   <div class="w">
     <h2 class="s2-h">Ile książek przeczytasz w rok?</h2>
-    <p class="s2-c02">Czytaj swoim normalnym tempem. Wynik jest tylko dla Ciebie.</p>
+    <p class="s2-c02"><span>Czytaj swoim zwyczajnym tempem.</span><span>Wynik jest tylko dla Ciebie.</span></p>
 
     <div class="tt" id="tt" aria-live="polite">
       <div class="tt-e" data-e="start">
         <div class="tt-txt mgla" id="ttTxt1"><p></p>
-          <div class="tt-nak" id="ttNak"><button class="btn" type="button" id="ttStart">Start</button></div>
+          <div class="tt-nak" id="ttNak"><button class="btn" type="button" id="ttStart">Start, mierzę czas</button></div>
         </div>
         <div class="tt-dol" hidden id="ttStopBox"><button class="btn btn--ciemny" type="button" id="ttStop">Przeczytane</button></div>
         <p class="tt-ost" hidden id="ttZaSzybko">Tak szybko się nie da czytać ze zrozumieniem. Kliknij start i spróbuj jeszcze raz.</p>
-        <a class="tt-pomin" href="#s3" id="ttPomin">Pomiń test</a>
       </div>
 
       <div class="tt-e" data-e="pyt1" hidden>
@@ -217,17 +234,17 @@ p,blockquote{text-wrap:pretty}
 <section class="ekran s3" id="s3" aria-label="Skąd ten kurs">
   <div class="w">
     <div class="s3-gora">
-      <p class="s3-12">Uczę szybkiego czytania od <b>12 lat.</b></p>
-      <figure class="s3-foto"><img src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Uczestnicy warsztatu szybkiego czytania przy stołach na korytarzu" loading="lazy"><figcaption>80 osób na korytarzu</figcaption></figure>
+      <p class="s3-12">Uczę szybkiego czytania od <b>13 lat.</b></p>
+      <figure class="s3-foto"><img src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Uczestnicy warsztatu szybkiego czytania przy stołach na korytarzu" loading="lazy"></figure>
     </div>
     <p class="s3-p1">Kiedyś największym problemem był brak czasu na czytanie.</p>
     <p class="s3-dzis">Dzisiaj?</p>
     <p class="s3-brak">To <span class="zakr">brak skupienia.</span> Najczęściej na warsztatach słyszę:</p>
     <p class="s3-cyt">„Nie mogę się zebrać do czytania. Po całym dniu trudno mi się zmusić!”</p>
+    <p class="s3-prz"><b>A przecież wszyscy chcemy czytać.</b> Na 20-osobowy warsztat przyszło 80 osób. Musieliśmy przenieść zajęcia na korytarz.</p>
     <div class="s3-pk">
-      <p>Dlatego powstał kurs <b>Pogotowie Koncentracji.</b></p>
-      <p>Kursanci, którzy łączą obie metody osiągają lepsze wyniki.</p>
-      <p>Czytanie i praca w skupieniu to coś, czego obecnie brakuje nam najbardziej.</p>
+      <p>Właśnie dlatego powstał kurs <b>Pogotowie koncentracji.</b></p>
+      <p>Tak często słyszałem na moich warsztatach, że ludzie nie mogą się skupić, że nagrałem kurs dla wszystkich, którzy chcą czytać, ale życie w biegu im to utrudnia.</p>
     </div>
   </div>
 </section>
@@ -241,20 +258,28 @@ p,blockquote{text-wrap:pretty}
       <p class="s4-reszta">i 52 książki w roku nie będą raczej stanowić wyzwania.</p>
     </blockquote>
     <div class="s4-kto"><span class="s4-av" aria-hidden="true"></span><div><b>Aleksander Konieczny</b><span><span class="gw">★★★★★</span> opinia z Google</span></div></div>
+    <div class="s4-dwie">
+      <p>„Teraz mogę przeczytać więcej książek w krótszym czasie i lepiej zrozumieć ich treść.”<span><i>★★★★★</i> Piotr Cieślak</span></p>
+      <p>„Dzięki tym zajęciom książki już nie będą się kurzyć na półce.”<span><i>★★★★★</i> Renata Woś</span></p>
+    </div>
   </div>
 </section>
 
 <!-- =================== S5. CENA -->
 <section class="ekran" id="s5" aria-label="Cena">
   <div class="w">
-    <p class="s5-nazwa">Twoja Własna Inteligencja</p>
-    <p class="s5-co">Szybkie czytanie + Pogotowie koncentracji, 21&nbsp;dni maili z krokiem, rok dostępu.</p>
-    <div class="s5-mock"><img src="../../assets/mockup-sc-przezroczysty.webp" width="1080" height="1080" alt="Kurs Szybkie czytanie na laptopie i telefonie" loading="lazy"><img src="assets/makieta-pk.webp" width="900" height="900" alt="Kurs Pogotowie koncentracji na monitorze i telefonie" loading="lazy"></div>
-    <div class="s5-cena"><span class="s5-kwota">297</span><span class="s5-zl">zł</span></div>
-    <span class="s5-do reka">do 31.01, 23:59</span>
+    <p class="s5-przed">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</p>
+    <div class="kursy">
+      <figure><img src="assets/makieta-sc-pozioma.webp" width="1400" height="550" alt="" loading="lazy"><figcaption>Szybkie czytanie</figcaption></figure>
+      <span class="plus" aria-label="plus">+</span>
+      <figure><img src="assets/makieta-pk-pozioma.webp" width="1400" height="550" alt="" loading="lazy"><figcaption>Pogotowie koncentracji</figcaption></figure>
+    </div>
+    <div class="s5-cena"><s class="stara">597 zł</s><span><span class="s5-kwota">297</span><span class="s5-zl"> zł</span></span><span class="s5-do reka">do końca stycznia</span></div>
     <div class="s5-cta"><a class="btn btn-kup" data-cta="s5" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a></div>
-    <p class="s5-30">Masz spokojne 30 dni na przetestowanie.</p>
-    <p class="s5-plat">BLIK, przelew albo karta. Faktura na życzenie.</p>
+    <ul class="w-cenie"><li><b>15 minut</b> na start</li><li><b>21 dni</b> wyzwania</li><li><b>Rok</b> na opanowanie wszystkich technik z obu kursów</li></ul>
+    <p class="s5-mail">Dostajesz maila z krokami na poszczególne dni. <b>Trzy tygodnie to tylko początek:</b> oba pełne kursy masz przez cały rok. A jak zapomnisz o kursie na dzień, tydzień albo pół roku, to nic się nie stanie. Wyślę Ci maila ze sposobem łatwego powrotu. Zero poczucia winy.</p>
+    <div class="gwar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10.5 14v-4a5.5 5.5 0 0 1 11 0v4M16 20v3"/></svg><p><b>Gwarancja satysfakcji</b>Masz spokojne 30 dni na przetestowanie obu kursów.</p></div>
+    <p class="s5-plat">BLIK, przelew albo karta. Wystawiamy faktury.</p>
     <footer class="s5-stopka"><span>© 2026 Fundacja Pięć Plus</span><a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a><a href="https://5plus.edu.pl/wp-content/uploads/2026/01/Polityka-prywatnosci-Piec-Plus.pdf">Polityka prywatności</a></footer>
   </div>
 </section>
@@ -295,7 +320,7 @@ p,blockquote{text-wrap:pretty}
   }
   $('ttTxt1').querySelector('p').textContent=T1;
   $('ttStart').onclick=function(){
-    $('ttTxt1').classList.remove('mgla');$('ttNak').hidden=true;$('ttStopBox').hidden=false;$('ttZaSzybko').hidden=true;$('ttPomin').hidden=true;
+    $('ttTxt1').classList.remove('mgla');$('ttNak').hidden=true;$('ttStopBox').hidden=false;$('ttZaSzybko').hidden=true;
     t0=performance.now();cl('event','test_start')};
   $('ttStop').onclick=function(){
     var s=(performance.now()-t0)/1000,w=Math.round(slow1/(s/60));
@@ -323,7 +348,7 @@ p,blockquote{text-wrap:pretty}
     $('ttPlus').textContent='+'+(k2-k1)+' książek';polka($('polka2'),k2,k1);
     $('ttOpis2').innerHTML=(S.ok===2?'Oba pytania trafione. ':'')+'To pierwsza technika z kursu. Proponuję Ci piętnaście minut z czytaniem dziennie.';
     cl('event','test_koniec')}
-  $('ttZnowu').onclick=function(){S={wpm:0,wz:0,ok:0};$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;$('ttPomin').hidden=false;pokaz('start')};
+  $('ttZnowu').onclick=function(){S={wpm:0,wz:0,ok:0};$('ttTxt1').classList.add('mgla');$('ttNak').hidden=false;$('ttStopBox').hidden=true;pokaz('start')};
 })();
 </script>
 <script>/* zakreślenie rysuje się, gdy opinia wjeżdża na ekran */

@@ -243,6 +243,55 @@ footer p+p{margin-top:8px}
 #s3{--h:200svh}
 .tt-dalej{margin-top:18px}
 .duet-nazwy{display:flex;gap:10px;align-items:baseline;font-weight:900;font-size:1.15rem;color:#fff;margin:4px 0 16px}.duet-nazwy span:nth-child(2){color:var(--zolty)}
+
+/* ===== TURA 31.12 (uwagi Piotra): wyraźniej, bez narastania i przypinania ===== */
+.scena,#s1,#s3,#s5{height:auto;--h:auto}.scena-in{position:relative;height:auto;min-height:100svh}
+.cienki{font-weight:700}.cienki b{font-weight:900;color:var(--zolty)}
+.sredni{font-weight:400;color:#fff}.sredni b{font-weight:900}
+#s1 .cienki{font-size:clamp(1.65rem,7.4vw,2.2rem)}#s1 .witaj .linia:not(:first-child){color:#fff;font-weight:400}
+#s1 .tlo{height:52svh}#s1 .tresc{padding-top:34svh;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#s1 .obietnica{margin-top:16px}#s1 .sredni{font-size:clamp(1.15rem,5.2vw,1.45rem)}
+.wielkie{font-weight:900;color:var(--zolty);letter-spacing:-.045em;line-height:.92;margin-top:4px;font-size:min(17.6vw,104px)}
+.wielkie span{display:block;white-space:nowrap}.wielkie u{text-decoration-thickness:.07em;text-underline-offset:.1em}
+#s1 .obietnica .albo .reka{display:block;color:#fff;font-size:clamp(2rem,9vw,2.7rem);margin:14px 0 4px}
+#s1 .wskazowka{display:none}
+#s2 .reka-pyt{font-size:clamp(2rem,9vw,2.6rem)}
+#s2 h2{font-weight:700;font-size:min(5.5vw,1.6rem);line-height:1.35}#s2 h2 span{display:block;white-space:nowrap}
+.tt-pyt,.tt-ksiazki{font-weight:700}.tt-liczba{font-weight:900}.tt-txt{color:#fff}
+#s3 .brak{font-weight:700}#s3 .brak b{font-weight:900}.dzis.maly{font-weight:900!important}
+#s5 .scena-in{justify-content:flex-start}#s5 .kadr img{object-position:50% 30%;transform:none}#s5 .tresc{margin-top:6px;padding-bottom:40px}
+#s6{padding:40px 0 64px;height:auto;background:var(--noc)}#s6 .kor{width:100%;max-height:78svh;object-fit:cover;object-position:50% 60%;margin:22px 0}
+#s6 .reka{color:var(--zolty)}
+#s7{height:auto;background:linear-gradient(180deg,var(--zielen),#0b2a19);padding-bottom:64px}
+#s7 .praca{width:100%;height:46svh;object-fit:cover;object-position:52% 40%;margin-bottom:28px}
+#s8{padding-top:72px}#s8 .nazwa b{display:block;font-weight:900;font-size:clamp(1.8rem,8vw,2.4rem);line-height:1.1;color:#fff}#s8 .nazwa .reka{font-size:clamp(1.7rem,7.6vw,2.1rem)}
+#s8 h2{margin-top:44px;font-weight:900;font-size:clamp(1.7rem,7.6vw,2.2rem)}#s8 .maile{margin-top:8px;font-size:1.22rem;line-height:1.4;color:#fff}
+.przystanek p{color:#fff}.przystanek p b{color:var(--zolty)}.ruch .przystanek{opacity:1;transform:none}
+#s8 .luz{font-family:inherit;font-weight:400;font-size:1.22rem;line-height:1.42;transform:none;margin-top:48px}
+#s8 .luz .reka{font-size:clamp(2.1rem,9.4vw,2.7rem);color:var(--zolty)}#s8 .luz p+p{margin-top:12px}
+#s9{padding:68px 0}#s9 blockquote{font-weight:700;margin-top:8px}#s9 .drugi{margin-top:36px}#s9 .gw{font-size:1.35rem}
+#cena .kadr{height:46svh;min-height:300px}#cena .kadr img{object-position:58% 20%}
+#cena .kadr::after{background:linear-gradient(180deg,var(--noc) 0,rgba(6,17,29,0) 14%,rgba(6,17,29,0) 62%,var(--noc) 100%)}
+.oferta{padding-top:10px}.oferta .cienki{font-size:clamp(1.35rem,6vw,1.8rem);line-height:1.16}
+.kursy{margin-top:14px;text-align:center}.kursy img{width:min(88%,calc(18svh * 2.545));height:auto;margin:0 auto}
+.kursy figcaption{font-weight:900;font-size:clamp(1.35rem,6.2vw,1.75rem);line-height:1.1;color:#fff;margin-top:5px}
+.kursy .plus{display:block;font-weight:900;font-size:1.9rem;line-height:1;color:var(--zolty);margin:3px 0 4px}
+.cena-blok{margin-top:14px;gap:6px 14px;align-items:baseline}.stara{font-weight:900;font-size:1.7rem;color:#FF5B4D;text-decoration:line-through;text-decoration-thickness:3px}
+.kwota{font-weight:900;font-size:clamp(3.6rem,17.5vw,4.8rem);line-height:.9}
+.btn-kup{margin-top:14px;font-size:1.2rem}
+ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cenie li{padding:9px 0;border-bottom:1px solid rgba(243,236,223,.16)}ul.w-cenie b{color:var(--zolty);font-weight:900}
+.gwar{display:flex;gap:14px;align-items:center;margin-top:26px;font-size:1.1rem;line-height:1.38;color:#fff}.gwar b{display:block;font-size:1.25rem}
+.gwar svg{width:46px;flex:none;fill:none;stroke:var(--zolty);stroke-width:2;stroke-linecap:round}
+#omnie{background:var(--papier);color:var(--tusz);padding-bottom:60px;font-size:1.18rem;line-height:1.45}#omnie .lawka{width:100%;height:44svh;object-fit:cover;object-position:68% 30%}
+#omnie h2,#mat h2{font-weight:900;font-size:clamp(1.75rem,7.8vw,2.3rem);line-height:1.1}#omnie h2{margin:28px 0 12px;color:var(--granat)}
+.liczby{display:grid;gap:14px;margin:24px 0}.liczby b{display:block;font-weight:900;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.05;color:var(--zielen)}
+.loga{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px;align-items:center;justify-items:center;margin:20px 0;padding:20px 14px;background:#fff;border-radius:14px}.loga>img{max-height:34px;max-width:100%;object-fit:contain}.loga span{display:flex;align-items:center;gap:6px;font-size:.78rem;line-height:1.1;font-weight:700}.loga span img{height:32px}
+#omnie .reka{color:var(--burgund);font-size:clamp(1.9rem,8.4vw,2.4rem)}
+#mat{background:var(--granat);color:#fff;padding:60px 0 calc(64px + env(safe-area-inset-bottom))}#mat .wst{margin-top:10px;font-size:1.18rem}
+#mat dl{margin-top:20px}#mat dl div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(243,236,223,.18)}#mat dt{font-weight:700;font-size:1.05rem;line-height:1.25}#mat dt small{display:block;font-weight:400;font-size:.86rem;color:rgba(243,236,223,.72);margin-top:3px}#mat dd{font-weight:900;font-size:1.12rem;text-align:right;white-space:nowrap}#mat .wynik{border:0}#mat .wynik dd{color:var(--zolty);font-size:1.3rem}#mat .reka{font-size:2rem;margin-top:4px}
+.wielkie span:first-child{font-size:1.14em}.wielkie span+span{font-size:1.25em}#s1 .tresc{padding-top:29svh}
+#omnie p{text-wrap:wrap}.cena-blok{flex-wrap:nowrap;align-items:center}.termin{font-size:1.6rem}
+[hidden]{display:none!important}.stara{white-space:nowrap;font-size:1.5rem}.wielkie span+span{font-size:1.22em!important}
 </style>
 </head>
 <body>
@@ -256,14 +305,15 @@ footer p+p{margin-top:8px}
       <img src="../../assets/logo-5plus-zloto.webp" width="423" height="116" alt="Fundacja Pięć Plus">
     </header>
     <div class="tresc">
-      <h1 class="cienki witaj wstep">
+      <h1 class="cienki witaj">
         <span class="linia">Super, że tu jesteś.</span>
         <span class="linia">że chcesz czytać więcej</span>
         <span class="linia">że chcesz odzyskać skupienie</span>
       </h1>
       <div class="obietnica">
-        <p class="sredni">Zobacz, jak możesz przeczytać <b>50 książek</b> w tydzień.</p>
-        <p class="reka">Albo w rok.</p>
+        <p class="sredni">Zobacz, jak możesz przeczytać</p>
+        <p class="wielkie"><span>50 książek</span><span>w <u>tydzień</u></span></p>
+        <p class="albo"><span class="reka">albo w rok :)</span></p>
         <p class="sredni">Wszystko w Twoim tempie.</p>
       </div>
       <a class="przycisk start-test" href="#s2">Sprawdź swoje tempo</a>
@@ -276,7 +326,7 @@ footer p+p{margin-top:8px}
 <section id="s2" aria-label="Zmierz swoje tempo">
   <div class="wrap" id="test">
     <p class="reka-pyt">Ile książek przeczytasz w rok?</p>
-    <h2>Czytaj swoim normalnym tempem. Wynik jest tylko dla Ciebie.</h2>
+    <h2><span>Czytaj swoim zwyczajnym tempem.</span><span>Wynik jest tylko dla Ciebie.</span></h2>
 
     <div class="tt" id="tt" aria-live="polite">
       <div class="tt-e" data-e="start">
@@ -322,7 +372,6 @@ footer p+p{margin-top:8px}
         <p class="tt-ost"><button type="button" id="ttZnowu">Zrób test jeszcze raz</button></p>
       </div>
     </div>
-    <a class="pomin" href="#s3" id="ttPomin">Pomiń test</a>
   </div>
 </section>
 
@@ -331,10 +380,10 @@ footer p+p{margin-top:8px}
   <div class="scena-in">
     <div class="tlo"><img src="assets/piotr-mysli.webp" width="1200" height="800" alt="Piotr Starzyński czyta w fotelu" loading="lazy"></div>
     <div class="tresc">
-      <h2 class="cienki" data-narr>Uczę szybkiego czytania od 12 lat.</h2>
-      <p class="sredni" data-narr data-pauza="3">Kiedyś największym problemem był <b>brak czasu</b> na czytanie.</p>
-      <p class="dzis maly" data-narr data-pauza="3">Dzisiaj?</p>
-      <p class="brak" data-narr data-pauza="3">To <b>brak skupienia.</b></p>
+      <h2 class="cienki">Uczę szybkiego czytania od 13 lat.</h2>
+      <p class="sredni">Kiedyś największym problemem był <b>brak czasu</b> na czytanie.</p>
+      <p class="dzis maly">Dzisiaj?</p>
+      <p class="brak">To <b>brak skupienia.</b></p>
     </div>
   </div>
 </section>
@@ -344,56 +393,52 @@ footer p+p{margin-top:8px}
 <!-- ============ 5. NA WARSZTATACH (C03, część 3) ============ -->
 <section class="scena" id="s5" aria-label="Na warsztatach">
   <div class="scena-in">
-    <div class="kadr"><img src="../../assets/zajecia-czacki-2026.webp" width="1280" height="853" alt="Piotr Starzyński prowadzi warsztat w liceum" loading="lazy"></div>
+    <div class="kadr"><img src="assets/piotr-skron.webp" width="1600" height="1067" alt="Piotr Starzyński nad otwartą książką, z palcami przy skroniach" loading="lazy"></div>
     <div class="tresc">
-      <p class="sredni" data-narr>Najczęściej na warsztatach słyszę:</p>
-      <blockquote class="cytat" data-narr data-pauza="2"><span class="q">„</span>Nie mogę się zebrać do czytania. Po całym dniu trudno mi się zmusić!<span class="q">”</span></blockquote>
+      <p class="sredni">Najczęściej na warsztatach słyszę:</p>
+      <blockquote class="cytat"><span class="q">„</span>Nie mogę się zebrać do czytania. Po całym dniu trudno mi się zmusić!<span class="q">”</span></blockquote>
     </div>
   </div>
 </section>
 
 <!-- ============ 6. KORYTARZ ============ -->
-<section class="scena" id="s6" aria-label="Korytarz">
-  <div class="scena-in">
-    <div class="tlo"><img src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Około 80 uczestników warsztatu na korytarzu, przy stołach" loading="lazy"></div>
-    <div class="tresc">
-      <p class="cienki" data-narr>Na 20-osobowy warsztat przyszło <b>80 osób.</b></p>
-      <p class="reka" data-narr data-pauza="3">Musieliśmy wyjść na korytarz.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 7. DLATEGO POWSTAŁ (C04) ============ -->
-<section class="scena" id="s7" aria-label="Dwa kursy">
-  <div class="scena-in">
-    <div class="tresc">
-      <div class="makiety" aria-hidden="true">
-        <img class="sc" src="../../assets/mockup-sc-przezroczysty.webp" width="1080" height="1080" alt="" loading="lazy">
-        <img class="pk" src="assets/makieta-pk.webp" width="900" height="900" alt="" loading="lazy">
-        <span class="plus">+</span>
-      </div>
-      <p class="duet-nazwy"><span>Szybkie czytanie</span><span>i</span><span>Pogotowie koncentracji</span></p>
-      <h2 class="cienki" data-narr>Dlatego powstał kurs Pogotowie Koncentracji.</h2>
-      <p class="sredni" data-narr data-pauza="2">Kursanci, którzy łączą obie metody osiągają lepsze wyniki.</p>
-      <p class="sredni" data-narr data-pauza="2">Czytanie i praca w skupieniu to coś, czego obecnie brakuje nam najbardziej.</p>
-      <p class="nazwa" data-ukryj><b>Twoja Własna Inteligencja</b><span class="reka">czytaj szybko i w pełnym skupieniu</span></p>
-      <a class="drugi-krok" href="#cena" data-ukryj>297 zł do 31.01 · zobacz, co dostajesz ↓</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 8. 21 DNI ============ -->
-<section id="s8" class="ruch" aria-label="Krok po kroku">
+<section id="s6" aria-label="Korytarz">
+  <div class="wrap"><h2 class="cienki">A przecież wszyscy chcemy czytać.</h2></div>
+  <img class="kor" src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Około 80 uczestników warsztatu na korytarzu, przy stołach" loading="lazy">
   <div class="wrap">
-    <h2>Dostajesz maila z krokami, co masz zrobić w poszczególne dni.</h2>
+    <p class="cienki">Na 20-osobowy warsztat przyszło <b>80 osób.</b></p>
+    <p class="reka">Musieliśmy przenieść zajęcia na korytarz.</p>
+  </div>
+</section>
+
+<!-- ============ 7. DLATEGO POWSTAŁ ============ -->
+<section id="s7" aria-label="Pogotowie koncentracji">
+  <img class="praca" src="../../assets/droga2/krok-1.webp" width="1200" height="800" alt="Piotr Starzyński w fotelu notuje w zeszycie" loading="lazy">
+  <div class="wrap">
+    <h2 class="cienki">Właśnie dlatego powstał kurs Pogotowie koncentracji.</h2>
+    <p class="sredni">Tak często słyszałem na moich warsztatach, że ludzie nie mogą się skupić, że nagrałem kurs dla wszystkich, którzy chcą czytać, ale życie w biegu im to utrudnia.</p>
+  </div>
+</section>
+
+<!-- ============ 8. JAK TO DZIAŁA ============ -->
+<section id="s8" class="ruch" aria-label="Jak to działa">
+  <div class="wrap">
+    <p class="nazwa"><b>Twoja Własna Inteligencja</b><span class="reka">czytaj szybko i w pełnym skupieniu</span></p>
+    <h2>Jak to działa?</h2>
+    <p class="maile">Dostajesz maila z krokami, co masz zrobić w poszczególne dni.</p>
     <div class="trasa" id="trasa">
       <span class="nic" aria-hidden="true"></span>
       <div class="przystanek"><span class="kiedy">po kwadransie</span><p>Czytasz w skupieniu dwa razy szybciej.</p></div>
       <div class="przystanek"><span class="kiedy">za 3 dni</span><p>Czytasz ze wskaźnikiem.</p></div>
       <div class="przystanek"><span class="kiedy">za 10 dni</span><p>Rzut oka na stronę i wiesz, o czym jest.</p></div>
       <div class="przystanek"><span class="kiedy">za 21 dni</span><p>Masz nawyk sięgania po książkę.</p></div>
+      <div class="przystanek"><span class="kiedy">przez cały rok</span><p><b>Trzy tygodnie to tylko początek.</b> W ramach wyzwania noworocznego dostajesz dostęp do pełnego kursu Szybkie czytanie i pełnego kursu Pogotowie koncentracji, z którymi rozwijasz swoje czytanie i skupienie przez cały kolejny rok.</p></div>
     </div>
-    <p class="luz">A jak nie zrobisz dziś, to się nic nie stanie.</p>
+    <div class="luz">
+      <p class="reka">A jak zapomnisz o kursie?</p>
+      <p>Na jeden dzień, na tydzień, na pół roku? <b>To nic się nie stanie.</b> Co jakiś czas wyślę Ci maila z przypomnieniem i sposobem łatwego powrotu do kursu i wyzwania.</p>
+      <p><b>Zero poczucia winy.</b> Wszystko dostosowane do Ciebie.</p>
+    </div>
   </div>
 </section>
 
@@ -406,25 +451,68 @@ footer p+p{margin-top:8px}
       <figcaption>Aleksander Konieczny, opinia w Google</figcaption>
     </figure>
     <figure class="drugi">
+      <div class="gw" aria-label="5 gwiazdek w Google">★★★★★</div>
+      <blockquote>Teraz mogę przeczytać <span class="zakreslenie">więcej książek w krótszym czasie</span> i lepiej zrozumieć ich treść.</blockquote>
+      <figcaption>Piotr Cieślak, opinia w Google</figcaption>
+    </figure>
+    <figure class="drugi">
+      <div class="gw" aria-label="5 gwiazdek w Google">★★★★★</div>
       <blockquote>Dzięki tym zajęciom książki już nie będą się <span class="zakreslenie">kurzyć na półce</span>.</blockquote>
-      <figcaption>Woś, opinia w Google</figcaption>
+      <figcaption>Renata Woś, opinia w Google</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ============ 10. FINAŁ Z CENĄ ============ -->
 <section id="cena" aria-label="Cena">
-  <div class="kadr">
-    <img src="assets/piotr-biurko.webp" width="900" height="900" alt="Piotr Starzyński przy biurku" loading="lazy">
-    <div class="naglowek"><div class="wrap"><p class="cienki">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</p></div></div>
+  <div class="kadr"><img src="assets/piotr-usmiech.webp" width="1600" height="1067" alt="Piotr Starzyński uśmiecha się znad otwartej książki" loading="lazy"></div>
+  <div class="wrap oferta">
+    <p class="cienki">Przed Tobą rok z wieloma książkami i skupieniem ostrym jak brzytwa.</p>
+    <div class="kursy">
+      <figure><img src="assets/makieta-sc-pozioma.webp" width="1400" height="550" alt="" loading="lazy"><figcaption>Szybkie czytanie</figcaption></figure>
+      <span class="plus" aria-label="plus">+</span>
+      <figure><img src="assets/makieta-pk-pozioma.webp" width="1400" height="550" alt="" loading="lazy"><figcaption>Pogotowie koncentracji</figcaption></figure>
+    </div>
+    <div class="cena-blok"><s class="stara">597 zł</s><span class="kwota">297<small>zł</small></span><span class="termin">do końca stycznia</span></div>
+    <a class="przycisk btn-kup" data-cta="final" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
   </div>
   <div class="wrap">
-    <p class="w-cenie"><b>Szybkie czytanie + Pogotowie koncentracji.</b> 21 dni maili z krokiem i program naprawczy po przerwie. Rok dostępu.</p>
-    <div class="cena-blok"><span class="kwota">297<small>zł</small></span><span class="termin">do 31.01, 23:59</span></div>
-    <a class="przycisk btn-kup" data-cta="final" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
-    <p class="spokojnie">Masz spokojne 30 dni na przetestowanie.</p>
+    <ul class="w-cenie"><li><b>15 minut</b> na start</li><li><b>21 dni</b> wyzwania</li><li><b>Rok</b> na opanowanie wszystkich technik z obu kursów</li></ul>
+    <div class="gwar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10.5 14v-4a5.5 5.5 0 0 1 11 0v4M16 20v3"/></svg><p><b>Gwarancja satysfakcji</b>Masz spokojne 30 dni na przetestowanie obu kursów.</p></div>
     <p class="platnosc">BLIK, przelew albo karta. Wystawiamy faktury.</p>
-    <div class="autor"><div><span class="reka">Piotr Starzyński</span><span>Uczę, jak się uczyć, od 2013 roku.</span></div></div>
+  </div>
+</section>
+
+<!-- ============ 11. O MNIE (ze starego landingu) ============ -->
+<section id="omnie" aria-label="O mnie">
+  <img class="lawka" src="../../assets/droga2/piotr-lawka.webp" width="1200" height="800" alt="Piotr Starzyński uśmiecha się na ławce w parku, z kartkami na kolanach" loading="lazy">
+  <div class="wrap">
+    <h2>Nazywam się Piotr Starzyński.</h2>
+    <p>Uczę szybkiego czytania od 13 lat. Jestem przewodniczącym polskiego WABA League i złotym medalistą na międzynarodowych zawodach w czytaniu.</p>
+    <div class="liczby">
+      <p><b>12,5 tysiąca</b>ponad tyle osób ukończyło kurs szybkiego czytania, który nagrałem</p>
+      <p><b>mniej niż 1 na 100</b>tyle zakupów kursów naszej fundacji kończy się zwrotem</p>
+    </div>
+    <p>I chociaż pracowałem dla największych,</p>
+    <div class="loga"><img src="../../assets/loga/google.webp" alt="Google" loading="lazy"><img src="../../assets/loga/allegro.webp" alt="Allegro" loading="lazy"><img src="../../assets/loga/rossmann.webp" alt="Rossmann" loading="lazy"><img src="../../assets/loga/tvp.png" alt="Telewizja Polska" loading="lazy"><img src="../../assets/loga/kruk.webp" alt="KRUK S.A." loading="lazy"><span><img src="../../assets/loga/godlo-rp.png" alt="" loading="lazy">Sąd Najwyższy</span></div>
+    <p class="reka">najbardziej chcę nauczyć szybko czytać Ciebie.</p>
+  </div>
+</section>
+
+<!-- ============ 12. MATEMATYKA CZYTANIA (ze starego landingu, przeliczona na 50 książek) ============ -->
+<section id="mat" aria-label="Matematyka czytania">
+  <div class="wrap">
+    <h2>50 książek w tydzień?</h2>
+    <p class="wst">Z wykształcenia jestem statystykiem i wiem, co robię :)</p>
+    <dl>
+      <div><dt>Jedna książka<small>7 słów × 39 wersów × 250 stron</small></dt><dd>68 250 słów</dd></div>
+      <div><dt>50 książek<small>50 × 68 250</small></dt><dd>3 412 500 słów</dd></div>
+      <div><dt>Czytasz 630 słów na minutę<small>3 412 500 : 630 = 5 417 minut</small></dt><dd>90 godzin</dd></div>
+      <div><dt>Tydzień ma<small>7 × 24</small></dt><dd>168 godzin</dd></div>
+      <div class="wynik"><dt>Zostaje Ci<small>168 − 90 = 78 godzin</small></dt><dd>11 godzin dziennie</dd></div>
+    </dl>
+    <p class="reka">na spacer, jedzenie i sen :)</p>
+    <a class="przycisk btn-kup" data-cta="mat" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
   </div>
 </section>
 </main>
@@ -451,7 +539,7 @@ footer p+p{margin-top:8px}
   function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
   function przewin(){box.scrollIntoView({behavior:gladko?'smooth':'auto',block:'start'})}
   function pokaz(e){
-    box.querySelectorAll('.tt-e').forEach(function(x){x.hidden=x.getAttribute('data-e')!==e});$('ttPomin').hidden=(e==='wyn2');
+    box.querySelectorAll('.tt-e').forEach(function(x){x.hidden=x.getAttribute('data-e')!==e});
     var r=box.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)przewin();
   }
   function licz(el,cel){if(!gladko){el.textContent=fmt(cel);return}var st=performance.now();(function a(){var p=Math.min(1,(performance.now()-st)/900);el.textContent=fmt(Math.round(cel*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(a)})()}
@@ -500,63 +588,17 @@ footer p+p{margin-top:8px}
 })();
 </script>
 
-<!-- SCENY: tekst narasta słowo po słowie przy przewijaniu, obraz lekko się oddala -->
+<!-- trasa i zakreślenia; bez wdów i sierotek -->
 <script>
 (function(){
-  var d=document,ruch=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* bez wdów: jednoliterowe spójniki sklejone z następnym słowem */
-  function sierotki(t){return t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g,'$1$2 ')}
-  function potnij(el){
-    var w=d.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,lista=[];
-    while(n=w.nextNode())if(/\S/.test(n.nodeValue))lista.push(n);
-    lista.forEach(function(t){
-      var f=d.createDocumentFragment();
-      sierotki(t.nodeValue).split(/( +)/).forEach(function(k){
-        if(!k)return;
-        if(/^ +$/.test(k)||!/\S/.test(k)){f.appendChild(d.createTextNode(k));return}
-        var s=d.createElement('span');s.className='w';s.textContent=k;f.appendChild(s)});
-      t.parentNode.replaceChild(f,t)});
-  }
-  d.querySelectorAll('[data-narr]').forEach(potnij);
-  if(!ruch)return;
-  d.documentElement.classList.add('narr-on');
-
-  var sceny=[].map.call(d.querySelectorAll('.scena'),function(s){
-    var kroki=[];
-    s.querySelectorAll('[data-narr],[data-ukryj]').forEach(function(el){
-      var p=+(el.getAttribute('data-pauza')||0);
-      if(el.classList.contains('wstep'))return;
-      if(el.hasAttribute('data-ukryj')){kroki.push({el:el,waga:p+3});return}
-      el.querySelectorAll('.w').forEach(function(w,i){kroki.push({el:w,waga:i?1:1+p})});
-    });
-    var suma=kroki.reduce(function(a,k){return a+k.waga},0);
-    return {s:s,kroki:kroki,suma:suma,img:s.querySelector('.tlo img,.kadr img'),wstep:s.querySelector('.wstep')};
-  });
-
-  /* pierwsza scena: powitanie pojawia się samo, po chwili */
-  var wstep=d.querySelector('.wstep');
-  if(wstep){wstep.querySelectorAll('.w').forEach(function(w,i){setTimeout(function(){w.classList.add('jest');w.dataset.stale=1},250+i*110)})}
-
-  function rysuj(){
-    var vh=innerHeight;
-    sceny.forEach(function(o){
-      var r=o.s.getBoundingClientRect();
-      if(r.bottom<-vh||r.top>vh*1.2)return;
-      var zakres=Math.max(1,r.height-vh),p=Math.min(1,Math.max(0,-r.top/zakres));
-      var cel=Math.min(1,p/0.78)*o.suma+(r.top<vh*.15?1.5:0),acc=0;
-      o.kroki.forEach(function(k){acc+=k.waga;if(k.el.dataset.stale)return;k.el.classList.toggle('jest',acc<=cel)});
-      if(o.img)o.img.style.setProperty('--kb',(1.07-0.07*p).toFixed(4));
-    });
-    var tr=d.getElementById('trasa');
-    if(tr){var b=tr.getBoundingClientRect(),t=Math.min(1,Math.max(0,(vh*.8-b.top)/(b.height)));tr.style.setProperty('--t',t.toFixed(3))}
-  }
-  var czeka=false;
-  addEventListener('scroll',function(){if(!czeka){czeka=true;requestAnimationFrame(function(){czeka=false;rysuj()})}},{passive:true});
-  addEventListener('resize',rysuj);rysuj();
-
-  /* trasa i zakreślenia: pojawiają się, gdy wejdą w kadr */
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('jest');io.unobserve(e.target)}})},{rootMargin:'0px 0px -18% 0px'});
-  d.querySelectorAll('.przystanek,.zakreslenie').forEach(function(x){io.observe(x)});
+  var d=document;
+  d.querySelectorAll('p,h1,h2,blockquote,figcaption,li').forEach(function(e){if(e.closest('footer,.tt'))return;
+    var w=d.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,ost=null;
+    while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g,'$1$2\u00a0');if(/\S/.test(n.nodeValue))ost=n}
+    if(ost&&e.textContent.trim().split(/\s+/).length>3)ost.nodeValue=ost.nodeValue.replace(/ (\S+\s*)$/,'\u00a0$1')});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){d.querySelectorAll('.ruch').forEach(function(x){x.classList.remove('ruch')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('jest');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+  d.querySelectorAll('.zakreslenie').forEach(function(x){io.observe(x)});
 })();
 </script>
 
