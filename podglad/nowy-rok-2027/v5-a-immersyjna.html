@@ -292,6 +292,26 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
 .wielkie span:first-child{font-size:1.14em}.wielkie span+span{font-size:1.25em}#s1 .tresc{padding-top:29svh}
 #omnie p{text-wrap:wrap}.cena-blok{flex-wrap:nowrap;align-items:center}.termin{font-size:1.6rem}
 [hidden]{display:none!important}.stara{white-space:nowrap;font-size:1.5rem}.wielkie span+span{font-size:1.22em!important}
+/* ===== TURA 2, 31.12 po południu (uwagi Piotra) ===== */
+#s1 .scena-in{min-height:0}#s1 .tresc{padding-bottom:18px}#s2{padding-top:34px;padding-bottom:44px}
+#s5 .scena-in{min-height:0}#s5 .tresc{padding-bottom:0}
+#s6{padding:18px 0 34px}
+.kor-ramka{position:relative;overflow:hidden}.kor-ramka .kor{margin:0 0 6px!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 80%,transparent 100%)}
+.kor-ramka h2.reka{position:absolute;z-index:1;left:0;right:0;top:9%;margin:0 auto!important;max-width:560px;padding:0 var(--gut);color:var(--noc)!important;font-size:clamp(2.5rem,11.4vw,3.2rem)!important;line-height:.98;transform:rotate(-2deg);text-shadow:0 0 14px rgba(255,255,255,.75),0 0 4px rgba(255,255,255,.6)}
+#s6 .lacznik{margin-top:22px}
+#s7{background:linear-gradient(180deg,var(--noc) 0,var(--zielen) 44svh,#0f3a23 100%);padding-bottom:30px}
+#s7 .praca{margin-bottom:6px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 66%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 66%,transparent 100%)}
+#s8{padding:34px 0 52px;background:linear-gradient(180deg,#0f3a23 0,var(--granat) 90px,#05264a 100%)}#s8 h2{margin-top:0}
+#s8 .luz{margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,236,223,.2);font-size:1.02rem;line-height:1.45;color:var(--jasny)}
+#omnie .ciebie{font-weight:900;font-size:clamp(1.6rem,7.2vw,2.1rem);line-height:1.12;letter-spacing:-.012em;color:var(--granat)}
+#faq{background:var(--papier);color:var(--tusz);padding:56px 0}
+#faq h2{font-weight:900;font-size:clamp(1.75rem,7.8vw,2.3rem);line-height:1.1;margin-bottom:14px}
+#faq details{border-bottom:1px solid rgba(31,35,54,.2)}
+#faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:900;font-size:1.12rem;line-height:1.3}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";font-weight:400;font-size:1.7rem;line-height:1;color:var(--zielen);flex:none}
+#faq details[open] summary::after{content:"–"}
+#faq details p{padding:0 0 18px;font-size:1.08rem;line-height:1.5}
 </style>
 </head>
 <body>
@@ -403,11 +423,12 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
 
 <!-- ============ 6. KORYTARZ ============ -->
 <section id="s6" aria-label="Korytarz">
-  <div class="wrap"><h2 class="cienki">A przecież wszyscy chcemy czytać.</h2></div>
-  <img class="kor" src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Około 80 uczestników warsztatu na korytarzu, przy stołach" loading="lazy">
+  <div class="kor-ramka"><h2 class="reka">A przecież wszyscy chcemy czytać.</h2>
+  <img class="kor" src="../../assets/zajecia-slotart-korytarz.webp" width="960" height="1280" alt="Około 80 uczestników warsztatu na korytarzu, przy stołach" loading="lazy"></div>
   <div class="wrap">
     <p class="cienki">Na 20-osobowy warsztat przyszło <b>80 osób.</b></p>
     <p class="reka">Musieliśmy przenieść zajęcia na korytarz.</p>
+    <p class="sredni lacznik">I znowu najczęstszym problemem było <b>skupienie się na książce.</b></p>
   </div>
 </section>
 
@@ -423,7 +444,6 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
 <!-- ============ 8. JAK TO DZIAŁA ============ -->
 <section id="s8" class="ruch" aria-label="Jak to działa">
   <div class="wrap">
-    <p class="nazwa"><b>Twoja Własna Inteligencja</b><span class="reka">czytaj szybko i w pełnym skupieniu</span></p>
     <h2>Jak to działa?</h2>
     <p class="maile">Dostajesz maila z krokami, co masz zrobić w poszczególne dni.</p>
     <div class="trasa" id="trasa">
@@ -434,11 +454,7 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
       <div class="przystanek"><span class="kiedy">za 21 dni</span><p>Masz nawyk sięgania po książkę.</p></div>
       <div class="przystanek"><span class="kiedy">przez cały rok</span><p><b>Trzy tygodnie to tylko początek.</b> W ramach wyzwania noworocznego dostajesz dostęp do pełnego kursu Szybkie czytanie i pełnego kursu Pogotowie koncentracji, z którymi rozwijasz swoje czytanie i skupienie przez cały kolejny rok.</p></div>
     </div>
-    <div class="luz">
-      <p class="reka">A jak zapomnisz o kursie?</p>
-      <p>Na jeden dzień, na tydzień, na pół roku? <b>To nic się nie stanie.</b> Co jakiś czas wyślę Ci maila z przypomnieniem i sposobem łatwego powrotu do kursu i wyzwania.</p>
-      <p><b>Zero poczucia winy.</b> Wszystko dostosowane do Ciebie.</p>
-    </div>
+    <p class="luz"><b>A jak zapomnisz o kursie?</b> Na dzień, tydzień albo pół roku? To nic się nie stanie. Wyślę Ci maila ze sposobem łatwego powrotu. Zero poczucia winy.</p>
   </div>
 </section>
 
@@ -495,7 +511,7 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
     </div>
     <p>I chociaż pracowałem dla największych,</p>
     <div class="loga"><img src="../../assets/loga/google.webp" alt="Google" loading="lazy"><img src="../../assets/loga/allegro.webp" alt="Allegro" loading="lazy"><img src="../../assets/loga/rossmann.webp" alt="Rossmann" loading="lazy"><img src="../../assets/loga/tvp.png" alt="Telewizja Polska" loading="lazy"><img src="../../assets/loga/kruk.webp" alt="KRUK S.A." loading="lazy"><span><img src="../../assets/loga/godlo-rp.png" alt="" loading="lazy">Sąd Najwyższy</span></div>
-    <p class="reka">najbardziej chcę nauczyć szybko czytać Ciebie.</p>
+    <p class="ciebie">najbardziej chcę nauczyć szybko czytać Ciebie.</p>
   </div>
 </section>
 
@@ -515,11 +531,22 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
     <a class="przycisk btn-kup" data-cta="mat" href="https://kursy.piecplus.pl/s/pakiet-twi-2027.html">Kupuję pakiet</a>
   </div>
 </section>
+
+<!-- ============ 13. FAQ (ze starego landingu) ============ -->
+<section id="faq" aria-label="Najczęściej zadawane pytania">
+  <div class="wrap">
+    <h2>Najczęściej zadawane pytania</h2>
+    <details data-acc="1"><summary>Na jaki czas wykupuję dostęp do kursów?</summary><p>Dostęp do wszystkich materiałów otrzymujesz na cały rok. Wierzymy, że każdy powinien realizować kurs w swoim tempie, a możliwość odświeżenia umiejętności jest bardzo ważna.</p></details>
+    <details data-acc="2"><summary>W jaki sposób otrzymam kursy?</summary><p>Dostęp do kursów odbywa się za pośrednictwem naszej platformy. Po założeniu swojego konta otrzymasz dostęp do wszystkich lekcji i skryptów z ćwiczeniami.</p></details>
+    <details data-acc="3"><summary>Czy możliwy jest zwrot zakupionych kursów?</summary><p>W ciągu 30 dni od kupna możesz bez konsekwencji zrezygnować z zakupu. Skontaktuj się z nami przez <a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a>, a pieniądze znajdą się z powrotem na Twoim koncie w ciągu 7 dni roboczych.</p></details>
+    <details data-acc="4"><summary>Czy dysleksja jest przeszkodą w odbyciu kursu?</summary><p>W żadnym wypadku! Dysleksja w żadnym stopniu nie przeszkadza w przejściu kursu. Wiele osób z dysleksją techniki szybkiego czytania zachęciły do nauki!</p></details>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Fundacja Pięć Plus · <a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a></p>
+    <p>© 2027 Fundacja Pięć Plus · <a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a></p>
     <p><a href="https://5plus.edu.pl/wp-content/uploads/2026/01/Polityka-prywatnosci-Piec-Plus.pdf">Polityka prywatności</a> · <a href="https://5plus.edu.pl/">Strona Fundacji</a></p>
   </div>
 </footer>

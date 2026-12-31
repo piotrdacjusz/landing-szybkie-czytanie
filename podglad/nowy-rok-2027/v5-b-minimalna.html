@@ -161,6 +161,24 @@ ul.w-cenie{list-style:none;margin-top:22px;font-size:1.15rem}ul.w-cenie li{paddi
 .s5-cena{flex-wrap:nowrap;align-items:center;gap:12px}.s5-kwota{font-size:clamp(3.6rem,17.5vw,4.8rem)}.s5-zl{font-size:1.4rem}.s5-do{font-size:1.6rem;margin:0}.s5-cta{margin-top:14px}.s5-cena>span{white-space:nowrap}.s5-cena>.s5-do{white-space:normal}
 .s5-mail{margin-top:20px;font-size:1.08rem;line-height:1.45}.s5-plat{margin-top:14px}
 [hidden]{display:none!important}.stara{white-space:nowrap;font-size:1.5rem}.wielkie span+span{font-size:1.22em!important}
+/* ===== TURA 2, 31.12 po południu (uwagi Piotra) ===== */
+#s1{min-height:0}.s1-cta{margin-top:0;padding-top:20px}
+#s2{min-height:0;padding:34px 0 32px}.tt{margin-top:18px}.tt-e{padding-bottom:0;flex:none}
+#s5{min-height:0;padding-bottom:40px}
+#omnie{background:var(--papier);padding-bottom:46px;font-size:1.15rem;line-height:1.45}#omnie .lawka{width:100%;height:42svh;object-fit:cover;object-position:68% 30%}
+#omnie h2{font-weight:900;font-size:clamp(1.75rem,7.8vw,2.3rem);line-height:1.1;margin:26px 0 12px;color:var(--granat)}
+.liczby{display:grid;gap:14px;margin:22px 0}.liczby b{display:block;font-weight:900;font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.05;color:var(--zielen)}
+.loga{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px;align-items:center;justify-items:center;margin:18px 0;padding:20px 14px;background:#fff;border-radius:14px}.loga>img{max-height:34px;max-width:100%;object-fit:contain}.loga span{display:flex;align-items:center;gap:6px;font-size:.78rem;line-height:1.1;font-weight:700}.loga span img{height:32px}
+#omnie .ciebie{font-weight:900;font-size:clamp(1.6rem,7.2vw,2.1rem);line-height:1.12;letter-spacing:-.012em;color:var(--granat)}
+#faq{background:var(--krem);color:var(--tusz);padding:46px 0}
+#faq h2{font-weight:900;font-size:clamp(1.75rem,7.8vw,2.3rem);line-height:1.1;margin-bottom:14px}
+#faq details{border-bottom:1px solid rgba(31,35,54,.2)}
+#faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:900;font-size:1.12rem;line-height:1.3}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";font-weight:400;font-size:1.7rem;line-height:1;color:var(--zielen);flex:none}
+#faq details[open] summary::after{content:"–"}
+#faq details p{padding:0 0 18px;font-size:1.08rem;line-height:1.5}
+.s-stopka{background:var(--granat);color:var(--krem)}.s-stopka .s5-stopka{margin:0}
 </style>
 </head>
 <body>
@@ -242,6 +260,7 @@ ul.w-cenie{list-style:none;margin-top:22px;font-size:1.15rem}ul.w-cenie li{paddi
     <p class="s3-brak">To <span class="zakr">brak skupienia.</span> Najczęściej na warsztatach słyszę:</p>
     <p class="s3-cyt">„Nie mogę się zebrać do czytania. Po całym dniu trudno mi się zmusić!”</p>
     <p class="s3-prz"><b>A przecież wszyscy chcemy czytać.</b> Na 20-osobowy warsztat przyszło 80 osób. Musieliśmy przenieść zajęcia na korytarz.</p>
+    <p class="s3-prz">A największym problemem zawsze jest właśnie <span class="zakr">skupienie.</span></p>
     <div class="s3-pk">
       <p>Właśnie dlatego powstał kurs <b>Pogotowie koncentracji.</b></p>
       <p>Tak często słyszałem na moich warsztatach, że ludzie nie mogą się skupić, że nagrałem kurs dla wszystkich, którzy chcą czytać, ale życie w biegu im to utrudnia.</p>
@@ -280,9 +299,39 @@ ul.w-cenie{list-style:none;margin-top:22px;font-size:1.15rem}ul.w-cenie li{paddi
     <p class="s5-mail">Dostajesz maila z krokami na poszczególne dni. <b>Trzy tygodnie to tylko początek:</b> oba pełne kursy masz przez cały rok. A jak zapomnisz o kursie na dzień, tydzień albo pół roku, to nic się nie stanie. Wyślę Ci maila ze sposobem łatwego powrotu. Zero poczucia winy.</p>
     <div class="gwar"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10.5 14v-4a5.5 5.5 0 0 1 11 0v4M16 20v3"/></svg><p><b>Gwarancja satysfakcji</b>Masz spokojne 30 dni na przetestowanie obu kursów.</p></div>
     <p class="s5-plat">BLIK, przelew albo karta. Wystawiamy faktury.</p>
-    <footer class="s5-stopka"><span>© 2026 Fundacja Pięć Plus</span><a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a><a href="https://5plus.edu.pl/wp-content/uploads/2026/01/Polityka-prywatnosci-Piec-Plus.pdf">Polityka prywatności</a></footer>
   </div>
 </section>
+
+<!-- =================== S6. O MNIE -->
+<section id="omnie" aria-label="O mnie">
+  <img class="lawka" src="../../assets/droga2/piotr-lawka.webp" width="1200" height="800" alt="Piotr Starzyński uśmiecha się na ławce w parku, z kartkami na kolanach" loading="lazy">
+  <div class="w">
+    <h2>Nazywam się Piotr&nbsp;Starzyński.</h2>
+    <p>Uczę szybkiego czytania od 13 lat. Jestem przewodniczącym polskiego WABA League i złotym medalistą na międzynarodowych zawodach w czytaniu.</p>
+    <div class="liczby">
+      <p><b>12,5 tysiąca</b>ponad tyle osób ukończyło kurs szybkiego czytania, który nagrałem</p>
+      <p><b>mniej niż 1 na 100</b>tyle zakupów kursów naszej fundacji kończy się zwrotem</p>
+    </div>
+    <p>I chociaż pracowałem dla największych,</p>
+    <div class="loga"><img src="../../assets/loga/google.webp" alt="Google"><img src="../../assets/loga/allegro.webp" alt="Allegro"><img src="../../assets/loga/rossmann.webp" alt="Rossmann"><img src="../../assets/loga/tvp.png" alt="Telewizja Polska"><img src="../../assets/loga/kruk.webp" alt="KRUK S.A."><span><img src="../../assets/loga/godlo-rp.png" alt="">Sąd Najwyższy</span></div>
+    <p class="ciebie">najbardziej chcę nauczyć szybko czytać Ciebie.</p>
+  </div>
+</section>
+
+<!-- =================== S7. FAQ -->
+<section id="faq" aria-label="Najczęściej zadawane pytania">
+  <div class="w">
+    <h2>Najczęściej zadawane pytania</h2>
+    <details data-acc="1"><summary>Na jaki czas wykupuję dostęp do kursów?</summary><p>Dostęp do wszystkich materiałów otrzymujesz na cały rok. Wierzymy, że każdy powinien realizować kurs w swoim tempie, a możliwość odświeżenia umiejętności jest bardzo ważna.</p></details>
+    <details data-acc="2"><summary>W jaki sposób otrzymam kursy?</summary><p>Dostęp do kursów odbywa się za pośrednictwem naszej platformy. Po założeniu swojego konta otrzymasz dostęp do wszystkich lekcji i skryptów z ćwiczeniami.</p></details>
+    <details data-acc="3"><summary>Czy możliwy jest zwrot zakupionych kursów?</summary><p>W ciągu 30 dni od kupna możesz bez konsekwencji zrezygnować z zakupu. Skontaktuj się z nami przez <a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a>, a pieniądze znajdą się z powrotem na Twoim koncie w ciągu 7 dni roboczych.</p></details>
+    <details data-acc="4"><summary>Czy dysleksja jest przeszkodą w odbyciu kursu?</summary><p>W żadnym wypadku! Dysleksja w żadnym stopniu nie przeszkadza w przejściu kursu. Wiele osób z dysleksją techniki szybkiego czytania zachęciły do nauki!</p></details>
+  </div>
+</section>
+<div class="s-stopka"><div class="w">
+    <footer class="s5-stopka"><span>© 2027 Fundacja Pięć Plus</span><a href="mailto:kontakt@5plus.edu.pl">kontakt@5plus.edu.pl</a><a href="https://5plus.edu.pl/wp-content/uploads/2026/01/Polityka-prywatnosci-Piec-Plus.pdf">Polityka prywatności</a></footer>
+</div></div>
+
 
 </main>
 
