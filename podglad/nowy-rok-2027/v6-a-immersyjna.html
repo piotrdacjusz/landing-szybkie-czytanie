@@ -314,7 +314,7 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
 #faq details p{padding:0 0 18px;font-size:1.08rem;line-height:1.5}
 .omnibus{margin:8px 0 0;font-size:.95rem;line-height:1.4}
 
-/* film z ławki na zdjęciu w hero */
+/* film „Wyzwanie” na zdjęciu w hero */
 .film-start{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .film-start span{position:absolute;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:#FEAC32;box-shadow:0 4px 18px rgba(6,17,29,.45)}
 .film-start span::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 20px;border-color:transparent transparent transparent #073462}
@@ -325,6 +325,11 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
 #film button{position:absolute;right:10px;top:-54px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#073462;font:700 26px/44px 'Lato',system-ui,sans-serif;padding:0;cursor:pointer}
 .film-start span{top:56%}
 #s1 .film-start{bottom:auto;height:34svh}.film-start span{left:82%;top:42%}
+
+/* ciastka: wąski pasek na dole, strona widoczna i przewijalna od razu */
+.ck{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:100;max-width:560px;margin:0 auto;background:#fff;color:#1F2336;border-radius:14px;padding:10px 12px 12px;box-shadow:0 6px 24px rgba(6,17,29,.35);font:400 15px/1.3 'Lato',system-ui,sans-serif}
+.ck[hidden]{display:none}.ck p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 8px}.ck p b{font-weight:900;font-size:16px}.ck a{color:#124429;font-size:14px}
+.ck p.ck-t{display:block;font-size:14px}.ck div{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ck button{min-height:44px;padding:0 6px;border:2px solid #124429;border-radius:11px;background:#fff;color:#124429;font:700 15px/1.15 'Lato',system-ui,sans-serif;cursor:pointer}.ck button.yes{background:#124429;color:#F3ECDF}
 </style>
 </head>
 <body>
@@ -334,7 +339,7 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
 <section class="scena" id="s1" aria-label="Powitanie">
   <div class="scena-in">
     <div class="tlo"><img src="../../assets/hero-okladka.webp" width="1315" height="880" alt="Piotr Starzyński za trzema stosami książek" fetchpriority="high"></div>
-    <button type="button" class="film-start" aria-label="Odtwórz film, 52 sekundy"><span></span></button>
+    <button type="button" class="film-start" aria-label="Odtwórz film, 83 sekundy"><span></span></button>
     <header class="gora">
       <img src="../../assets/logo-5plus-zloto.webp" width="423" height="116" alt="Fundacja Pięć Plus">
     </header>
@@ -648,9 +653,9 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
 <script>document.addEventListener('DOMContentLoaded',()=>{const q=location.search;if(!q)return;document.querySelectorAll('a[href*="kursy.piecplus.pl/s/"]').forEach(a=>{a.href+=(a.href.includes('?')?'&':'?')+q.slice(1)})})</script>
 <!-- piksel 458793526185383 dopiero na produkcji, nie w podglądzie -->
 
-<dialog id="film" aria-label="Film: Piotr Starzyński na ławce z książkami">
+<dialog id="film" aria-label="Film: Rok czytania w tydzień">
   <button type="button" aria-label="Zamknij film">×</button>
-  <video src="../../assets/lawka-hero-52s.mp4" preload="none" playsinline controls></video>
+  <video src="../../assets/wyzwanie-hero.mp4" preload="none" playsinline controls></video>
 </dialog>
 <script>
 (function(){var d=document.getElementById('film'),v=d.querySelector('video'),b=document.querySelector('.film-start');
@@ -662,5 +667,8 @@ ul.w-cenie{list-style:none;margin-top:26px;font-size:1.22rem;color:#fff}ul.w-cen
   v.addEventListener('ended',function(){ev('film_koniec');d.close()});
 })();
 </script>
+
+<div class="ck" id="ckPodglad" role="dialog" aria-label="Zgoda na pliki cookies"><p><b>To znowu ciastka</b><a href="https://5plus.edu.pl/wp-content/uploads/2026/01/Polityka-prywatnosci-Piec-Plus.pdf">Polityka prywatności</a></p><p class="ck-t">Dzięki nim wiemy, która reklama działa i gdzie na stronie przysypiasz. Pomagają nam w tym Meta i Microsoft.</p><div><button type="button" class="yes">Akceptuję wszystkie</button><button type="button">Tylko niezbędne</button></div></div>
+<script>document.querySelectorAll('#ckPodglad button').forEach(function(b){b.addEventListener('click',function(){document.getElementById('ckPodglad').hidden=true})});</script>
 </body>
 </html>
